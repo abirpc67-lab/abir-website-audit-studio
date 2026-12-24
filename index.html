@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 14 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 17 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>14</b><span>methods · 12 repos</span></div>
+      <div class="hstat"><b>17</b><span>methods · 15 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, privacy tracker, tech stack, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 12 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 15 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -409,7 +409,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 var $=function(id){return document.getElementById(id)};
 var reports=[],lastReport=null,currentFilter="all",schedules=[],checkDone={};
 var settings={threshold:85,showPass:true,strictDemo:true};
-var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Structure","Content"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup"]}};
+var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup"]}};
 
 function toast(msg,kind){var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("toasts").appendChild(el);setTimeout(function(){el.remove()},3600)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -445,6 +445,9 @@ var METHODS=[
  ["cypress-io/cypress","User-flow ধারণা: CTA, form, submit button আছে কিনা — visitor কাজটা শেষ করতে পারবে তো?"],
  ["puppeteer/puppeteer","Headless browser ধারণা: interactive element গোনা, মরা button ধরা।"],
  ["GoogleChrome/web-vitals","CLS/LCP ধারণা: ছবিতে width/height না থাকলে layout লাফায়, lazy-load না থাকলে ভারী হয়।"],
+ ["joshbuchea/HEAD","Head checklist encoded: canonical (absolute https কিনা), Open Graph og:title/og:description/og:image, favicon, theme-color, duplicate title/meta description। Repo-টা guide, library নয় — checklist-টাই আসল check হিসেবে বসানো।"],
+ ["duckduckgo/tracker-radar","Privacy method: script/iframe/img/link-এর host মিলিয়ে পরিচিত tracker domain ধরা, tracker থাকলে privacy/consent link আছে কিনা। ওদের dataset embed করা হয়নি (CC BY-NC-SA license) — নিজের ছোট পরিচিত-host list; HTML-এ detected মানেই tracking সত্যিই হয়েছে তার প্রমাণ নয়।"],
+ ["enthec/webappanalyzer","Tech fingerprint subset: meta generator + script/link URL থেকে WordPress/Shopify/Wix/jQuery/Bootstrap ইত্যাদি ধরা, পুরনো jQuery (<3.5) হলে update সতর্কতা। Full Wappalyzer parity নয় — static HTML-এ যা দেখা যায় শুধু তাই।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -599,6 +602,97 @@ function auditHTML(html,label,presetKey){
   else add("warning","Demo gate","Demo label পাওয়া যায়নি","Client যেন বোঝে এটা concept demo।","ছোট্ট demo label দাও।",3);
  }
 
+ /* --- joshbuchea/HEAD: head-element checklist encoded as checks --- */
+ var canonEl=doc.querySelector('link[rel~="canonical"]');
+ var canonHref=canonEl?(canonEl.getAttribute("href")||"").trim():"";
+ if(!canonEl)add("warning","Head","Canonical link নেই (HEAD checklist)","Search engine কোন URL-টা আসল বুঝতে দ্বিধায় পড়তে পারে।",'<link rel="canonical" href="https://…"> absolute URL দিয়ে দাও।',3);
+ else if(!/^https:\/\//i.test(canonHref))add("warning","Head","Canonical absolute https নয়: “"+canonHref.slice(0,60)+"”","","Canonical-এ পুরো https:// URL দাও।",3);
+ else add("pass","Head","Canonical ঠিক আছে (absolute https)");
+ var ogMissing=[];
+ ["og:title","og:description","og:image"].forEach(function(prop){
+  var m=doc.querySelector('meta[property="'+prop+'"]');
+  if(!m||!(m.getAttribute("content")||"").trim())ogMissing.push(prop);
+ });
+ var ogImg=doc.querySelector('meta[property="og:image"]');
+ var ogImgVal=ogImg?(ogImg.getAttribute("content")||"").trim():"";
+ if(ogMissing.length)add("warning","Head","Open Graph meta অসম্পূর্ণ — নেই: "+ogMissing.join(", "),"Facebook/WhatsApp-এ share করলে preview ভাঙা/ফাঁকা দেখাবে।","og:title, og:description আর og:image (absolute URL) যোগ করো।",3);
+ else if(!/^https?:\/\//i.test(ogImgVal))add("warning","Head","og:image relative URL — share preview-তে ছবি নাও আসতে পারে","","og:image-এ পুরো https:// URL দাও।",2);
+ else add("pass","Head","Open Graph ঠিক আছে (title, description, image)");
+ if(doc.querySelector('link[rel~="icon"]'))add("pass","Head","Favicon আছে");
+ else add("warning","Head","Favicon নেই","Browser tab-এ ফাঁকা icon — অসম্পূর্ণ লাগে।",'<link rel="icon" href="/favicon.ico"> যোগ করো।',2);
+ var themeMeta=doc.querySelector('meta[name="theme-color"]');
+ if(themeMeta&&(themeMeta.getAttribute("content")||"").trim())add("pass","Head","theme-color দেওয়া আছে");
+ else add("warning","Head","theme-color meta নেই","Mobile browser-এর উপরের bar-এর রঙ theme-এর সাথে মিলবে না।",'<meta name="theme-color" content="#…"> যোগ করো।',1);
+ var dupDesc=(raw.match(/<meta[^>]+name\s*=\s*["']description["']/gi)||[]).length;
+ var dupTitle=(raw.match(/<title[\s>]/gi)||[]).length;
+ if(dupDesc>1||dupTitle>1)add("warning","Head","Duplicate "+(dupTitle>1?"<title> ("+dupTitle+"টা)":"")+(dupTitle>1&&dupDesc>1?" ও ":"")+(dupDesc>1?"meta description ("+dupDesc+"টা)":""),"কোনটা ব্যবহার হবে অনিশ্চিত।","একটাই title ও একটাই meta description রাখো।",2);
+
+ /* --- duckduckgo/tracker-radar method (own small host list; dataset NOT embedded) --- */
+ var TRACKERS=[["google-analytics.com","Google Analytics"],["googletagmanager.com","Google Tag Manager"],["connect.facebook.net","Meta/Facebook Pixel"],["static.hotjar.com","Hotjar"],["clarity.ms","Microsoft Clarity"],["bat.bing.com","Microsoft/Bing Ads"],["analytics.tiktok.com","TikTok Analytics"],["snap.licdn.com","LinkedIn Insight"],["doubleclick.net","Google DoubleClick"],["fullstory.com","FullStory"],["mouseflow.com","Mouseflow"]];
+ var hosts=[];
+ doc.querySelectorAll("script[src],iframe[src],img[src],link[href]").forEach(function(el){
+  var u=(el.getAttribute("src")||el.getAttribute("href")||"").trim().toLowerCase();
+  var hm=u.match(/^(?:https?:)?\/\/([^/?#:]+)/);
+  if(hm)hosts.push(hm[1]);
+ });
+ var foundTrackers=[];
+ TRACKERS.forEach(function(t){
+  if(hosts.some(function(h){return h===t[0]||h.slice(-(t[0].length+1))==="."+t[0]}))foundTrackers.push(t[1]+" ("+t[0]+")");
+ });
+ var privacyLink=false;
+ links.forEach(function(a){
+  if(/privacy/i.test(a.getAttribute("href")||"")||/privacy/i.test(a.textContent||""))privacyLink=true;
+ });
+ var consentMention=/\b(cookie|consent)\b/i.test(text);
+ if(foundTrackers.length){
+  add("warning","Privacy","পরিচিত third-party tracker domain HTML-এ পাওয়া গেছে: "+foundTrackers.join(", "),"এটা শুধু HTML-এ detected — tracking সত্যিই হয়েছে তার প্রমাণ নয়, তবে visitor-এর data তৃতীয় পক্ষে যেতে পারে।","কোন tracker কেন আছে যাচাই করো; অপ্রয়োজনীয় হলে সরাও।",3);
+  if(!privacyLink&&!consentMention)add("warning","Privacy","Tracker আছে, কিন্তু privacy policy link বা cookie/consent-এর উল্লেখ নেই","Visitor জানতেই পারবে না তার data কোথায় যাচ্ছে — আস্থা ও নিয়ম দুটোতেই ঝুঁকি।","Footer-এ Privacy Policy link ও দরকার হলে cookie consent যোগ করো।",3);
+  else if(privacyLink)add("pass","Privacy","Privacy policy link আছে");
+  else add("pass","Privacy","Cookie/consent-এর উল্লেখ আছে");
+ }else{
+  add("pass","Privacy","পরিচিত tracker domain HTML-এ পাওয়া যায়নি","Dynamic বা server-side tracking এই static check-এ ধরা পড়ে না।");
+  if(privacyLink)add("pass","Privacy","Privacy policy link আছে");
+ }
+
+ /* --- enthec/webappanalyzer: fingerprint subset from static HTML --- */
+ var genMeta=doc.querySelector('meta[name="generator"]');
+ var genVal=genMeta?(genMeta.getAttribute("content")||"").trim():"";
+ var assetUrls=[];
+ doc.querySelectorAll("script[src],link[href]").forEach(function(el){
+  assetUrls.push((el.getAttribute("src")||el.getAttribute("href")||"").toLowerCase());
+ });
+ var assetStr=assetUrls.join(" ");
+ var stack=[];
+ function pushStack(name){if(stack.indexOf(name)<0)stack.push(name)}
+ var genMatch=genVal.match(/(WordPress|Joomla|Drupal|Wix|Shopify|Squarespace)\s*([0-9]+(?:\.[0-9]+)*)?/i);
+ if(genMatch)pushStack(genMatch[1].charAt(0).toUpperCase()+genMatch[1].slice(1).toLowerCase()+(genMatch[2]?" "+genMatch[2]:""));
+ if(/wp-content|wp-includes/.test(assetStr))pushStack("WordPress");
+ if(assetStr.indexOf("cdn.shopify.com")>=0)pushStack("Shopify");
+ if(assetStr.indexOf("static.parastorage.com")>=0)pushStack("Wix");
+ if(assetStr.indexOf("elementor")>=0)pushStack("Elementor");
+ if(assetStr.indexOf("woocommerce")>=0)pushStack("WooCommerce");
+ var jqVer=null,jqPresent=false;
+ assetUrls.forEach(function(u){
+  if(u.indexOf("jquery")>=0){
+   jqPresent=true;
+   var vm=u.match(/jquery(?:-|\/|@)([0-9]+\.[0-9]+(?:\.[0-9]+)?)/);
+   if(vm&&!jqVer)jqVer=vm[1];
+  }
+ });
+ if(jqPresent)pushStack("jQuery"+(jqVer?" "+jqVer:""));
+ if(assetStr.indexOf("bootstrap")>=0)pushStack("Bootstrap");
+ if(/(^|[\/@.\-])react([.\-@\/]|$)/.test(assetStr))pushStack("React");
+ if(/(^|[\/@.\-])vue([.\-@\/]|$)/.test(assetStr))pushStack("Vue");
+ if(assetStr.indexOf("angular")>=0)pushStack("Angular");
+ if(assetStr.indexOf("tailwind")>=0)pushStack("Tailwind CSS");
+ if(stack.length)add("pass","Tech","Tech stack ধরা পড়েছে: "+stack.join(", "),"Static HTML fingerprint থেকে (subset check — full Wappalyzer parity নয়)।");
+ else add("pass","Tech","পরিচিত tech fingerprint পাওয়া যায়নি","Custom বা static site হতে পারে — এতে কোনো penalty নেই।");
+ if(jqVer){
+  var jparts=jqVer.split(".").map(Number);
+  if(jparts[0]<3||(jparts[0]===3&&jparts[1]<5))
+   add("warning","Tech","পুরনো jQuery "+jqVer+" — update যাচাই করো","3.5-এর আগের version। এটা proven vulnerability-র দাবি নয়, তবে পুরনো library ঝুঁকি বাড়ায়।","jQuery update করে site-এর সব interactive অংশ আবার test করো।",4);
+ }
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -673,17 +767,26 @@ var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title></head><body>",
 "<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p>",
 "<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
 "<form><input type='text' placeholder='Your name'><button></button></form>",
-"<p>Your business name here. Visit example.com for more.</p></section>","</body></html>"].join("\n");
+ "<p>Your business name here. Visit example.com for more.</p></section>",
+ "<script src='https://www.googletagmanager.com/gtag/js?id=G-XXXX'><\/script>",
+ "<script src='https://code.jquery.com/jquery-1.12.4.min.js'><\/script>","</body></html>"].join("\n");
 var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
 "<title>Beck Family Dental — Gentle Dental Care in Austin</title>",
-"<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
+ "<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
+ "<link rel='canonical' href='https://beckfamilydental.com/'>",
+ "<meta property='og:title' content='Beck Family Dental — Gentle Dental Care in Austin'>",
+ "<meta property='og:description' content='Gentle family dentistry, cleanings and implants in Austin. Book your visit online today.'>",
+ "<meta property='og:image' content='https://beckfamilydental.com/og-cover.jpg'>",
+ "<link rel='icon' href='https://beckfamilydental.com/favicon.ico'>",
+ "<meta name='theme-color' content='#246BFD'>",
 "<style>body{font-family:sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
 "<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
-"<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin.</p>",
+"<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin. Our team explains every treatment option clearly before we begin, with honest pricing, gentle techniques, modern equipment, and follow-up care so every visit feels calm, comfortable, and completely stress free for children, parents, and grandparents alike.</p>",
 "<img src='clinic.jpg' alt='Inside Beck Family Dental clinic' width='800' height='500' loading='lazy'>",
 "<h2>Contact</h2><form><label for='nm'>Your name</label><input id='nm' type='text'><button type='submit'>Request callback</button></form></main>",
 "<footer><h2>Hire the Expert</h2><p>Nayeem Ahamed Abir — AI Automation and Digital Marketing Specialist.</p>",
-"<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a></footer></body></html>"].join("\n");
+ "<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a> <a href='/privacy'>Privacy Policy</a></footer>",
+ "<script src='https://code.jquery.com/jquery-3.7.1.min.js' defer><\/script></body></html>"].join("\n");
 
 $("runHtml").addEventListener("click",function(){
  var html=$("htmlInput").value.trim();
