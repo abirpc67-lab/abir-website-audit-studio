@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Abir Website Audit Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F5F8FF;--card:#fff;--blue:#246BFD;--teal:#0DAB91;--orange:#F28A32;--purple:#8058E8;--ink:#0F1B33;--muted:#66738C;--line:#E4EAF6;--soft:#EEF3FE;--red:#E5484D;--amber:#D98218;--accent:#246BFD;--r:16px;--shadow:0 1px 2px rgba(16,29,54,.05),0 10px 30px rgba(36,107,253,.07)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif;font-size:14px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:36px}
+a{color:var(--blue)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 14px 22px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;flex:0 0 auto;box-shadow:0 8px 18px rgba(36,107,253,.28)}
+.brand b{display:block;font-size:14.5px;line-height:1.15}
+.brand span{font-size:11px;color:var(--muted);font-weight:600}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9AA6BE;padding:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:11px;color:#39445C;font-weight:500;font-size:13.5px}
+.nav-item:hover{background:var(--soft);color:var(--accent)}
+.nav-item.active{background:linear-gradient(90deg,#EAF1FF,#F4F8FF);color:var(--accent);font-weight:700}
+.nav-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
+.nav-ico svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:20px}
+.side-card{margin-top:auto;background:linear-gradient(140deg,#EFF5FF,#F7F4FF);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11.5px;color:var(--muted)}
+.side-card b{color:var(--ink);display:block;font-size:12.5px;margin-bottom:2px}
+.main{min-width:0}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(245,248,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar h1{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.topbar h1 span{color:var(--accent)}
+.topbar p{font-size:12px;color:var(--muted)}
+.top-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#fff;font-weight:700;font-size:12.5px;border:2px solid #fff;box-shadow:0 4px 12px rgba(13,171,145,.3)}
+.content{padding:22px 26px 60px;max-width:1180px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(120deg,#246BFD,#8058E8 60%,#0DAB91);border-radius:20px;color:#fff;padding:24px 26px;margin-bottom:18px;box-shadow:0 18px 40px rgba(36,107,253,.25)}
+.hero h2{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.hero p{font-size:13px;opacity:.92;max-width:640px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hstat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 14px;min-width:110px}
+.hstat b{display:block;font-size:18px}.hstat span{font-size:11px;opacity:.9}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:12px;margin-bottom:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.tab{flex:1 1 auto;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:15.5px;margin-bottom:3px}
+.hint{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.field{display:flex;gap:8px;flex-wrap:wrap}
+.grow{flex:1 1 240px;min-width:0}
+input[type=url],input[type=text],input[type=time],select{width:100%;background:#FDFEFF;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;outline:none;min-height:42px}
+textarea{width:100%;background:#FDFEFF;border:1px solid var(--line);border-radius:10px;padding:12px 13px;outline:none;min-height:180px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6}
+textarea.plain{font-family:inherit;min-height:110px}
+input:focus,textarea:focus,select:focus{border-color:#A9C4FF;box-shadow:0 0 0 3px rgba(36,107,253,.12)}
+label.lbl{display:block;font-size:12px;font-weight:650;color:#3B4763;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:650;border:1px solid var(--line);background:#fff;color:#2A3550;white-space:nowrap;min-height:42px}
+.btn:hover{border-color:#C9D6F0;background:#FBFDFF}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#3F7DFF);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(36,107,253,.26)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),#12C4A6);color:#fff;border-color:transparent}
+.btn-orange{background:linear-gradient(135deg,var(--orange),#FFA04D);color:#fff;border-color:transparent}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#9A7BFF);color:#fff;border-color:transparent}
+.btn-ghost{background:var(--soft);border-color:transparent;color:var(--accent)}
+.btn-sm{padding:7px 12px;font-size:12px;min-height:36px}
+.btn-danger{color:var(--red)}
+.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.status{font-size:12px;color:var(--muted)}.status.err{color:var(--red)}.status.ok{color:var(--teal)}
+.drop{border:1.5px dashed #B9CCF2;border-radius:12px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:#F8FAFF}
+.drop.drag{border-color:var(--accent);color:var(--ink);background:var(--soft)}
+#shotPreview{max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--line);display:none;margin-top:14px}
+.results{margin-top:4px;display:none}
+.scorewrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{width:96px;height:96px;flex:0 0 auto}
+.score-meta{min-width:200px;flex:1}.score-meta h3{font-size:16.5px}.score-meta p{font-size:12.5px;color:var(--muted)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge.r{background:#FDECEC;color:var(--red)}.badge.y{background:#FFF3E2;color:var(--amber)}.badge.g{background:#E4F7F2;color:#07856F}.badge.b{background:#EAF1FF;color:var(--blue)}.badge.p{background:#F0EAFF;color:var(--purple)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.filters button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px;font-weight:600}
+.filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.issue{display:flex;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#FDFEFF;margin-bottom:9px;align-items:flex-start}
+.sev{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.sev.critical{background:#FDECEC;color:var(--red)}.sev.warning{background:#FFF3E2;color:var(--amber)}.sev.pass{background:#E4F7F2;color:#07856F}
+.issue h4{font-size:13.5px}.issue p{font-size:12.5px;color:var(--muted);word-break:break-word}.issue .fix{color:#33415E}
+.issue .cat{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:#9AA6BE;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.metric{background:#F8FAFF;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.metric .lbl2{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:#9AA6BE;font-weight:700;margin-bottom:6px}
+.metric .val{font-size:20px;font-weight:800}.metric p{font-size:12px;color:var(--muted)}
+.metric h4{font-size:13.5px;margin-bottom:4px}.metric h4 span{color:var(--accent)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sw{width:52px;text-align:center;font-size:10px;color:var(--muted);font-family:ui-monospace,monospace}
+.sw i{display:block;height:34px;border-radius:8px;border:1px solid var(--line);margin-bottom:4px}
+.empty{padding:30px 16px;text-align:center;color:#9AA6BE;font-size:12.5px;border:1px dashed #C9D6F0;border-radius:12px;background:#F8FAFF}
+.hist-row{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:9px;flex-wrap:wrap}
+.score-chip{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;flex:0 0 auto}
+.hist-main{flex:1 1 200px;min-width:0}.hist-main b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-main span{font-size:11.5px;color:var(--muted)}
+.star{font-size:18px;color:#C9D6F0;padding:4px 8px}.star.on{color:var(--orange)}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:9px}
+.tick{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid #C9D6F0;display:grid;place-items:center;font-weight:800;color:#fff;background:#fff}
+.tick.done{background:var(--teal);border-color:var(--teal)}
+.check-item.done .ck-txt{text-decoration:line-through;color:var(--muted)}
+.progress{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:99px;transition:width .3s}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.delta{font-size:26px;font-weight:800}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 16px;margin-bottom:9px}
+summary{font-weight:650;font-size:13.5px;cursor:pointer}
+details p{font-size:12.5px;color:var(--muted);margin-top:7px}
+.accent-row{display:flex;gap:10px;flex-wrap:wrap}
+.accent-dot{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(16,29,54,.18)}
+.accent-dot.on{outline:3px solid var(--ink);outline-offset:2px}
+.profile-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.big-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-size:26px;font-weight:800;flex:0 0 auto}
+.toasts{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;max-width:min(340px,calc(100vw - 32px))}
+.toast{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:11px 13px;font-size:12.5px;margin-top:8px;box-shadow:0 12px 30px rgba(16,29,54,.14)}
+.toast.err{border-left-color:var(--red)}.toast.ok{border-left-color:var(--teal)}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}
+ .sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 14px}
+ .brand{padding:0 6px 0 0}.nav-label{display:none}
+ .nav-item{width:auto;padding:7px 9px;font-size:12.5px}.nav-ico{width:22px;height:22px}
+ .pill{display:none}.side-card{display:none}
+ .content{padding:16px 14px 50px}.topbar{padding:12px 16px}.card{padding:16px}
+ .tab{font-size:12px;padding:8px 9px}.compare-grid{grid-template-columns:1fr}
+ .hero{padding:20px}.hero h2{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><span class="logo">A</span><span><b>Audit Studio</b><span>Abir · QA Gate</span></span></div>
+  <span class="nav-label">Audit</span>
+  <button class="nav-item active" data-view="audit"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>New Audit</button>
+  <button class="nav-item" data-view="batch"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Batch Audit</button>
+  <button class="nav-item" data-view="history"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg></span>History<span class="pill" id="histPill">0</span></button>
+  <button class="nav-item" data-view="saved"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg></span>Saved Reports<span class="pill" id="savedPill">0</span></button>
+  <button class="nav-item" data-view="compare"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18"/><path d="M3 8h5M16 16h5"/></svg></span>Compare</button>
+  <button class="nav-item" data-view="checklist"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 14l2 2 4-4M13 6h8M13 14h8M13 20h8"/></svg></span>Fix Checklist</button>
+  <span class="nav-label">Plan &amp; reuse</span>
+  <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
+  <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 14 methods</button>
+  <span class="nav-label">Account</span>
+  <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
+  <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
+  <button class="nav-item" data-view="profile"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></span>Profile</button>
+  <div class="side-card"><b>নিয়ম একটাই</b>Report clean না হলে “হয়ে গেছে” বলা যাবে না। কালো section, ভুল তথ্য, ভাঙা button — আগে ধরা, তারপর fix, তারপর আবার audit।</div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div><h1>Website <span>Audit</span> Studio</h1><p>Demo বা site পাঠানোর আগের শেষ যাচাই — score, issue, fix সহ।</p></div>
+   <div class="top-right"><span class="chip"><span class="pulse"></span>In-browser engine</span><span class="chip" id="runChip">0 audits this session</span><span class="avatar" title="Nayeem Ahamed Abir">NA</span></div>
+  </header>
+
+  <div class="content">
+   <!-- AUDIT VIEW -->
+   <section class="view active" id="view-audit">
+    <div class="hero">
+     <h2>পাঠানোর আগে, নিজে যাচাই করো।</h2>
+     <p>HTML, live URL বা screenshot — যেটাই দাও, কালো block, ভুল তথ্য, ভাঙা link, placeholder আর Hire-the-Expert profile আছে কিনা সব ধরা পড়বে।</p>
+     <div class="hero-stats">
+      <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
+      <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
+      <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
+      <div class="hstat"><b>14</b><span>methods · 12 repos</span></div>
+     </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+     <button class="tab active" data-tab="html">Paste HTML</button>
+     <button class="tab" data-tab="url">Live URL</button>
+     <button class="tab" data-tab="shot">Screenshot</button>
+    </div>
+
+    <div class="card" id="panel-html">
+     <h2>HTML audit</h2>
+     <p class="hint">Page-এর HTML paste করো — SEO, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <div class="field" style="margin-bottom:10px">
+      <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
+       <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
+      <div class="grow"><label class="lbl" for="labelInput">Report label (optional)</label>
+       <input type="text" id="labelInput" placeholder="যেমন: Beck Family Dental demo"></div>
+     </div>
+     <textarea id="htmlInput" placeholder="&lt;!DOCTYPE html&gt; … পুরো HTML এখানে paste করো" aria-label="HTML to audit"></textarea>
+     <div class="rowline">
+      <button class="btn btn-primary" id="runHtml">Run audit</button>
+      <button class="btn btn-orange" id="loadSample">Load flawed sample &amp; run</button>
+      <button class="btn" id="loadGood">Load clean sample &amp; run</button>
+      <button class="btn" id="clearHtml">Clear</button>
+      <span class="status" id="htmlStatus">Ready</span>
+     </div>
+    </div>
+
+    <div class="card" id="panel-url" style="display:none">
+     <h2>Live URL audit</h2>
+     <p class="hint">Browser থেকে সরাসরি fetch করার চেষ্টা হবে। বেশিরভাগ site CORS দিয়ে আটকে দেয় — তখন fake report না দিয়ে সৎভাবে বলবো, আর HTML paste / screenshot পথ দেখাবো।</p>
+     <div class="field">
+      <div class="grow"><input type="url" id="urlInput" placeholder="https://example.com" aria-label="URL to audit"></div>
+      <button class="btn btn-primary" id="runUrl">Fetch &amp; audit</button>
+     </div>
+     <div class="rowline"><span class="status" id="urlStatus">Ready</span></div>
+    </div>
+
+    <div class="card" id="panel-shot" style="display:none">
+     <h2>Screenshot audit</h2>
+     <p class="hint">Desktop বা mobile screenshot দাও — কালো block কতটা, রঙের palette, brightness মেপে বলবো। ছবি browser-এর বাইরে যাবে না।</p>
+     <div class="drop" id="drop"><strong>Screenshot এখানে drop করো</strong><br>বা click করে file বেছে নাও (PNG / JPG / WebP)<input type="file" id="shotFile" accept="image/*" hidden></div>
+     <img id="shotPreview" alt="Uploaded screenshot preview">
+     <div class="rowline"><span class="status" id="shotStatus">No screenshot yet</span></div>
+    </div>
+
+    <div class="empty" id="emptyState">এখনো audit চলেনি। “Load flawed sample &amp; run” চাপলেই score আর issue list দেখতে পাবে।</div>
+
+    <section class="results card" id="results" aria-live="polite">
+     <div class="scorewrap">
+      <svg class="ring" viewBox="0 0 96 96" role="img" aria-label="Audit score">
+       <circle cx="48" cy="48" r="42" fill="none" stroke="#E4EAF6" stroke-width="9"/>
+       <circle id="ringArc" cx="48" cy="48" r="42" fill="none" stroke="#246BFD" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" transform="rotate(-90 48 48)"/>
+       <text id="ringNum" x="48" y="47" text-anchor="middle" font-size="25" font-weight="800" fill="#0F1B33">–</text>
+       <text x="48" y="63" text-anchor="middle" font-size="9" fill="#66738C">/ 100</text>
+      </svg>
+      <div class="score-meta"><h3 id="verdict">—</h3><p id="scoreSub">—</p><div class="counts" id="counts"></div></div>
+      <div class="rowline" style="margin-top:0">
+       <button class="btn btn-sm btn-ghost" id="saveReport">★ Save</button>
+       <button class="btn btn-sm" id="copyReport">Copy report</button>
+       <button class="btn btn-sm" id="dlReport">Download .md</button>
+       <button class="btn btn-sm btn-teal" id="goChecklist">Fix checklist →</button>
+      </div>
+     </div>
+     <div id="extraMetrics"></div>
+     <div class="filters" id="filters">
+      <button data-f="all" class="active">All</button><button data-f="critical">Critical</button><button data-f="warning">Warning</button><button data-f="pass">Passed</button>
+     </div>
+     <div id="issueList"></div>
+    </section>
+   </section>
+
+   <!-- BATCH -->
+   <section class="view" id="view-batch">
+    <div class="card"><h2>Batch audit</h2>
+     <p class="hint">একসাথে অনেকগুলো HTML file বেছে নাও — প্রতিটার আলাদা report History-তে যাবে। অথবা URL-এর list দাও (প্রতি লাইনে একটা); CORS আটকালে সেটা সৎভাবে “blocked” দেখাবে, fake score নয়।</p>
+     <div class="drop" id="batchDrop"><strong>HTML file গুলো এখানে drop করো</strong><br>বা click করে একাধিক file বেছে নাও<input type="file" id="batchFiles" accept=".html,.htm,text/html" multiple hidden></div>
+     <div style="height:14px"></div>
+     <label class="lbl" for="batchUrls">URL list (প্রতি লাইনে একটা)</label>
+     <textarea class="plain" id="batchUrls" placeholder="https://example.com&#10;https://nayeemahamedabir.cv"></textarea>
+     <div class="rowline"><button class="btn btn-purple" id="runBatchUrls">Audit all URLs</button><span class="status" id="batchStatus">Ready</span></div>
+     <div id="batchResults" style="margin-top:14px"></div>
+    </div>
+   </section>
+
+   <!-- HISTORY -->
+   <section class="view" id="view-history">
+    <div class="card"><h2>Audit history</h2>
+     <p class="hint">এই session-এর সব audit এখানে জমা হয়। Page বন্ধ করলে মুছে যাবে — রাখতে চাইলে JSON export করে রাখো, পরে import করলেই ফিরে আসবে।</p>
+     <div class="field"><div class="grow"><input type="text" id="histSearch" placeholder="Search label…"></div>
+      <button class="btn" id="exportHist">Export JSON</button>
+      <button class="btn" id="importHistBtn">Import JSON</button><input type="file" id="importHist" accept="application/json" hidden>
+      <button class="btn btn-danger" id="clearHist">Clear all</button></div>
+     <div style="height:14px"></div><div id="histList"></div>
+    </div>
+   </section>
+
+   <!-- SAVED -->
+   <section class="view" id="view-saved">
+    <div class="card"><h2>Saved reports</h2>
+     <p class="hint">★ দিয়ে save করা report গুলো এখানে। Client-কে পাঠানোর আগের final report save করে রাখো।</p>
+     <div id="savedList"></div>
+    </div>
+   </section>
+
+   <!-- COMPARE -->
+   <section class="view" id="view-compare">
+    <div class="card"><h2>Compare two audits</h2>
+     <p class="hint">Fix-এর আগে আর পরের report পাশাপাশি দেখো — score কত বাড়লো, কোন issue গেল, কোনটা নতুন এলো।</p>
+     <div class="compare-grid">
+      <div><label class="lbl" for="cmpA">আগের report (A)</label><select id="cmpA"></select></div>
+      <div><label class="lbl" for="cmpB">পরের report (B)</label><select id="cmpB"></select></div>
+     </div>
+     <div class="rowline"><button class="btn btn-primary" id="runCompare">Compare</button><span class="status" id="cmpStatus">আগে অন্তত ২টা audit চালাও</span></div>
+     <div id="cmpOut" style="margin-top:14px"></div>
+    </div>
+   </section>
+
+   <!-- CHECKLIST -->
+   <section class="view" id="view-checklist">
+    <div class="card"><h2>Fix checklist</h2>
+     <p class="hint" id="ckHint">সর্বশেষ report-এর critical + warning গুলো কাজের তালিকা হিসেবে। একটা করে fix করে tick দাও, শেষ হলে আবার audit চালাও।</p>
+     <div class="field"><div class="grow"><select id="ckSelect" aria-label="Report for checklist"></select></div>
+      <button class="btn" id="copyChecklist">Copy checklist</button></div>
+     <div class="progress"><i id="ckBar" style="width:0%"></i></div>
+     <p class="status" id="ckStatus">কোনো report নেই</p>
+     <div style="height:10px"></div><div id="ckList"></div>
+    </div>
+   </section>
+
+   <!-- SCHEDULED -->
+   <section class="view" id="view-scheduled">
+    <div class="card"><h2>Scheduled audit reminders</h2>
+     <p class="hint">সৎ কথা: এই page বন্ধ থাকলে নিজে নিজে audit চলতে পারে না। তাই এখানে reminder plan বানিয়ে calendar (.ics) file download করো — phone/PC calendar ঠিক সময়ে মনে করিয়ে দেবে, তখন এসে audit চালাবে।</p>
+     <div class="field">
+      <div class="grow"><label class="lbl" for="schName">কী audit করবে?</label><input type="text" id="schName" placeholder="যেমন: Portfolio weekly check"></div>
+      <div class="grow"><label class="lbl" for="schFreq">কতদিন পরপর</label><select id="schFreq"><option value="DAILY">প্রতিদিন</option><option value="WEEKLY" selected>প্রতি সপ্তাহে</option><option value="MONTHLY">প্রতি মাসে</option></select></div>
+      <div class="grow"><label class="lbl" for="schTime">সময়</label><input type="time" id="schTime" value="10:00"></div>
+     </div>
+     <div class="rowline"><button class="btn btn-orange" id="addSchedule">Add reminder plan</button><span class="status" id="schStatus">Ready</span></div>
+     <div style="height:14px"></div><div id="schList"></div>
+    </div>
+   </section>
+
+   <!-- TEMPLATES -->
+   <section class="view" id="view-templates">
+    <div class="card"><h2>Audit templates</h2>
+     <p class="hint">কাজ অনুযায়ী template বেছে নিলে সেই দিকের issue-র ওজন বেশি ধরা হয় — score-টা সেই কাজের জন্য কঠোর হয়।</p>
+     <div class="grid2" id="templateGrid"></div>
+    </div>
+    <div class="card"><h2>Report format templates</h2>
+     <p class="hint">সর্বশেষ report কোন format-এ copy করবে বেছে নাও।</p>
+     <div class="rowline" style="margin-top:0">
+      <button class="btn btn-ghost" data-fmt="md">Markdown</button>
+      <button class="btn btn-ghost" data-fmt="short">Short (WhatsApp / chat)</button>
+      <button class="btn btn-ghost" data-fmt="email">Client email</button>
+      <span class="status" id="fmtStatus">আগে একটা audit চালাও</span>
+     </div>
+    </div>
+   </section>
+
+   <!-- METHOD -->
+   <section class="view" id="view-method">
+    <div class="card"><h2>Method — 12 GitHub repo + নিজের 2 gate, একসাথে</h2>
+     <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
+     <div class="grid2" id="methodGrid"></div>
+    </div>
+   </section>
+
+   <!-- SETTINGS -->
+   <section class="view" id="view-settings">
+    <div class="card"><h2>Settings</h2>
+     <p class="hint">এই session-এর জন্য। Page reload দিলে default ফিরে আসবে।</p>
+     <label class="lbl" for="setThreshold">“পাঠানোর মতো” score threshold: <b id="thVal">85</b>/100</label>
+     <input type="range" id="setThreshold" min="50" max="100" value="85" style="width:100%">
+     <div style="height:14px"></div>
+     <label class="lbl">Accent colour</label>
+     <div class="accent-row" id="accentRow">
+      <button class="accent-dot on" data-accent="#246BFD" style="background:#246BFD" aria-label="Blue accent"></button>
+      <button class="accent-dot" data-accent="#0DAB91" style="background:#0DAB91" aria-label="Teal accent"></button>
+      <button class="accent-dot" data-accent="#F28A32" style="background:#F28A32" aria-label="Orange accent"></button>
+      <button class="accent-dot" data-accent="#8058E8" style="background:#8058E8" aria-label="Purple accent"></button>
+     </div>
+     <div style="height:16px"></div>
+     <div class="rowline" style="margin-top:0">
+      <button class="btn" id="togglePass">Passed checks: shown</button>
+      <button class="btn" id="toggleStrict">Demo-gate strict: on</button>
+     </div>
+     <p class="hint" style="margin-top:12px">Demo-gate strict on থাকলে profile section / demo label না থাকা warning হিসেবে ধরা হয়; off থাকলে ওই দুটো check বাদ যায় (নিজের site audit-এর জন্য)।</p>
+    </div>
+   </section>
+
+   <!-- HELP -->
+   <section class="view" id="view-help">
+    <div class="card"><h2>Help</h2><p class="hint">সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নগুলো।</p>
+     <details open><summary>URL audit-এ “CORS block” আসে কেন?</summary><p>বেশিরভাগ website অন্য page-এর browser-কে নিজের HTML পড়তে দেয় না — এটা browser-এর নিরাপত্তা নিয়ম। তখন fake score না বানিয়ে আমরা থামি। সমাধান: ওই page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও। নিজের demo (nayeemahamedabir.cv/demo/…) হলে HTML file সরাসরি Batch-এ দিলেই হবে।</p></details>
+     <details><summary>Score কীভাবে হিসাব হয়?</summary><p>100 থেকে শুরু। প্রতিটা critical/warning issue-র নির্দিষ্ট ওজন কাটা যায়। একটা critical থাকলেই verdict “পাঠানো যাবে না” — score যাই হোক। Template বেছে নিলে সেই দিকের ওজন বাড়ে।</p></details>
+     <details><summary>History কি save থাকে?</summary><p>এই session-এ থাকে। Page বন্ধ করলে মুছে যায়, কারণ এই tool কোনো server-এ data পাঠায় না। রাখতে চাইলে History থেকে JSON export করো; পরে import করলেই সব report ফিরে আসবে।</p></details>
+     <details><summary>Screenshot audit কী মাপে?</summary><p>ছবির প্রতিটা pixel মেপে near-black অংশের %, brightness, সাদা/খালি অংশ আর প্রধান রঙগুলো বের করে। কালো block 25%-এর বেশি হলে critical। Desktop ও mobile — দুটো screenshot আলাদা করে চালাও।</p></details>
+     <details><summary>Fix-এর পর কী করবো?</summary><p>Fix Checklist-এ tick দিয়ে শেষ করো, তারপর একই HTML আবার audit চালাও। Compare-এ আগের আর পরের report পাশাপাশি দেখলে বোঝা যাবে সত্যিই ঠিক হলো কিনা।</p></details>
+    </div>
+   </section>
+
+   <!-- PROFILE -->
+   <section class="view" id="view-profile">
+    <div class="card">
+     <div class="profile-hero">
+      <span class="big-avatar">NA</span>
+      <div style="flex:1 1 220px"><h2 style="font-size:19px">Nayeem Ahamed Abir</h2>
+       <p class="hint" style="margin:2px 0 8px">AI Automation &amp; Digital Marketing Specialist · Bogra, Bangladesh</p>
+       <div class="counts" style="margin-top:0"><span class="badge b">Meta Ads</span><span class="badge g">AI Chatbot</span><span class="badge p">n8n Automation</span><span class="badge y">YouTube SEO</span><span class="badge b">$10/hr</span></div>
+      </div>
+     </div>
+     <div class="rowline">
+      <a class="btn btn-primary" href="https://nayeemahamedabir.cv" target="_blank" rel="noopener">Portfolio খোলো</a>
+      <button class="btn" id="copySig">Copy signature</button>
+      <span class="status" id="sigStatus"></span>
+     </div>
+     <p class="hint" style="margin-top:14px">Demo-র নিচে এই profile-ই থাকার কথা — round photo, নাম, title, service chips, portfolio link। Audit-এর Demo Gate check সেটাই যাচাই করে।</p>
+    </div>
+   </section>
+  </div>
+ </main>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reports=[],lastReport=null,currentFilter="all",schedules=[],checkDone={};
+var settings={threshold:85,showPass:true,strictDemo:true};
+var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Structure","Content"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup"]}};
+
+function toast(msg,kind){var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("toasts").appendChild(el);setTimeout(function(){el.remove()},3600)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function copyText(t,okMsg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(okMsg,"ok")},function(){toast("Copy করা গেল না","err")})}else toast("এই browser-এ clipboard নেই","err")}
+
+/* ---------- navigation ---------- */
+function goView(name){
+ document.querySelectorAll(".nav-item").forEach(function(n){n.classList.toggle("active",n.dataset.view===name)});
+ document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
+ if(name==="history")renderHistory();
+ if(name==="saved")renderSaved();
+ if(name==="compare")fillCompare();
+ if(name==="checklist")renderChecklist();
+ window.scrollTo({top:0});
+}
+document.querySelectorAll(".nav-item").forEach(function(n){n.addEventListener("click",function(){goView(n.dataset.view)})});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x===t)});
+ ["html","url","shot"].forEach(function(k){$("panel-"+k).style.display=k===t.dataset.tab?"block":"none"});
+})});
+
+/* ---------- method + templates ---------- */
+var METHODS=[
+ ["microsoft/playwright","Desktop + mobile viewport, overflow ও click-test ধারণা — screenshot-এর আকার ও কালো block মাপায় প্রয়োগ।"],
+ ["dequelabs/axe-core","Accessibility: alt text, label, button name, heading order, lang attribute।"],
+ ["GoogleChrome/lighthouse-ci","SEO ও best-practice: title, meta description, viewport, heading structure।"],
+ ["JustinBeckwith/linkinator","ভাঙা/খালি link, javascript: link, target=_blank-এ rel না থাকা।"],
+ ["pa11y/pa11y","Contrast ও readable text — inline colour যাচাই।"],
+ ["html-validate/html-validate","Duplicate id, deprecated tag, খালি heading-এর মতো markup ভুল।"],
+ ["webhintio/hint","Meta, charset, doctype — page-এর মৌলিক hygiene।"],
+ ["harlan-zw/unlighthouse","এক নজরে পুরো page-এর score ও verdict — এই dashboard-এর ধারণা।"],
+ ["sitespeedio/sitespeed.io","ওজন: inline style/script সংখ্যা, ছবির সংখ্যা — ভারী page সতর্কতা।"],
+ ["cypress-io/cypress","User-flow ধারণা: CTA, form, submit button আছে কিনা — visitor কাজটা শেষ করতে পারবে তো?"],
+ ["puppeteer/puppeteer","Headless browser ধারণা: interactive element গোনা, মরা button ধরা।"],
+ ["GoogleChrome/web-vitals","CLS/LCP ধারণা: ছবিতে width/height না থাকলে layout লাফায়, lazy-load না থাকলে ভারী হয়।"],
+ ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
+ ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
+];
+$("methodGrid").innerHTML=METHODS.map(function(m){return '<div class="metric"><h4><span>▸</span> '+esc(m[0])+'</h4><p>'+esc(m[1])+'</p></div>'}).join("");
+
+var TEMPLATES=[
+ ["full","Full audit","সব category সমান ওজনে। সাধারণ যাচাইয়ের জন্য।","#246BFD"],
+ ["demo","Demo Gate","Client demo পাঠানোর আগের strict gate — fact-check, কালো section, profile, CTA-র ওজন বেশি।","#F28A32"],
+ ["seo","SEO focus","Title, meta, heading, content — search-এ দেখানোর দিকটা কঠোরভাবে।","#0DAB91"],
+ ["a11y","Accessibility focus","Alt, label, button name, mobile viewport — সবার জন্য usable কিনা।","#8058E8"],
+ ["perf","Performance focus","Inline style/script ওজন, markup hygiene — ভারী page ধরা।","#246BFD"]
+];
+$("templateGrid").innerHTML=TEMPLATES.map(function(t){
+ return '<div class="metric"><h4><span style="color:'+t[3]+'">●</span> '+t[1]+'</h4><p>'+t[2]+'</p><div class="rowline"><button class="btn btn-sm btn-ghost" data-template="'+t[0]+'">Use template</button></div></div>';
+}).join("");
+$("templateGrid").addEventListener("click",function(e){
+ var b=e.target.closest("[data-template]");if(!b)return;
+ $("presetSel").value=b.dataset.template;goView("audit");
+ toast("Template সেট হয়েছে: "+PRESETS[b.dataset.template].name,"ok");
+});
+
+/* ---------- audit engine ---------- */
+function auditHTML(html,label,presetKey){
+ var issues=[];
+ function add(sev,cat,title,detail,fix,weight){issues.push({sev:sev,cat:cat,title:title,detail:detail||"",fix:fix||"",weight:weight||0})}
+ var doc=new DOMParser().parseFromString(html,"text/html");
+ var text=(doc.body?doc.body.textContent:"").replace(/\s+/g," ");
+ var raw=html;
+
+ if(/^\s*<!doctype html/i.test(raw))add("pass","Markup","Doctype present");
+ else add("warning","Markup","Missing <!DOCTYPE html>","Browser quirks mode-এ যেতে পারে।","File-এর একদম শুরুতে <!DOCTYPE html> বসাও।",4);
+ if(doc.querySelector('meta[charset]'))add("pass","Markup","Charset declared");
+ else add("warning","Markup","Charset meta নেই","বাংলা লেখা ভাঙা দেখাতে পারে।",'<meta charset="utf-8"> দাও।',3);
+
+ var title=(doc.title||"").trim();
+ if(!title)add("critical","SEO","No <title>","Tab ও search result-এ নাম দেখাবে না।","ব্যবসার নাম + সেবা দিয়ে title দাও।",10);
+ else if(title.length<12)add("warning","SEO","Title খুব ছোট: “"+title+"”","","আরেকটু বর্ণনামূলক title দাও।",3);
+ else add("pass","SEO","Title ঠিক আছে: “"+title.slice(0,70)+"”");
+
+ var meta=doc.querySelector('meta[name="description"]');
+ if(!meta||!(meta.getAttribute("content")||"").trim())add("warning","SEO","Meta description নেই","Search/share preview দুর্বল হবে।","120–160 অক্ষরের description যোগ করো।",5);
+ else add("pass","SEO","Meta description আছে");
+
+ if(doc.querySelector('meta[name="viewport"]'))add("pass","Mobile","Viewport meta আছে");
+ else add("critical","Mobile","Viewport meta নেই","Mobile-এ page zoom-out হয়ে ছোট দেখাবে।",'<meta name="viewport" content="width=device-width, initial-scale=1"> যোগ করো।',10);
+
+ var lang=doc.documentElement.getAttribute("lang");
+ if(lang)add("pass","Accessibility","html lang=\""+lang+"\"");
+ else add("warning","Accessibility","html lang attribute নেই","Screen reader ভাষা বুঝবে না।",'<html lang="en"> দাও।',3);
+
+ var h1=doc.querySelectorAll("h1");
+ if(h1.length===0)add("critical","Structure","কোনো <h1> নেই","Page-এর মূল headline নেই।","একটা স্পষ্ট H1 বসাও।",8);
+ else if(h1.length>1)add("warning","Structure",h1.length+"টা <h1> আছে","সাধারণত একটাই H1 ভালো।","বাকিগুলো H2 করো।",4);
+ else add("pass","Structure","একটাই H1: “"+h1[0].textContent.trim().slice(0,60)+"”");
+
+ var emptyHead=0;doc.querySelectorAll("h1,h2,h3,h4").forEach(function(h){if(!h.textContent.trim())emptyHead++});
+ if(emptyHead)add("warning","Structure",emptyHead+"টা খালি heading","","খালি heading সরাও বা লেখা দাও।",3);
+
+ var imgs=doc.querySelectorAll("img"),noAlt=0,noDim=0,noLazy=0;
+ imgs.forEach(function(im){if(im.getAttribute("alt")===null)noAlt++;if(!im.getAttribute("width")&&!im.getAttribute("height"))noDim++;if(im.getAttribute("loading")!=="lazy")noLazy++});
+ if(imgs.length===0)add("warning","Content","কোনো ছবি নেই","Demo ফাঁকা/অসম্পূর্ণ লাগতে পারে।","আসল ব্যবসার ছবি বা প্রাসঙ্গিক ছবি দাও।",3);
+ else{
+  if(noAlt)add("warning","Accessibility",noAlt+"/"+imgs.length+" ছবিতে alt নেই","","প্রতিটা ছবিতে অর্থবহ alt দাও।",Math.min(8,noAlt*2));
+  else add("pass","Accessibility","সব "+imgs.length+" ছবিতে alt আছে");
+  if(noDim>=3)add("warning","Performance",noDim+"টা ছবিতে width/height নেই (web-vitals CLS)","Load-এর সময় layout লাফাবে।","width/height বা aspect-ratio দাও।",4);
+  if(imgs.length>=6&&noLazy===imgs.length)add("warning","Performance","কোনো ছবিতেই loading=lazy নেই","সব ছবি একসাথে load হয়ে page ভারী হবে।","নিচের ছবিগুলোতে loading=\"lazy\" দাও।",3);
+ }
+
+ var links=doc.querySelectorAll("a"),dead=0,jsLinks=0,noRel=0;
+ links.forEach(function(a){var href=(a.getAttribute("href")||"").trim();
+  if(!href||href==="#")dead++;
+  if(/^javascript:/i.test(href))jsLinks++;
+  if(a.getAttribute("target")==="_blank"&&!/noopener/.test(a.getAttribute("rel")||""))noRel++;});
+ if(dead)add("critical","Links",dead+"টা মরা link (href খালি বা #)","Click করলে কোথাও যাবে না — client-এর সামনে লজ্জা।","আসল URL দাও, নাহলে button বানাও।",Math.min(12,dead*3));
+ if(jsLinks)add("warning","Links",jsLinks+"টা javascript: link","","আসল handler ব্যবহার করো।",4);
+ if(noRel)add("warning","Links",noRel+"টা target=_blank link-এ rel=noopener নেই","","rel=\"noopener\" যোগ করো।",2);
+ if(links.length&&!dead&&!jsLinks)add("pass","Links",links.length+"টা link, মরা link নেই");
+
+ var btns=doc.querySelectorAll("button"),noName=0;
+ btns.forEach(function(b){if(!b.textContent.trim()&&!b.getAttribute("aria-label"))noName++});
+ if(noName)add("warning","Accessibility",noName+"টা button-এর নাম নেই","Icon-only button-এ aria-label লাগবে।","aria-label যোগ করো।",Math.min(6,noName*2));
+ else if(btns.length)add("pass","Accessibility",btns.length+"টা button-এরই নাম আছে");
+
+ var inputs=doc.querySelectorAll("input,textarea,select"),noLabel=0;
+ inputs.forEach(function(inp){var id=inp.id;
+  if(inp.type==="hidden")return;
+  if(!inp.getAttribute("aria-label")&&!(id&&doc.querySelector('label[for="'+id+'"]'))&&!inp.closest("label"))noLabel++;});
+ if(noLabel)add("warning","Forms",noLabel+"টা form field-এ label নেই","","<label> বা aria-label দাও।",Math.min(8,noLabel*2));
+ else if(inputs.length)add("pass","Forms","সব form field-এ label আছে");
+
+ var forms=doc.querySelectorAll("form"),noSubmit=0;
+ forms.forEach(function(f){if(!f.querySelector('button,input[type="submit"]'))noSubmit++});
+ if(noSubmit)add("warning","Forms",noSubmit+"টা form-এ submit button নেই (cypress flow)","Visitor form পূরণ করে পাঠাতে পারবে না।","Submit button যোগ করো।",5);
+
+ var ids={},dup=0;
+ doc.querySelectorAll("[id]").forEach(function(el){if(ids[el.id])dup++;ids[el.id]=1});
+ if(dup)add("warning","Markup",dup+"টা duplicate id","JS/anchor ভুল জায়গায় যেতে পারে।","প্রতিটা id unique করো।",4);
+
+ var dep=doc.querySelectorAll("marquee,center,font,blink").length;
+ if(dep)add("warning","Markup",dep+"টা deprecated tag (marquee/center/font)","","CSS দিয়ে বদলাও।",3);
+
+ var blackHits=(raw.match(/background(?:-color)?\s*:\s*(#000(?:000)?\b|black\b|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/gi)||[]).length;
+ if(blackHits)add("critical","Design",blackHits+" জায়গায় খাঁটি কালো background","এটাই সেই “কালো হয়ে গেছে” সমস্যা — theme-এর রঙের বদলে কালো block।","Lead-এর আসল palette-এর গাঢ় shade ব্যবহার করো, খাঁটি কালো নয়।",Math.min(14,blackHits*5));
+ else add("pass","Design","খাঁটি কালো background পাওয়া যায়নি");
+
+ var inlineStyles=(raw.match(/\sstyle\s*=/gi)||[]).length;
+ if(inlineStyles>40)add("warning","Performance",inlineStyles+"টা inline style","রক্ষণাবেক্ষণ কঠিন, theme বদলানো যায় না।","CSS class-এ সরাও।",4);
+ var scripts=doc.querySelectorAll("script").length;
+ if(scripts>8)add("warning","Performance",scripts+"টা <script> tag","","অপ্রয়োজনীয় script কমাও।",3);
+ var kb=Math.round(raw.length/1024);
+ if(kb>400)add("warning","Performance","HTML file বড় ("+kb+" KB)","","অপ্রয়োজনীয় code/ছবি কমাও।",3);
+ else add("pass","Performance","HTML ওজন ঠিক আছে ("+kb+" KB)");
+
+ if(/lorem ipsum/i.test(text))add("critical","Fact-check","Lorem ipsum placeholder লেখা রয়ে গেছে","Client দেখলেই বুঝবে অসম্পূর্ণ।","আসল লেখা বসাও।",10);
+ if(/\b(123[- ]?456|555[- ]?01\d\d|000[- ]?000|xxx[- ]?xxx)/i.test(text))add("critical","Fact-check","Placeholder phone নম্বর আছে","ভুল নম্বর = client-এর আস্থা শেষ।","Lead-এর আসল নম্বর যাচাই করে বসাও।",10);
+ if(/your (business|company) name|example\.com|placeholder/i.test(text))add("warning","Fact-check","Placeholder নাম/URL রয়ে গেছে","","আসল নাম ও link বসাও।",5);
+ if(/\b(guaranteed|100% success|#1 in|best in town|money-back guarantee)\b/i.test(text))add("warning","Fact-check","যাচাইহীন বড় দাবি আছে","বানানো claim client-এর ক্ষতি করতে পারে।","প্রমাণ না থাকলে দাবি সরাও।",5);
+
+ if(/book|call now|get started|contact|appointment|order/i.test(text))add("pass","Conversion","CTA (book/call/contact) আছে");
+ else add("warning","Conversion","স্পষ্ট CTA পাওয়া যায়নি","Visitor পরের ধাপ বুঝবে না।","Book/Call বাটন স্পষ্ট জায়গায় দাও।",5);
+
+ if(settings.strictDemo){
+  if(/nayeem ahamed abir|hire the expert|nayeemahamedabir\.cv/i.test(raw))add("pass","Demo gate","Hire-the-Expert / Abir profile আছে");
+  else add("warning","Demo gate","নিচে Abir-এর profile section নেই","Demo-তে round photo, নাম, title, portfolio link থাকার কথা।","Hire the Expert section যোগ করো।",6);
+  if(/\bdemo\b/i.test(text))add("pass","Demo gate","“Demo” label আছে");
+  else add("warning","Demo gate","Demo label পাওয়া যায়নি","Client যেন বোঝে এটা concept demo।","ছোট্ট demo label দাও।",3);
+ }
+
+ var words=text.split(/\s+/).filter(Boolean).length;
+ if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
+
+ return finish(issues,label,null,presetKey||"full");
+}
+
+function finish(issues,label,metrics,presetKey){
+ var preset=PRESETS[presetKey]||PRESETS.full;
+ var penalty=issues.reduce(function(s,i){
+  var w=i.weight||0;
+  if(preset.cats)w*=preset.cats.indexOf(i.cat)>=0?1.6:0.5;
+  return s+w;
+ },0);
+ var score=Math.max(0,Math.min(100,Math.round(100-penalty)));
+ var crit=issues.filter(function(i){return i.sev==="critical"}).length;
+ var verdict=crit>0?"⛔ পাঠানো যাবে না — আগে critical fix করো":(score>=settings.threshold?"✅ পাঠানোর মতো অবস্থা":(score>=65?"⚠️ কাছাকাছি — warning গুলো ঠিক করে আবার চালাও":"⛔ অনেক কাজ বাকি"));
+ var rep={id:Date.now()+Math.random().toString(36).slice(2,7),label:label,score:score,verdict:verdict,issues:issues,metrics:metrics||null,preset:preset.name,when:new Date().toLocaleString(),saved:false};
+ reports.unshift(rep);lastReport=rep;
+ updateStats();renderReport(rep);
+ return rep;
+}
+
+function counts(r){return{crit:r.issues.filter(function(i){return i.sev==="critical"}).length,warn:r.issues.filter(function(i){return i.sev==="warning"}).length,pass:r.issues.filter(function(i){return i.sev==="pass"}).length}}
+function scoreColor(s){return s>=settings.threshold?"#0DAB91":(s>=65?"#F28A32":"#E5484D")}
+function updateStats(){
+ $("runChip").textContent=reports.length+(reports.length===1?" audit":" audits")+" this session";
+ $("statRuns").textContent=reports.length;
+ $("statBest").textContent=reports.length?Math.max.apply(null,reports.map(function(r){return r.score})):"–";
+ var sv=reports.filter(function(r){return r.saved}).length;
+ $("statSaved").textContent=sv;$("histPill").textContent=reports.length;$("savedPill").textContent=sv;
+}
+
+function renderReport(r){
+ $("emptyState").style.display="none";$("results").style.display="block";
+ $("ringArc").style.stroke=scoreColor(r.score);
+ $("ringArc").style.strokeDashoffset=String(263.9*(1-r.score/100));
+ $("ringNum").textContent=r.score;
+ $("verdict").textContent=r.verdict;
+ $("scoreSub").textContent=r.label+" · "+r.preset+" · "+r.when;
+ var c=counts(r);
+ $("counts").innerHTML='<span class="badge r">'+c.crit+' critical</span><span class="badge y">'+c.warn+' warning</span><span class="badge g">'+c.pass+' passed</span>';
+ $("saveReport").textContent=r.saved?"★ Saved":"☆ Save";
+ $("extraMetrics").innerHTML=r.metrics?'<div class="grid2">'+r.metrics+'</div>':"";
+ var list=r.issues.filter(function(i){
+  if(currentFilter!=="all")return i.sev===currentFilter;
+  return settings.showPass||i.sev!=="pass";
+ });
+ var order={critical:0,warning:1,pass:2};
+ list=list.slice().sort(function(a,b){return order[a.sev]-order[b.sev]});
+ $("issueList").innerHTML=list.length?list.map(function(i){
+  var icon=i.sev==="critical"?"✕":(i.sev==="warning"?"!":"✓");
+  return '<div class="issue"><span class="sev '+i.sev+'">'+icon+'</span><div><span class="cat">'+esc(i.cat)+'</span><h4>'+esc(i.title)+'</h4>'
+   +(i.detail?'<p>'+esc(i.detail)+'</p>':"")+(i.fix?'<p class="fix">Fix: '+esc(i.fix)+'</p>':"")+'</div></div>';
+ }).join(""):'<div class="empty">এই filter-এ কিছু নেই।</div>';
+}
+$("filters").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ currentFilter=b.dataset.f;
+ document.querySelectorAll("#filters button").forEach(function(x){x.classList.toggle("active",x===b)});
+ if(lastReport)renderReport(lastReport);
+});
+$("saveReport").addEventListener("click",function(){
+ if(!lastReport)return;lastReport.saved=!lastReport.saved;updateStats();renderReport(lastReport);
+ toast(lastReport.saved?"Report save হয়েছে ★":"Save সরানো হয়েছে","ok");
+});
+$("goChecklist").addEventListener("click",function(){goView("checklist")});
+
+/* ---------- samples + HTML tab ---------- */
+var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title></head><body>",
+"<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
+"<a href='#'>Book now</a> <a href=''>Call us</a></header>",
+"<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p>",
+"<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
+"<form><input type='text' placeholder='Your name'><button></button></form>",
+"<p>Your business name here. Visit example.com for more.</p></section>","</body></html>"].join("\n");
+var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
+"<title>Beck Family Dental — Gentle Dental Care in Austin</title>",
+"<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
+"<style>body{font-family:sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
+"<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
+"<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin.</p>",
+"<img src='clinic.jpg' alt='Inside Beck Family Dental clinic' width='800' height='500' loading='lazy'>",
+"<h2>Contact</h2><form><label for='nm'>Your name</label><input id='nm' type='text'><button type='submit'>Request callback</button></form></main>",
+"<footer><h2>Hire the Expert</h2><p>Nayeem Ahamed Abir — AI Automation and Digital Marketing Specialist.</p>",
+"<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a></footer></body></html>"].join("\n");
+
+$("runHtml").addEventListener("click",function(){
+ var html=$("htmlInput").value.trim();
+ if(html.length<40){$("htmlStatus").textContent="আগে HTML paste করো (বা sample চালাও)";$("htmlStatus").className="status err";return}
+ var label=$("labelInput").value.trim()||"Pasted HTML";
+ var r=auditHTML(html,label,$("presetSel").value);
+ $("htmlStatus").textContent="Audit done · score "+r.score+"/100 · History-তে save হয়েছে";$("htmlStatus").className="status ok";
+ toast("Audit শেষ — score "+r.score+"/100",r.score>=65?"ok":"err");
+});
+$("loadSample").addEventListener("click",function(){
+ $("htmlInput").value=SAMPLE;$("labelInput").value="Flawed sample";
+ var r=auditHTML(SAMPLE,"Flawed sample (ইচ্ছে করে ভুল রাখা)",$("presetSel").value);
+ $("htmlStatus").textContent="Sample audit done · score "+r.score+"/100 — critical গুলো দেখো";$("htmlStatus").className="status err";
+ $("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("loadGood").addEventListener("click",function(){
+ $("htmlInput").value=GOOD;$("labelInput").value="Clean sample";
+ var r=auditHTML(GOOD,"Clean sample",$("presetSel").value);
+ $("htmlStatus").textContent="Clean sample · score "+r.score+"/100";$("htmlStatus").className="status ok";
+ $("results").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("clearHtml").addEventListener("click",function(){$("htmlInput").value="";$("htmlStatus").textContent="Ready";$("htmlStatus").className="status"});
+
+/* ---------- URL tab (honest CORS) ---------- */
+function fetchAudit(url){
+ return fetch(url,{mode:"cors"}).then(function(res){
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  return res.text();
+ }).then(function(html){return auditHTML(html,url,$("presetSel").value)});
+}
+$("runUrl").addEventListener("click",function(){
+ var url=$("urlInput").value.trim(),st=$("urlStatus");
+ if(!/^https?:\/\/.+\..+/.test(url)){st.textContent="সঠিক URL দাও, যেমন https://example.com";st.className="status err";return}
+ st.textContent="Fetch করার চেষ্টা চলছে…";st.className="status";
+ fetchAudit(url).then(function(r){
+  st.textContent="Fetched & audited · score "+r.score+"/100";st.className="status ok";
+ }).catch(function(){
+  st.textContent="⛔ এই site browser থেকে সরাসরি পড়া গেল না (CORS block) — fake report বানাইনি। Page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।";
+  st.className="status err";toast("CORS block — HTML paste বা screenshot দাও","err");
+ });
+});
+
+/* ---------- screenshot ---------- */
+var drop=$("drop"),fileInput=$("shotFile");
+drop.addEventListener("click",function(){fileInput.click()});
+["dragover","dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.toggle("drag",ev==="dragover");if(ev==="drop"&&e.dataTransfer.files[0])analyzeShot(e.dataTransfer.files[0])})});
+fileInput.addEventListener("change",function(){if(fileInput.files[0])analyzeShot(fileInput.files[0])});
+function analyzeShot(file){
+ if(!/^image\//.test(file.type)){$("shotStatus").textContent="ছবির file দাও (PNG/JPG/WebP)";$("shotStatus").className="status err";return}
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){
+  var prev=$("shotPreview");prev.src=url;prev.style.display="block";
+  var W=160,H=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth));
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var ctx=cv.getContext("2d");ctx.drawImage(img,0,0,W,H);
+  var data=ctx.getImageData(0,0,W,H).data;
+  var total=W*H,black=0,white=0,bright=0,buckets={};
+  for(var i=0;i<data.length;i+=4){
+   var r=data[i],g=data[i+1],b=data[i+2],lum=0.2126*r+0.7152*g+0.0722*b;bright+=lum;
+   if(lum<18)black++;if(lum>242)white++;
+   var key=((r>>5)<<6)|((g>>5)<<3)|(b>>5);buckets[key]=(buckets[key]||0)+1;
+  }
+  var blackPct=Math.round(black/total*100),whitePct=Math.round(white/total*100),avg=Math.round(bright/total);
+  var top=Object.keys(buckets).sort(function(a,b){return buckets[b]-buckets[a]}).slice(0,6).map(function(k){
+   k=+k;var hex="#"+[((k>>6)&7)*36,((k>>3)&7)*36,(k&7)*36].map(function(v){return Math.min(255,v).toString(16).padStart(2,"0")}).join("");
+   return{hex:hex,pct:Math.round(buckets[k]/total*100)};
+  });
+  var issues=[];
+  function add(sev,cat,title,detail,fix,w){issues.push({sev:sev,cat:cat,title:title,detail:detail||"",fix:fix||"",weight:w||0})}
+  if(blackPct>=25)add("critical","Design","Screenshot-এর "+blackPct+"% প্রায় খাঁটি কালো","কালো block/section theme নষ্ট করছে।","কালো অংশ lead-এর palette-এর রঙে বদলে আবার screenshot নাও।",30);
+  else if(blackPct>=12)add("warning","Design","কালো অংশ "+blackPct+"%","গাঢ় section বেশি ভারী লাগতে পারে।","Theme-এর গাঢ় shade ঠিক আছে কিনা চোখে যাচাই করো।",12);
+  else add("pass","Design","কালো block নেই বললেই চলে ("+blackPct+"%)");
+  if(whitePct>=70)add("warning","Design","Screenshot-এর "+whitePct+"% প্রায় সাদা/খালি","অংশটা ফাঁকা বা load হয়নি এমন লাগতে পারে।","Content ঠিকমতো এসেছে কিনা দেখো।",12);
+  if(avg<45)add("warning","Design","সামগ্রিক brightness খুব কম ("+avg+"/255)","","আলো/contrast বাড়াও।",10);
+  else if(avg>225)add("warning","Design","সামগ্রিক brightness খুব বেশি ("+avg+"/255), লেখা ধুয়ে যেতে পারে","","Text contrast যাচাই করো।",8);
+  else add("pass","Design","Brightness স্বাভাবিক ("+avg+"/255)");
+  var variety=Object.keys(buckets).length;
+  if(variety<14)add("warning","Design","রঙের variety কম ("+variety+" ধাঁচ)","Page একরঙা/অসম্পূর্ণ লাগতে পারে।","Theme-এর accent রঙ ঠিকমতো এসেছে কিনা দেখো।",8);
+  else add("pass","Design","রঙের variety ঠিক আছে ("+variety+" ধাঁচ)");
+  var ratio=img.naturalWidth/img.naturalHeight;
+  add("pass","Capture","Screenshot "+img.naturalWidth+"×"+img.naturalHeight+" ("+(ratio<0.8?"mobile ধাঁচ":ratio>1.4?"desktop ধাঁচ":"মাঝারি")+")","Desktop ও mobile — দুটোই আলাদা করে audit করো।");
+  var metrics='<div class="metric"><div class="lbl2">Near-black area</div><div class="val">'+blackPct+'%</div><p>25%+ হলে critical</p></div>'
+   +'<div class="metric"><div class="lbl2">Brightness</div><div class="val">'+avg+'<small style="font-size:12px;color:var(--muted)"> /255</small></div><p>সাদা/খালি অংশ '+whitePct+'%</p></div>'
+   +'<div class="metric"><div class="lbl2">Dominant colours</div><div class="swatches">'
+   +top.map(function(c){return '<span class="sw"><i style="background:'+c.hex+'"></i>'+c.hex+'<br>'+c.pct+'%</span>'}).join("")+'</div></div>';
+  var rep=finish(issues,"Screenshot: "+file.name,metrics,"full");
+  $("shotStatus").textContent="Screenshot audit done · score "+rep.score+"/100";$("shotStatus").className="status ok";
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+ };
+ img.onerror=function(){$("shotStatus").textContent="ছবিটা পড়া গেল না — অন্য file দাও";$("shotStatus").className="status err"};
+ img.src=url;
+}
+
+/* ---------- history / saved ---------- */
+function histRow(r){
+ var c=counts(r),col=scoreColor(r.score);
+ return '<div class="hist-row"><span class="score-chip" style="background:'+col+'1A;color:'+col+'">'+r.score+'</span>'
+  +'<div class="hist-main"><b>'+esc(r.label)+'</b><span>'+esc(r.preset)+' · '+esc(r.when)+' · '+c.crit+' critical · '+c.warn+' warning</span></div>'
+  +'<button class="star'+(r.saved?" on":"")+'" data-star="'+r.id+'" aria-label="Save report">★</button>'
+  +'<button class="btn btn-sm btn-ghost" data-open="'+r.id+'">Open</button>'
+  +'<button class="btn btn-sm btn-danger" data-del="'+r.id+'">Delete</button></div>';
+}
+function renderHistory(){
+ var q=($("histSearch").value||"").toLowerCase();
+ var list=reports.filter(function(r){return r.label.toLowerCase().indexOf(q)>=0});
+ $("histList").innerHTML=list.length?list.map(histRow).join(""):'<div class="empty">কোনো audit নেই এখনো। New Audit থেকে একটা চালাও।</div>';
+}
+function renderSaved(){
+ var list=reports.filter(function(r){return r.saved});
+ $("savedList").innerHTML=list.length?list.map(histRow).join(""):'<div class="empty">Save করা report নেই। Report-এর পাশে ☆ Save চাপলেই এখানে আসবে।</div>';
+}
+document.addEventListener("click",function(e){
+ var open=e.target.closest("[data-open]"),del=e.target.closest("[data-del]"),star=e.target.closest("[data-star]");
+ if(open){var r=reports.filter(function(x){return x.id===open.dataset.open})[0];if(r){lastReport=r;goView("audit");renderReport(r);$("results").scrollIntoView({behavior:"smooth"})}}
+ if(del){reports=reports.filter(function(x){return x.id!==del.dataset.del});updateStats();renderHistory();renderSaved();toast("Report মুছে ফেলা হয়েছে","ok")}
+ if(star){var s=reports.filter(function(x){return x.id===star.dataset.star})[0];if(s){s.saved=!s.saved;updateStats();renderHistory();renderSaved();if(lastReport&&lastReport.id===s.id)renderReport(s)}}
+});
+$("histSearch").addEventListener("input",renderHistory);
+$("clearHist").addEventListener("click",function(){reports=[];lastReport=null;updateStats();renderHistory();toast("History পরিষ্কার হয়েছে","ok")});
+$("exportHist").addEventListener("click",function(){
+ if(!reports.length){toast("Export করার মতো report নেই","err");return}
+ var slim=reports.map(function(r){return{id:r.id,label:r.label,score:r.score,verdict:r.verdict,preset:r.preset,when:r.when,saved:r.saved,issues:r.issues}});
+ download(new Blob([JSON.stringify(slim,null,2)],{type:"application/json"}),"audit-history.json");
+ toast("History export হয়েছে","ok");
+});
+$("importHistBtn").addEventListener("click",function(){$("importHist").click()});
+$("importHist").addEventListener("change",function(){
+ var f=$("importHist").files[0];if(!f)return;
+ f.text().then(function(t){
+  try{
+   var arr=JSON.parse(t);if(!Array.isArray(arr))throw new Error("bad");
+   arr.forEach(function(r){if(r&&r.label&&r.issues)reports.push({id:r.id||("imp"+Math.random()),label:r.label,score:r.score||0,verdict:r.verdict||"",preset:r.preset||"Imported",when:r.when||"",saved:!!r.saved,issues:r.issues,metrics:null})});
+   updateStats();renderHistory();toast(arr.length+"টা report import হয়েছে","ok");
+  }catch(err){toast("এই file-টা ঠিক JSON history নয়","err")}
+ });
+});
+function download(blob,name){
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+
+/* ---------- batch ---------- */
+var batchDrop=$("batchDrop"),batchFiles=$("batchFiles");
+batchDrop.addEventListener("click",function(){batchFiles.click()});
+["dragover","dragleave","drop"].forEach(function(ev){batchDrop.addEventListener(ev,function(e){e.preventDefault();batchDrop.classList.toggle("drag",ev==="dragover");if(ev==="drop")runBatchFiles(e.dataTransfer.files)})});
+batchFiles.addEventListener("change",function(){runBatchFiles(batchFiles.files)});
+function runBatchFiles(files){
+ var list=Array.prototype.slice.call(files||[]);
+ if(!list.length)return;
+ $("batchStatus").textContent=list.length+"টা file audit চলছে…";$("batchStatus").className="status";
+ var done=0,rows=[];
+ list.forEach(function(f){
+  f.text().then(function(html){
+   var r=auditHTML(html,"Batch: "+f.name,$("presetSel").value);
+   rows.push(histRow(r));done++;
+   $("batchResults").innerHTML=rows.join("");
+   if(done===list.length){$("batchStatus").textContent="Batch শেষ · "+done+"টা report History-তে আছে";$("batchStatus").className="status ok";toast("Batch audit শেষ: "+done+"টা","ok")}
+  });
+ });
+}
+$("runBatchUrls").addEventListener("click",function(){
+ var urls=$("batchUrls").value.split(/\n/).map(function(s){return s.trim()}).filter(Boolean);
+ if(!urls.length){$("batchStatus").textContent="আগে URL list দাও";$("batchStatus").className="status err";return}
+ $("batchStatus").textContent=urls.length+"টা URL audit চলছে…";$("batchStatus").className="status";
+ var rows=[],i=0;
+ function next(){
+  if(i>=urls.length){$("batchStatus").textContent="Batch শেষ · History দেখো";$("batchStatus").className="status ok";return}
+  var url=urls[i++];
+  fetchAudit(url).then(function(r){rows.push(histRow(r))}).catch(function(){
+   rows.push('<div class="hist-row"><span class="score-chip" style="background:#FDECEC;color:#E5484D">✕</span><div class="hist-main"><b>'+esc(url)+'</b><span>CORS blocked — HTML paste করে audit করো</span></div></div>');
+  }).then(function(){$("batchResults").innerHTML=rows.join("");next()});
+ }
+ next();
+});
+
+/* ---------- compare ---------- */
+function fillCompare(){
+ var opts=reports.map(function(r){return '<option value="'+r.id+'">'+esc(r.label)+" — "+r.score+"/100 ("+esc(r.when)+")</option>"}).join("");
+ $("cmpA").innerHTML=opts;$("cmpB").innerHTML=opts;
+ if(reports.length>1){$("cmpA").selectedIndex=1;$("cmpB").selectedIndex=0;$("cmpStatus").textContent="Ready"}
+ else $("cmpStatus").textContent="আগে অন্তত ২টা audit চালাও";
+}
+$("runCompare").addEventListener("click",function(){
+ var a=reports.filter(function(r){return r.id===$("cmpA").value})[0];
+ var b=reports.filter(function(r){return r.id===$("cmpB").value})[0];
+ if(!a||!b){$("cmpStatus").textContent="২টা report বেছে নাও";$("cmpStatus").className="status err";return}
+ var d=b.score-a.score,ca=counts(a),cb=counts(b);
+ var titlesA={},titlesB={};
+ a.issues.forEach(function(i){if(i.sev!=="pass")titlesA[i.title]=1});
+ b.issues.forEach(function(i){if(i.sev!=="pass")titlesB[i.title]=1});
+ var fixed=Object.keys(titlesA).filter(function(t){return !titlesB[t]});
+ var added=Object.keys(titlesB).filter(function(t){return !titlesA[t]});
+ $("cmpOut").innerHTML='<div class="compare-grid">'
+  +'<div class="metric"><div class="lbl2">A · '+esc(a.label)+'</div><div class="val">'+a.score+'/100</div><p>'+ca.crit+' critical · '+ca.warn+' warning · '+ca.pass+' passed</p></div>'
+  +'<div class="metric"><div class="lbl2">B · '+esc(b.label)+'</div><div class="val">'+b.score+'/100</div><p>'+cb.crit+' critical · '+cb.warn+' warning · '+cb.pass+' passed</p></div></div>'
+  +'<p style="margin-top:14px">Score change: <span class="delta" style="color:'+(d>0?"#0DAB91":d<0?"#E5484D":"#66738C")+'">'+(d>0?"+":"")+d+'</span></p>'
+  +'<div class="grid2"><div class="metric"><div class="lbl2">ঠিক হয়েছে ('+fixed.length+')</div>'+(fixed.length?fixed.map(function(t){return '<p>✓ '+esc(t)+'</p>'}).join(""):'<p>কিছুই বদলায়নি</p>')+'</div>'
+  +'<div class="metric"><div class="lbl2">নতুন সমস্যা ('+added.length+')</div>'+(added.length?added.map(function(t){return '<p>✕ '+esc(t)+'</p>'}).join(""):'<p>নতুন সমস্যা নেই</p>')+'</div></div>';
+ $("cmpStatus").textContent="Compare done";$("cmpStatus").className="status ok";
+});
+
+/* ---------- checklist ---------- */
+function renderChecklist(){
+ var sel=$("ckSelect");
+ sel.innerHTML=reports.map(function(r){return '<option value="'+r.id+'">'+esc(r.label)+" — "+r.score+"/100</option>"}).join("");
+ if(lastReport)sel.value=lastReport.id;
+ drawChecklist();
+}
+$("ckSelect").addEventListener("change",drawChecklist);
+function ckItems(){
+ var r=reports.filter(function(x){return x.id===$("ckSelect").value})[0];
+ if(!r)return{report:null,items:[]};
+ return{report:r,items:r.issues.filter(function(i){return i.sev!=="pass"})};
+}
+function drawChecklist(){
+ var data=ckItems(),r=data.report,items=data.items;
+ if(!r){$("ckList").innerHTML='<div class="empty">আগে একটা audit চালাও — তার fix গুলো এখানে আসবে।</div>';$("ckStatus").textContent="কোনো report নেই";$("ckBar").style.width="0%";return}
+ if(!items.length){$("ckList").innerHTML='<div class="empty">এই report-এ কোনো fix বাকি নেই। ✅</div>';$("ckStatus").textContent="সব clean";$("ckBar").style.width="100%";return}
+ var done=0;
+ $("ckList").innerHTML=items.map(function(i,idx){
+  var key=r.id+"::"+idx,isDone=!!checkDone[key];if(isDone)done++;
+  return '<div class="check-item'+(isDone?" done":"")+'"><button class="tick'+(isDone?" done":"")+'" data-tick="'+esc(key)+'" aria-label="Mark fixed">'+(isDone?"✓":"")+'</button>'
+   +'<div class="ck-txt"><span class="badge '+(i.sev==="critical"?"r":"y")+'">'+i.sev+'</span> <b style="font-size:13.5px">'+esc(i.title)+'</b>'
+   +(i.fix?'<p style="font-size:12.5px;color:var(--muted)">Fix: '+esc(i.fix)+'</p>':"")+'</div></div>';
+ }).join("");
+ $("ckBar").style.width=Math.round(done/items.length*100)+"%";
+ $("ckStatus").textContent=done+"/"+items.length+" fix done"+(done===items.length?" — এখন আবার audit চালাও":"");
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-tick]");if(!t)return;
+ checkDone[t.dataset.tick]=!checkDone[t.dataset.tick];drawChecklist();
+});
+$("copyChecklist").addEventListener("click",function(){
+ var data=ckItems();if(!data.report){toast("আগে audit চালাও","err");return}
+ var lines=["Fix checklist — "+data.report.label+" ("+data.report.score+"/100)"];
+ data.items.forEach(function(i,idx){lines.push((checkDone[data.report.id+"::"+idx]?"[x] ":"[ ] ")+i.title+(i.fix?" — "+i.fix:""))});
+ copyText(lines.join("\n"),"Checklist copy হয়েছে");
+});
+
+/* ---------- scheduled ---------- */
+$("addSchedule").addEventListener("click",function(){
+ var name=$("schName").value.trim();
+ if(!name){$("schStatus").textContent="কী audit করবে লিখো";$("schStatus").className="status err";return}
+ var plan={name:name,freq:$("schFreq").value,time:$("schTime").value||"10:00"};
+ schedules.push(plan);renderSchedules();
+ $("schName").value="";$("schStatus").textContent="Reminder plan যোগ হয়েছে — .ics download করে calendar-এ দাও";$("schStatus").className="status ok";
+});
+function renderSchedules(){
+ var freqName={DAILY:"প্রতিদিন",WEEKLY:"প্রতি সপ্তাহে",MONTHLY:"প্রতি মাসে"};
+ $("schList").innerHTML=schedules.length?schedules.map(function(s,idx){
+  return '<div class="hist-row"><span class="score-chip" style="background:#FFF3E2;color:#D98218">◷</span>'
+   +'<div class="hist-main"><b>'+esc(s.name)+'</b><span>'+freqName[s.freq]+' · '+esc(s.time)+'</span></div>'
+   +'<button class="btn btn-sm btn-ghost" data-ics="'+idx+'">Download .ics</button>'
+   +'<button class="btn btn-sm btn-danger" data-schdel="'+idx+'">Delete</button></div>';
+ }).join(""):'<div class="empty">কোনো reminder plan নেই এখনো।</div>';
+}
+renderSchedules();
+document.addEventListener("click",function(e){
+ var ics=e.target.closest("[data-ics]"),del=e.target.closest("[data-schdel]");
+ if(del){schedules.splice(+del.dataset.schdel,1);renderSchedules()}
+ if(ics){
+  var s=schedules[+ics.dataset.ics],parts=s.time.split(":");
+  var now=new Date();now.setHours(+parts[0],+parts[1],0,0);
+  if(now<new Date())now.setDate(now.getDate()+1);
+  function fmt(d){return d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z"}
+  var end=new Date(now.getTime()+30*60000);
+  var body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Abir Audit Studio//EN","BEGIN:VEVENT",
+   "UID:"+Date.now()+"@audit-studio","DTSTAMP:"+fmt(new Date()),"DTSTART:"+fmt(now),"DTEND:"+fmt(end),
+   "RRULE:FREQ="+s.freq,"SUMMARY:Audit reminder — "+s.name,
+   "DESCRIPTION:Abir Website Audit Studio খুলে audit চালাও: "+s.name,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  download(new Blob([body],{type:"text/calendar"}),"audit-reminder.ics");
+  toast("Calendar file download হয়েছে","ok");
+ }
+});
+
+/* ---------- report formats ---------- */
+function reportText(fmt){
+ var r=lastReport;if(!r)return "";
+ var c=counts(r);
+ if(fmt==="short"){
+  var top=r.issues.filter(function(i){return i.sev==="critical"}).slice(0,3).map(function(i){return "• "+i.title}).join("\n");
+  return "Audit: "+r.label+"\nScore: "+r.score+"/100 — "+r.verdict+"\n"+c.crit+" critical, "+c.warn+" warning, "+c.pass+" passed"+(top?"\nTop critical:\n"+top:"");
+ }
+ if(fmt==="email"){
+  var lines=["Hi,","","I ran a quality audit on "+r.label+". Score: "+r.score+"/100 ("+c.crit+" critical, "+c.warn+" warnings).",""];
+  r.issues.filter(function(i){return i.sev!=="pass"}).slice(0,8).forEach(function(i){lines.push("- "+i.title+(i.fix?" Fix: "+i.fix:""))});
+  lines.push("","I can fix these for you — just reply and I will get started.","","Best regards,","Nayeem Ahamed Abir","AI Automation & Digital Marketing Specialist","https://nayeemahamedabir.cv");
+  return lines.join("\n");
+ }
+ var out=["# Website Audit — "+r.label,"Score: "+r.score+"/100","Verdict: "+r.verdict,"Template: "+r.preset,"When: "+r.when,""];
+ r.issues.forEach(function(i){out.push("- ["+i.sev.toUpperCase()+"] ("+i.cat+") "+i.title+(i.detail?" — "+i.detail:"")+(i.fix?" | Fix: "+i.fix:""))});
+ return out.join("\n");
+}
+$("copyReport").addEventListener("click",function(){if(lastReport)copyText(reportText("md"),"Report copy হয়েছে")});
+$("dlReport").addEventListener("click",function(){if(lastReport)download(new Blob([reportText("md")],{type:"text/markdown"}),"audit-report.md")});
+document.querySelectorAll("[data-fmt]").forEach(function(b){b.addEventListener("click",function(){
+ if(!lastReport){$("fmtStatus").textContent="আগে একটা audit চালাও";$("fmtStatus").className="status err";return}
+ copyText(reportText(b.dataset.fmt),"Report copy হয়েছে ("+b.dataset.fmt+")");
+ $("fmtStatus").textContent="Copy হয়েছে — যেখানে খুশি paste করো";$("fmtStatus").className="status ok";
+})});
+
+/* ---------- settings + profile ---------- */
+$("setThreshold").addEventListener("input",function(){
+ settings.threshold=+$("setThreshold").value;$("thVal").textContent=settings.threshold;
+ if(lastReport)renderReport(lastReport);
+});
+$("accentRow").addEventListener("click",function(e){
+ var b=e.target.closest("[data-accent]");if(!b)return;
+ document.documentElement.style.setProperty("--accent",b.dataset.accent);
+ document.querySelectorAll(".accent-dot").forEach(function(x){x.classList.toggle("on",x===b)});
+});
+$("togglePass").addEventListener("click",function(){
+ settings.showPass=!settings.showPass;
+ $("togglePass").textContent="Passed checks: "+(settings.showPass?"shown":"hidden");
+ if(lastReport)renderReport(lastReport);
+});
+$("toggleStrict").addEventListener("click",function(){
+ settings.strictDemo=!settings.strictDemo;
+ $("toggleStrict").textContent="Demo-gate strict: "+(settings.strictDemo?"on":"off");
+ toast("পরের audit থেকে প্রযোজ্য হবে","ok");
+});
+$("copySig").addEventListener("click",function(){
+ copyText("Nayeem Ahamed Abir\nAI Automation & Digital Marketing Specialist\nAds bring leads. AI books them.\nhttps://nayeemahamedabir.cv","Signature copy হয়েছে");
+ $("sigStatus").textContent="Copy হয়েছে";$("sigStatus").className="status ok";
+});
+updateStats();
+</script>
+</body>
+</html>
