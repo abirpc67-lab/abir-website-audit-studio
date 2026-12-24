@@ -64,6 +64,8 @@ input:focus,textarea:focus,select:focus{border-color:#A9C4FF;box-shadow:0 0 0 3p
 label.lbl{display:block;font-size:12px;font-weight:650;color:#3B4763;margin-bottom:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:650;border:1px solid var(--line);background:#fff;color:#2A3550;white-space:nowrap;min-height:42px}
 .btn:hover{border-color:#C9D6F0;background:#FBFDFF}
+.btn:disabled{opacity:.72;cursor:wait}
+.btn-primary:disabled{background:linear-gradient(135deg,var(--accent),#3F7DFF);color:#fff}
 .btn-primary{background:linear-gradient(135deg,var(--accent),#3F7DFF);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(36,107,253,.26)}
 .btn-teal{background:linear-gradient(135deg,var(--teal),#12C4A6);color:#fff;border-color:transparent}
 .btn-orange{background:linear-gradient(135deg,var(--orange),#FFA04D);color:#fff;border-color:transparent}
@@ -206,7 +208,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-url" style="display:none">
      <h2>Live URL audit</h2>
-     <p class="hint">Browser থেকে সরাসরি fetch করার চেষ্টা হবে। বেশিরভাগ site CORS দিয়ে আটকে দেয় — তখন fake report না দিয়ে সৎভাবে বলবো, আর HTML paste / screenshot পথ দেখাবো।</p>
+     <p class="hint">আগে browser থেকে সরাসরি fetch, সেটা CORS-এ আটকালে পরপর ৩টা public proxy (allorigins → corsproxy.io → codetabs) দিয়ে চেষ্টা হবে। সব পথ fail হলেই কেবল fake report না দিয়ে সৎভাবে বলবো।</p>
      <div class="field">
       <div class="grow"><input type="url" id="urlInput" placeholder="https://example.com" aria-label="URL to audit"></div>
       <button class="btn btn-primary" id="runUrl">Fetch &amp; audit</button>
@@ -251,7 +253,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
    <!-- BATCH -->
    <section class="view" id="view-batch">
     <div class="card"><h2>Batch audit</h2>
-     <p class="hint">একসাথে অনেকগুলো HTML file বেছে নাও — প্রতিটার আলাদা report History-তে যাবে। অথবা URL-এর list দাও (প্রতি লাইনে একটা); CORS আটকালে সেটা সৎভাবে “blocked” দেখাবে, fake score নয়।</p>
+     <p class="hint">একসাথে অনেকগুলো HTML file বেছে নাও — প্রতিটার আলাদা report History-তে যাবে। অথবা URL-এর list দাও (প্রতি লাইনে একটা); প্রতিটা direct + ৩টা proxy দিয়ে চেষ্টা হবে, সব fail হলে সৎভাবে “blocked” দেখাবে, fake score নয়।</p>
      <div class="drop" id="batchDrop"><strong>HTML file গুলো এখানে drop করো</strong><br>বা click করে একাধিক file বেছে নাও<input type="file" id="batchFiles" accept=".html,.htm,text/html" multiple hidden></div>
      <div style="height:14px"></div>
      <label class="lbl" for="batchUrls">URL list (প্রতি লাইনে একটা)</label>
@@ -371,9 +373,9 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
    <!-- HELP -->
    <section class="view" id="view-help">
     <div class="card"><h2>Help</h2><p class="hint">সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নগুলো।</p>
-     <details open><summary>URL audit-এ “CORS block” আসে কেন?</summary><p>বেশিরভাগ website অন্য page-এর browser-কে নিজের HTML পড়তে দেয় না — এটা browser-এর নিরাপত্তা নিয়ম। তখন fake score না বানিয়ে আমরা থামি। সমাধান: ওই page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও। নিজের demo (nayeemahamedabir.cv/demo/…) হলে HTML file সরাসরি Batch-এ দিলেই হবে।</p></details>
+     <details open><summary>URL audit-এ “CORS block” আসে কেন?</summary><p>বেশিরভাগ website অন্য page-এর browser-কে নিজের HTML পড়তে দেয় না — এটা browser-এর নিরাপত্তা নিয়ম। তাই tool আগে সরাসরি, তারপর পরপর ৩টা public proxy (allorigins, corsproxy.io, codetabs) দিয়ে HTML আনার চেষ্টা করে; কোন পথে এলো সেটা report-এর পাশে লেখা থাকে। সব পথ fail হলে fake score না বানিয়ে থামি — তখন page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।</p></details>
      <details><summary>Score কীভাবে হিসাব হয়?</summary><p>100 থেকে শুরু। প্রতিটা critical/warning issue-র নির্দিষ্ট ওজন কাটা যায়। একটা critical থাকলেই verdict “পাঠানো যাবে না” — score যাই হোক। Template বেছে নিলে সেই দিকের ওজন বাড়ে।</p></details>
-     <details><summary>History কি save থাকে?</summary><p>এই session-এ থাকে। Page বন্ধ করলে মুছে যায়, কারণ এই tool কোনো server-এ data পাঠায় না। রাখতে চাইলে History থেকে JSON export করো; পরে import করলেই সব report ফিরে আসবে।</p></details>
+     <details><summary>History কি save থাকে?</summary><p>এই session-এ থাকে, page বন্ধ করলে মুছে যায় — কোনো account বা নিজস্ব server-এ জমা হয় না। তবে Live URL / Batch audit-এ দেওয়া URL-টা ওই site-এ, দরকার হলে public proxy-গুলোতে (allorigins, corsproxy.io, codetabs) যায় HTML আনার জন্য। Paste করা HTML আর screenshot browser-এর বাইরে যায় না। রাখতে চাইলে History থেকে JSON export করো; পরে import করলেই সব report ফিরে আসবে।</p></details>
      <details><summary>Screenshot audit কী মাপে?</summary><p>ছবির প্রতিটা pixel মেপে near-black অংশের %, brightness, সাদা/খালি অংশ আর প্রধান রঙগুলো বের করে। কালো block 25%-এর বেশি হলে critical। Desktop ও mobile — দুটো screenshot আলাদা করে চালাও।</p></details>
      <details><summary>Fix-এর পর কী করবো?</summary><p>Fix Checklist-এ tick দিয়ে শেষ করো, তারপর একই HTML আবার audit চালাও। Compare-এ আগের আর পরের report পাশাপাশি দেখলে বোঝা যাবে সত্যিই ঠিক হলো কিনা।</p></details>
     </div>
@@ -469,7 +471,17 @@ function auditHTML(html,label,presetKey){
  var issues=[];
  function add(sev,cat,title,detail,fix,weight){issues.push({sev:sev,cat:cat,title:title,detail:detail||"",fix:fix||"",weight:weight||0})}
  var doc=new DOMParser().parseFromString(html,"text/html");
- var text=(doc.body?doc.body.textContent:"").replace(/\s+/g," ");
+ /* Visible text only: script/style code and placeholder="" attributes are NOT
+    page content, so they must never trigger fact-check warnings. */
+ var text="",factText="";
+ if(doc.body){
+  var clone=doc.body.cloneNode(true);
+  clone.querySelectorAll("script,style,noscript,template,svg").forEach(function(n){n.remove()});
+  text=clone.textContent.replace(/\s+/g," ");
+  /* Form labels ("Your name") are real UI, not placeholder content. */
+  clone.querySelectorAll("label").forEach(function(n){n.remove()});
+  factText=clone.textContent.replace(/\s+/g," ");
+ }
  var raw=html;
 
  if(/^\s*<!doctype html/i.test(raw))add("pass","Markup","Doctype present");
@@ -550,16 +562,32 @@ function auditHTML(html,label,presetKey){
 
  var inlineStyles=(raw.match(/\sstyle\s*=/gi)||[]).length;
  if(inlineStyles>40)add("warning","Performance",inlineStyles+"টা inline style","রক্ষণাবেক্ষণ কঠিন, theme বদলানো যায় না।","CSS class-এ সরাও।",4);
- var scripts=doc.querySelectorAll("script").length;
- if(scripts>8)add("warning","Performance",scripts+"টা <script> tag","","অপ্রয়োজনীয় script কমাও।",3);
+ var scriptEls=doc.querySelectorAll("script"),scripts=scriptEls.length;
+ var blocking=0;
+ if(doc.head)doc.head.querySelectorAll("script[src]").forEach(function(s){
+  var type=(s.getAttribute("type")||"").toLowerCase();
+  if(type!=="module"&&!s.hasAttribute("defer")&&!s.hasAttribute("async"))blocking++;
+ });
+ if(scripts>25)add("warning","Performance",scripts+"টা <script> tag (25-এর বেশি)","","অপ্রয়োজনীয় script কমাও বা একত্র করো।",3);
+ else if(blocking)add("warning","Performance","Head-এ "+blocking+"টা render-blocking external script","defer/async ছাড়া external script page দেখানো আটকে রাখে।","ওই script-গুলোতে defer বা async যোগ করো।",2);
+ else if(scripts)add("pass","Performance",scripts+"টা script — render-blocking external নেই");
  var kb=Math.round(raw.length/1024);
  if(kb>400)add("warning","Performance","HTML file বড় ("+kb+" KB)","","অপ্রয়োজনীয় code/ছবি কমাও।",3);
  else add("pass","Performance","HTML ওজন ঠিক আছে ("+kb+" KB)");
 
- if(/lorem ipsum/i.test(text))add("critical","Fact-check","Lorem ipsum placeholder লেখা রয়ে গেছে","Client দেখলেই বুঝবে অসম্পূর্ণ।","আসল লেখা বসাও।",10);
- if(/\b(123[- ]?456|555[- ]?01\d\d|000[- ]?000|xxx[- ]?xxx)/i.test(text))add("critical","Fact-check","Placeholder phone নম্বর আছে","ভুল নম্বর = client-এর আস্থা শেষ।","Lead-এর আসল নম্বর যাচাই করে বসাও।",10);
- if(/your (business|company) name|example\.com|placeholder/i.test(text))add("warning","Fact-check","Placeholder নাম/URL রয়ে গেছে","","আসল নাম ও link বসাও।",5);
- if(/\b(guaranteed|100% success|#1 in|best in town|money-back guarantee)\b/i.test(text))add("warning","Fact-check","যাচাইহীন বড় দাবি আছে","বানানো claim client-এর ক্ষতি করতে পারে।","প্রমাণ না থাকলে দাবি সরাও।",5);
+ if(/lorem ipsum/i.test(factText))add("critical","Fact-check","Lorem ipsum placeholder লেখা রয়ে গেছে","Client দেখলেই বুঝবে অসম্পূর্ণ।","আসল লেখা বসাও।",10);
+ if(/\b(123[- ]?456|555[- ]?01\d\d|000[- ]?000|xxx[- ]?xxx)/i.test(factText))add("critical","Fact-check","Placeholder phone নম্বর আছে","ভুল নম্বর = client-এর আস্থা শেষ।","Lead-এর আসল নম্বর যাচাই করে বসাও।",10);
+ /* Only real placeholder CONTENT counts — placeholder="" attributes and
+    ::placeholder CSS are normal form styling, never flagged. */
+ var phHits=[];
+ if(/\bexample\.(com|org|net)\b/i.test(factText))phHits.push("example.com");
+ links.forEach(function(a){if(/example\.(com|org|net)/i.test(a.getAttribute("href")||"")&&phHits.indexOf("example.com link")<0)phHits.push("example.com link")});
+ if(/your[- ]?(business|company)?[- ]?name\b/i.test(factText))phHits.push("“your name”");
+ if(/\b(john|jane) doe\b/i.test(factText))phHits.push("John/Jane Doe");
+ if(/\b(TODO|FIXME)\b/.test(factText))phHits.push("TODO/FIXME লেখা");
+ if(phHits.length)add("warning","Fact-check","Placeholder content রয়ে গেছে: "+phHits.join(", "),"","আসল নাম, লেখা ও link বসাও।",5);
+ else add("pass","Fact-check","Placeholder content নেই (form-এর placeholder attribute ঠিক আছে)");
+ if(/\b(guaranteed|100% success|#1 in|best in town|money-back guarantee)\b/i.test(factText))add("warning","Fact-check","যাচাইহীন বড় দাবি আছে","বানানো claim client-এর ক্ষতি করতে পারে।","প্রমাণ না থাকলে দাবি সরাও।",5);
 
  if(/book|call now|get started|contact|appointment|order/i.test(text))add("pass","Conversion","CTA (book/call/contact) আছে");
  else add("warning","Conversion","স্পষ্ট CTA পাওয়া যায়নি","Visitor পরের ধাপ বুঝবে না।","Book/Call বাটন স্পষ্ট জায়গায় দাও।",5);
@@ -679,23 +707,60 @@ $("loadGood").addEventListener("click",function(){
 });
 $("clearHtml").addEventListener("click",function(){$("htmlInput").value="";$("htmlStatus").textContent="Ready";$("htmlStatus").className="status"});
 
-/* ---------- URL tab (honest CORS) ---------- */
-function fetchAudit(url){
- return fetch(url,{mode:"cors"}).then(function(res){
+/* ---------- URL tab: direct fetch, then public CORS proxies ---------- */
+var PROXIES=[
+ {name:"allorigins proxy",build:function(u){return "https://api.allorigins.win/raw?url="+encodeURIComponent(u)}},
+ {name:"corsproxy.io proxy",build:function(u){return "https://corsproxy.io/?url="+encodeURIComponent(u)}},
+ {name:"codetabs proxy",build:function(u){return "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)}}
+];
+function fetchWithTimeout(url,ms){
+ var opts={mode:"cors"};
+ if(typeof AbortController==="undefined")return fetch(url,opts);
+ var ctl=new AbortController();opts.signal=ctl.signal;
+ var timer=setTimeout(function(){ctl.abort()},ms);
+ return fetch(url,opts).then(function(res){clearTimeout(timer);return res},function(err){clearTimeout(timer);throw err});
+}
+function tryFetchHtml(attemptUrl,ms){
+ return fetchWithTimeout(attemptUrl,ms).then(function(res){
   if(!res.ok)throw new Error("HTTP "+res.status);
   return res.text();
- }).then(function(html){return auditHTML(html,url,$("presetSel").value)});
+ }).then(function(html){
+  if(!html||html.trim().length<40||!/<(!doctype|html|head|body)[\s>]/i.test(html))throw new Error("not HTML");
+  return html;
+ });
+}
+/* Resolves {report, via} — via names the route that actually delivered the HTML.
+   Rejects only when direct fetch AND every proxy failed. */
+function fetchAudit(url,onStep){
+ var attempts=[{name:"direct fetch",url:url,ms:9000}].concat(PROXIES.map(function(p){
+  return{name:p.name,url:p.build(url),ms:18000};
+ }));
+ var i=0;
+ function next(){
+  if(i>=attempts.length)return Promise.reject(new Error("all routes failed"));
+  var a=attempts[i++];
+  if(onStep)onStep(a.name,i,attempts.length);
+  return tryFetchHtml(a.url,a.ms).then(function(html){
+   return{report:auditHTML(html,url,$("presetSel").value),via:a.name};
+  },function(){return next()});
+ }
+ return next();
 }
 $("runUrl").addEventListener("click",function(){
- var url=$("urlInput").value.trim(),st=$("urlStatus");
+ var url=$("urlInput").value.trim(),st=$("urlStatus"),btn=$("runUrl");
  if(!/^https?:\/\/.+\..+/.test(url)){st.textContent="সঠিক URL দাও, যেমন https://example.com";st.className="status err";return}
+ btn.disabled=true;btn.textContent="Fetching…";
  st.textContent="Fetch করার চেষ্টা চলছে…";st.className="status";
- fetchAudit(url).then(function(r){
-  st.textContent="Fetched & audited · score "+r.score+"/100";st.className="status ok";
+ fetchAudit(url,function(name,n,total){
+  st.textContent="চেষ্টা "+n+"/"+total+": "+name+" দিয়ে HTML আনা হচ্ছে…";
+ }).then(function(out){
+  st.textContent="✅ Fetched via "+out.via+" · audited · score "+out.report.score+"/100";st.className="status ok";
+  toast("Live URL audit শেষ ("+out.via+") — score "+out.report.score+"/100","ok");
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
  }).catch(function(){
-  st.textContent="⛔ এই site browser থেকে সরাসরি পড়া গেল না (CORS block) — fake report বানাইনি। Page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।";
-  st.className="status err";toast("CORS block — HTML paste বা screenshot দাও","err");
- });
+  st.textContent="⛔ Direct fetch আর ৩টা proxy — সব পথেই এই site-এর HTML আনা গেল না, তাই fake report বানাইনি। Page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।";
+  st.className="status err";toast("সব fetch পথ fail — HTML paste বা screenshot দাও","err");
+ }).then(function(){btn.disabled=false;btn.textContent="Fetch & audit"});
 });
 
 /* ---------- screenshot ---------- */
@@ -824,8 +889,8 @@ $("runBatchUrls").addEventListener("click",function(){
  function next(){
   if(i>=urls.length){$("batchStatus").textContent="Batch শেষ · History দেখো";$("batchStatus").className="status ok";return}
   var url=urls[i++];
-  fetchAudit(url).then(function(r){rows.push(histRow(r))}).catch(function(){
-   rows.push('<div class="hist-row"><span class="score-chip" style="background:#FDECEC;color:#E5484D">✕</span><div class="hist-main"><b>'+esc(url)+'</b><span>CORS blocked — HTML paste করে audit করো</span></div></div>');
+  fetchAudit(url,function(name){$("batchStatus").textContent=url+" — "+name+" দিয়ে চেষ্টা চলছে…"}).then(function(out){rows.push(histRow(out.report))}).catch(function(){
+   rows.push('<div class="hist-row"><span class="score-chip" style="background:#FDECEC;color:#E5484D">✕</span><div class="hist-main"><b>'+esc(url)+'</b><span>Direct + ৩টা proxy সব fail — HTML paste করে audit করো</span></div></div>');
   }).then(function(){$("batchResults").innerHTML=rows.join("");next()});
  }
  next();
