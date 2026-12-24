@@ -208,7 +208,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-url" style="display:none">
      <h2>Live URL audit</h2>
-     <p class="hint">আগে browser থেকে সরাসরি fetch, সেটা CORS-এ আটকালে পরপর ৩টা public proxy (allorigins → corsproxy.io → codetabs) দিয়ে চেষ্টা হবে। সব পথ fail হলেই কেবল fake report না দিয়ে সৎভাবে বলবো।</p>
+     <p class="hint">আগে নিজের proxy (nayeemahamedabir.cv/api/audit-fetch) দিয়ে, তারপর সরাসরি, শেষে ৩টা public proxy (allorigins → corsproxy.io → codetabs) দিয়ে চেষ্টা হবে — CORS আর আটকাবে না। সব পথ fail হলেই কেবল fake report না দিয়ে সৎভাবে বলবো।</p>
      <div class="field">
       <div class="grow"><input type="url" id="urlInput" placeholder="https://example.com" aria-label="URL to audit"></div>
       <button class="btn btn-primary" id="runUrl">Fetch &amp; audit</button>
@@ -253,7 +253,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
    <!-- BATCH -->
    <section class="view" id="view-batch">
     <div class="card"><h2>Batch audit</h2>
-     <p class="hint">একসাথে অনেকগুলো HTML file বেছে নাও — প্রতিটার আলাদা report History-তে যাবে। অথবা URL-এর list দাও (প্রতি লাইনে একটা); প্রতিটা direct + ৩টা proxy দিয়ে চেষ্টা হবে, সব fail হলে সৎভাবে “blocked” দেখাবে, fake score নয়।</p>
+     <p class="hint">একসাথে অনেকগুলো HTML file বেছে নাও — প্রতিটার আলাদা report History-তে যাবে। অথবা URL-এর list দাও (প্রতি লাইনে একটা); প্রতিটা নিজের proxy → direct → ৩টা public proxy দিয়ে চেষ্টা হবে, সব fail হলে সৎভাবে “blocked” দেখাবে, fake score নয়।</p>
      <div class="drop" id="batchDrop"><strong>HTML file গুলো এখানে drop করো</strong><br>বা click করে একাধিক file বেছে নাও<input type="file" id="batchFiles" accept=".html,.htm,text/html" multiple hidden></div>
      <div style="height:14px"></div>
      <label class="lbl" for="batchUrls">URL list (প্রতি লাইনে একটা)</label>
@@ -373,9 +373,9 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
    <!-- HELP -->
    <section class="view" id="view-help">
     <div class="card"><h2>Help</h2><p class="hint">সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নগুলো।</p>
-     <details open><summary>URL audit-এ “CORS block” আসে কেন?</summary><p>বেশিরভাগ website অন্য page-এর browser-কে নিজের HTML পড়তে দেয় না — এটা browser-এর নিরাপত্তা নিয়ম। তাই tool আগে সরাসরি, তারপর পরপর ৩টা public proxy (allorigins, corsproxy.io, codetabs) দিয়ে HTML আনার চেষ্টা করে; কোন পথে এলো সেটা report-এর পাশে লেখা থাকে। সব পথ fail হলে fake score না বানিয়ে থামি — তখন page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।</p></details>
+     <details open><summary>URL audit-এ “CORS block” আসে কেন?</summary><p>বেশিরভাগ website অন্য page-এর browser-কে নিজের HTML পড়তে দেয় না — এটা browser-এর নিরাপত্তা নিয়ম। তাই tool আগে নিজের proxy (nayeemahamedabir.cv/api/audit-fetch), তারপর সরাসরি, শেষে ৩টা public proxy (allorigins, corsproxy.io, codetabs) দিয়ে HTML আনার চেষ্টা করে; কোন পথে এলো সেটা report-এর পাশে লেখা থাকে। সব পথ fail হলে fake score না বানিয়ে থামি — তখন page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।</p></details>
      <details><summary>Score কীভাবে হিসাব হয়?</summary><p>100 থেকে শুরু। প্রতিটা critical/warning issue-র নির্দিষ্ট ওজন কাটা যায়। একটা critical থাকলেই verdict “পাঠানো যাবে না” — score যাই হোক। Template বেছে নিলে সেই দিকের ওজন বাড়ে।</p></details>
-     <details><summary>History কি save থাকে?</summary><p>এই session-এ থাকে, page বন্ধ করলে মুছে যায় — কোনো account বা নিজস্ব server-এ জমা হয় না। তবে Live URL / Batch audit-এ দেওয়া URL-টা ওই site-এ, দরকার হলে public proxy-গুলোতে (allorigins, corsproxy.io, codetabs) যায় HTML আনার জন্য। Paste করা HTML আর screenshot browser-এর বাইরে যায় না। রাখতে চাইলে History থেকে JSON export করো; পরে import করলেই সব report ফিরে আসবে।</p></details>
+     <details><summary>History কি save থাকে?</summary><p>এই session-এ থাকে, page বন্ধ করলে মুছে যায় — কোনো account বা নিজস্ব server-এ জমা হয় না। তবে Live URL / Batch audit-এ দেওয়া URL-টা নিজের proxy (nayeemahamedabir.cv) হয়ে ওই site-এ যায়, সেটা fail হলে সরাসরি বা public proxy-গুলোতে (allorigins, corsproxy.io, codetabs) যায় HTML আনার জন্য। Paste করা HTML আর screenshot browser-এর বাইরে যায় না। রাখতে চাইলে History থেকে JSON export করো; পরে import করলেই সব report ফিরে আসবে।</p></details>
      <details><summary>Screenshot audit কী মাপে?</summary><p>ছবির প্রতিটা pixel মেপে near-black অংশের %, brightness, সাদা/খালি অংশ আর প্রধান রঙগুলো বের করে। কালো block 25%-এর বেশি হলে critical। Desktop ও mobile — দুটো screenshot আলাদা করে চালাও।</p></details>
      <details><summary>Fix-এর পর কী করবো?</summary><p>Fix Checklist-এ tick দিয়ে শেষ করো, তারপর একই HTML আবার audit চালাও। Compare-এ আগের আর পরের report পাশাপাশি দেখলে বোঝা যাবে সত্যিই ঠিক হলো কিনা।</p></details>
     </div>
@@ -707,7 +707,7 @@ $("loadGood").addEventListener("click",function(){
 });
 $("clearHtml").addEventListener("click",function(){$("htmlInput").value="";$("htmlStatus").textContent="Ready";$("htmlStatus").className="status"});
 
-/* ---------- URL tab: direct fetch, then public CORS proxies ---------- */
+/* ---------- URL tab: own proxy FIRST, then direct, then public proxies ---------- */
 var PROXIES=[
  {name:"allorigins proxy",build:function(u){return "https://api.allorigins.win/raw?url="+encodeURIComponent(u)}},
  {name:"corsproxy.io proxy",build:function(u){return "https://corsproxy.io/?url="+encodeURIComponent(u)}},
@@ -730,9 +730,10 @@ function tryFetchHtml(attemptUrl,ms){
  });
 }
 /* Resolves {report, via} — via names the route that actually delivered the HTML.
-   Rejects only when direct fetch AND every proxy failed. */
+   Own proxy (nayeemahamedabir.cv/api/audit-fetch) goes FIRST so CORS never blocks;
+   rejects only when own proxy, direct fetch AND every public proxy failed. */
 function fetchAudit(url,onStep){
- var attempts=[{name:"direct fetch",url:url,ms:9000}].concat(PROXIES.map(function(p){
+ var attempts=[{name:"নিজের proxy (nayeemahamedabir.cv)",url:"https://nayeemahamedabir.cv/api/audit-fetch?url="+encodeURIComponent(url),ms:18000},{name:"direct fetch",url:url,ms:9000}].concat(PROXIES.map(function(p){
   return{name:p.name,url:p.build(url),ms:18000};
  }));
  var i=0;
@@ -758,7 +759,7 @@ $("runUrl").addEventListener("click",function(){
   toast("Live URL audit শেষ ("+out.via+") — score "+out.report.score+"/100","ok");
   $("results").scrollIntoView({behavior:"smooth",block:"start"});
  }).catch(function(){
-  st.textContent="⛔ Direct fetch আর ৩টা proxy — সব পথেই এই site-এর HTML আনা গেল না, তাই fake report বানাইনি। Page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।";
+  st.textContent="⛔ নিজের proxy, direct fetch আর ৩টা public proxy — সব পথেই এই site-এর HTML আনা গেল না, তাই fake report বানাইনি। Page খুলে View Source থেকে HTML copy করে “Paste HTML” tab-এ দাও, অথবা screenshot দাও।";
   st.className="status err";toast("সব fetch পথ fail — HTML paste বা screenshot দাও","err");
  }).then(function(){btn.disabled=false;btn.textContent="Fetch & audit"});
 });
@@ -890,7 +891,7 @@ $("runBatchUrls").addEventListener("click",function(){
   if(i>=urls.length){$("batchStatus").textContent="Batch শেষ · History দেখো";$("batchStatus").className="status ok";return}
   var url=urls[i++];
   fetchAudit(url,function(name){$("batchStatus").textContent=url+" — "+name+" দিয়ে চেষ্টা চলছে…"}).then(function(out){rows.push(histRow(out.report))}).catch(function(){
-   rows.push('<div class="hist-row"><span class="score-chip" style="background:#FDECEC;color:#E5484D">✕</span><div class="hist-main"><b>'+esc(url)+'</b><span>Direct + ৩টা proxy সব fail — HTML paste করে audit করো</span></div></div>');
+   rows.push('<div class="hist-row"><span class="score-chip" style="background:#FDECEC;color:#E5484D">✕</span><div class="hist-main"><b>'+esc(url)+'</b><span>নিজের proxy + direct + ৩টা public proxy সব fail — HTML paste করে audit করো</span></div></div>');
   }).then(function(){$("batchResults").innerHTML=rows.join("");next()});
  }
  next();
