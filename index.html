@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 17 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 20 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>17</b><span>methods · 15 repos</span></div>
+      <div class="hstat"><b>20</b><span>methods · 18 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, privacy tracker, tech stack, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security, image format, privacy tracker, tech stack, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 15 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 18 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -409,7 +409,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 var $=function(id){return document.getElementById(id)};
 var reports=[],lastReport=null,currentFilter="all",schedules=[],checkDone={};
 var settings={threshold:85,showPass:true,strictDemo:true};
-var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup"]}};
+var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content","Structured data"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup","Images"]}};
 
 function toast(msg,kind){var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("toasts").appendChild(el);setTimeout(function(){el.remove()},3600)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -448,6 +448,9 @@ var METHODS=[
  ["joshbuchea/HEAD","Head checklist encoded: canonical (absolute https কিনা), Open Graph og:title/og:description/og:image, favicon, theme-color, duplicate title/meta description। Repo-টা guide, library নয় — checklist-টাই আসল check হিসেবে বসানো।"],
  ["duckduckgo/tracker-radar","Privacy method: script/iframe/img/link-এর host মিলিয়ে পরিচিত tracker domain ধরা, tracker থাকলে privacy/consent link আছে কিনা। ওদের dataset embed করা হয়নি (CC BY-NC-SA license) — নিজের ছোট পরিচিত-host list; HTML-এ detected মানেই tracking সত্যিই হয়েছে তার প্রমাণ নয়।"],
  ["enthec/webappanalyzer","Tech fingerprint subset: meta generator + script/link URL থেকে WordPress/Shopify/Wix/jQuery/Bootstrap ইত্যাদি ধরা, পুরনো jQuery (<3.5) হলে update সতর্কতা। Full Wappalyzer parity নয় — static HTML-এ যা দেখা যায় শুধু তাই।"],
+ ["schemaorg/schemaorg","Structured data method: JSON-LD parse করে valid কিনা, @context schema.org কিনা, @type (LocalBusiness/Organization ইত্যাদি) ও name আছে কিনা যাচাই। Microdata থাকলেও ধরা পড়ে। Search result-এ rich তথ্য দেখানোর ভিত্তি এটা।"],
+ ["mdn/mdn-http-observatory","Security method: MDN HTTP Observatory security-relevant header check করে; static HTML-এ header দেখা যায় না বলে এখানে HTML-দৃশ্যমান অংশ — insecure http:// resource/form URL আর external script-এ SRI (integrity) আছে কিনা — যাচাই হয়। Header-এর পূর্ণ grade দাবি করা হয় না।"],
+ ["GoogleChromeLabs/squoosh","Image ওজন method: Squoosh browser-এই ছবি compress করে; এখানে HTML দেখে যাচাই হয় ছবি modern format-এ (WebP/AVIF) আছে কিনা আর responsive srcset দেওয়া আছে কিনা। Static HTML থেকে ছবির আসল KB মাপা যায় না — সেটা দাবি করা হয় না।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -691,6 +694,78 @@ function auditHTML(html,label,presetKey){
   var jparts=jqVer.split(".").map(Number);
   if(jparts[0]<3||(jparts[0]===3&&jparts[1]<5))
    add("warning","Tech","পুরনো jQuery "+jqVer+" — update যাচাই করো","3.5-এর আগের version। এটা proven vulnerability-র দাবি নয়, তবে পুরনো library ঝুঁকি বাড়ায়।","jQuery update করে site-এর সব interactive অংশ আবার test করো।",4);
+ }
+
+ /* --- schemaorg/schemaorg: JSON-LD / microdata structured data --- */
+ var ldScripts=doc.querySelectorAll('script[type="application/ld+json"]');
+ var ldTypes=[],ldInvalid=0,ldNoContext=0,ldNoName=0;
+ function collectLd(node){
+  if(!node||typeof node!=="object")return;
+  if(Array.isArray(node)){node.forEach(collectLd);return}
+  if(Array.isArray(node["@graph"]))node["@graph"].forEach(collectLd);
+  var t=node["@type"];
+  if(t){
+   var types=Array.isArray(t)?t:[t];
+   types.forEach(function(x){if(typeof x==="string"&&ldTypes.indexOf(x)<0)ldTypes.push(x)});
+   var biz=types.some(function(x){return typeof x==="string"&&/(Organization|LocalBusiness|Business|Store|Restaurant|Dentist|Physician|MedicalClinic|ProfessionalService|Corporation|NGO|EducationalOrganization)/.test(x)});
+   if(biz&&!(typeof node.name==="string"&&node.name.trim()))ldNoName++;
+  }
+ }
+ ldScripts.forEach(function(s){
+  var parsed;
+  try{parsed=JSON.parse(s.textContent)}catch(e){ldInvalid++;return}
+  var roots=Array.isArray(parsed)?parsed:[parsed];
+  var hasCtx=roots.some(function(r){return r&&typeof r==="object"&&JSON.stringify(r["@context"]||"").indexOf("schema.org")>=0});
+  if(!hasCtx)ldNoContext++;
+  collectLd(parsed);
+ });
+ if(ldInvalid)add("warning","Structured data","JSON-LD structured data ভাঙা (invalid JSON)",ldInvalid+"টা JSON-LD block parse করা যায়নি — search engine এটা পড়তে পারবে না।","JSON-এর comma/quote ঠিক করে আবার validate করো।",4);
+ if(ldScripts.length&&ldInvalid<ldScripts.length){
+  if(ldTypes.length)add("pass","Structured data","Structured data ঠিক আছে: "+ldTypes.join(", "));
+  else add("pass","Structured data","Structured data (JSON-LD) আছে","তবে @type পাওয়া যায়নি — type দিলে search engine ভালো বুঝবে।");
+  if(ldNoContext)add("warning","Structured data","JSON-LD-তে @context-এ schema.org নেই","@context ছাড়া structured data-র অর্থ search engine ধরতে পারে না।",'@context: "https://schema.org" যোগ করো।',2);
+  if(ldNoName)add("warning","Structured data","Business/Organization structured data-তে name নেই","নাম ছাড়া rich result-এ ব্যবসা চেনা যাবে না।","JSON-LD-তে ব্যবসার আসল name যোগ করো।",2);
+ }else if(!ldScripts.length){
+  if(doc.querySelector("[itemscope]"))add("pass","Structured data","Microdata structured data আছে (itemscope)");
+  else add("warning","Structured data","Structured data (JSON-LD) নেই","Search result-এ rich তথ্য (rating, ঠিকানা, সময়) দেখানোর ভিত্তি নেই।","LocalBusiness বা Organization JSON-LD যোগ করো — নাম, ঠিকানা, ফোনসহ।",3);
+ }
+
+ /* --- mdn/mdn-http-observatory: HTML-visible security subset --- */
+ var insecureUrls=[];
+ doc.querySelectorAll("script[src],link[href],img[src],iframe[src]").forEach(function(el){
+  var u=(el.getAttribute("src")||el.getAttribute("href")||"").trim();
+  if(/^http:\/\//i.test(u))insecureUrls.push(u);
+ });
+ doc.querySelectorAll("form[action]").forEach(function(f){
+  var a=(f.getAttribute("action")||"").trim();
+  if(/^http:\/\//i.test(a))insecureUrls.push(a);
+ });
+ if(insecureUrls.length)add("warning","Security",insecureUrls.length+"টা insecure http:// resource/form URL","Mixed content বা insecure form submit — browser block/warning দিতে পারে। উদাহরণ: "+insecureUrls[0].slice(0,70),"সব resource ও form action https:// করো।",Math.min(8,insecureUrls.length*2));
+ else add("pass","Security","Insecure http:// resource পাওয়া যায়নি","আসল security header (CSP, HSTS ইত্যাদি) static HTML-এ দেখা যায় না — এটা HTML-এ দৃশ্যমান অংশের check মাত্র, পূর্ণ Observatory grade নয়।");
+ var DYNAMIC_SRI=["googletagmanager.com","connect.facebook.net","google-analytics.com"];
+ var noSri=0;
+ doc.querySelectorAll("script[src]").forEach(function(s){
+  var src=(s.getAttribute("src")||"").trim();
+  if(!/^https:\/\//i.test(src)||s.getAttribute("integrity"))return;
+  var host=((src.match(/^https:\/\/([^/?#:]+)/i)||[])[1]||"").toLowerCase();
+  var dynamic=DYNAMIC_SRI.some(function(d){return host===d||host.slice(-(d.length+1))==="."+d});
+  if(!dynamic)noSri++;
+ });
+ if(noSri)add("warning","Security",noSri+"টা external https script-এ SRI (integrity) নেই","CDN script বদলে গেলে browser টের পাবে না। Tag Manager/Pixel-এর মতো dynamic script বাদ দেওয়া হয়েছে।","স্থির CDN script-গুলোতে integrity hash যোগ করো।",2);
+
+ /* --- GoogleChromeLabs/squoosh: image format + responsive srcset --- */
+ var rasterCount=0,modernCount=0,srcsetCount=0;
+ imgs.forEach(function(im){
+  var isrc=(im.getAttribute("src")||"").trim().toLowerCase().split(/[?#]/)[0];
+  if(/\.(jpe?g|png)$/.test(isrc))rasterCount++;
+  if(/\.(webp|avif)$/.test(isrc))modernCount++;
+  if((im.getAttribute("srcset")||"").trim())srcsetCount++;
+ });
+ if(imgs.length>=4){
+  if(rasterCount>=4&&modernCount===0)add("warning","Images",rasterCount+"টা ছবি JPG/PNG, একটাও WebP/AVIF নেই","Modern format-এ একই ছবি অনেক হালকা হয়। Static HTML থেকে ছবির আসল KB মাপা যায় না — এটা format দেখে সতর্কতা।","ছবিগুলো WebP (বা AVIF) করো — Squoosh দিয়ে browser-এই compress করা যায়।",3);
+  else if(modernCount)add("pass","Images","Modern image format আছে ("+modernCount+"টা WebP/AVIF)");
+  if(srcsetCount===0)add("warning","Images",imgs.length+"টা ছবির কোনোটাতেই srcset নেই — responsive ছবি নেই","Mobile-এও বড় desktop ছবি load হচ্ছে। Static HTML থেকে আসল KB মাপা যায় না।","srcset + sizes দিয়ে ছোট-বড় version দাও।",3);
+  else add("pass","Images","Responsive srcset আছে ("+srcsetCount+"টা ছবিতে)");
  }
 
  var words=text.split(/\s+/).filter(Boolean).length;
