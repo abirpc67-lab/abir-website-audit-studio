@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 20 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 23 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>20</b><span>methods · 18 repos</span></div>
+      <div class="hstat"><b>23</b><span>methods · 21 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security, image format, privacy tracker, tech stack, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security, image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 18 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 21 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -451,6 +451,9 @@ var METHODS=[
  ["schemaorg/schemaorg","Structured data method: JSON-LD parse করে valid কিনা, @context schema.org কিনা, @type (LocalBusiness/Organization ইত্যাদি) ও name আছে কিনা যাচাই। Microdata থাকলেও ধরা পড়ে। Search result-এ rich তথ্য দেখানোর ভিত্তি এটা।"],
  ["mdn/mdn-http-observatory","Security method: MDN HTTP Observatory security-relevant header check করে; static HTML-এ header দেখা যায় না বলে এখানে HTML-দৃশ্যমান অংশ — insecure http:// resource/form URL আর external script-এ SRI (integrity) আছে কিনা — যাচাই হয়। Header-এর পূর্ণ grade দাবি করা হয় না।"],
  ["GoogleChromeLabs/squoosh","Image ওজন method: Squoosh browser-এই ছবি compress করে; এখানে HTML দেখে যাচাই হয় ছবি modern format-এ (WebP/AVIF) আছে কিনা আর responsive srcset দেওয়া আছে কিনা। Static HTML থেকে ছবির আসল KB মাপা যায় না — সেটা দাবি করা হয় না।"],
+ ["stylelint/stylelint","CSS method: Stylelint 150+ rule-এর CSS linter; এখানে static HTML-এ দৃশ্যমান subset — <style> block ও inline style মিলিয়ে !important-এর আধিক্য, একই style-এ duplicate selector, খালি CSS rule, আর inline style-এ একই property দুইবার আছে কিনা যাচাই হয়। এটা Stylelint-এর পুরো rule engine নয় — external .css file এই check-এ আসে না।"],
+ ["GoogleChrome/workbox","PWA method: Workbox নিজে audit tool নয়, PWA caching/service worker/offline-এর library — তার ধারণা থেকে check হয় <link rel=manifest> আছে কিনা, inline script-এ navigator.serviceWorker.register আছে কিনা, apple-touch-icon আছে কিনা। সব site-এর PWA লাগে না বলে weight ছোট; static HTML থেকে আসল offline caching যাচাই হয় না।"],
+ ["mozilla/readability","Readability method: Firefox Reader View-এর content-extraction library (DOM লাগে, parse DOM বদলায়) — এখানে library নিজে চালানো হয় না, তার ধারণা থেকে visible text-এ গড় sentence length (বাংলা দাঁড়ি ।-ও separator), 150+ শব্দের লম্বা paragraph, আর মূল content block (<article>/<main> বা যথেষ্ট লম্বা paragraph) আছে কিনা যাচাই হয়।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -768,6 +771,83 @@ function auditHTML(html,label,presetKey){
   else add("pass","Images","Responsive srcset আছে ("+srcsetCount+"টা ছবিতে)");
  }
 
+
+ /* --- stylelint/stylelint: CSS subset visible in static HTML --- */
+ var cssBlocks=[];
+ doc.querySelectorAll("style").forEach(function(st){cssBlocks.push(st.textContent||"")});
+ var inlineStyleEls=doc.querySelectorAll("[style]");
+ var importantCount=0;
+ cssBlocks.forEach(function(css){importantCount+=(css.match(/!important/gi)||[]).length});
+ inlineStyleEls.forEach(function(el){importantCount+=((el.getAttribute("style")||"").match(/!important/gi)||[]).length});
+ var dupSelectors=0,emptyRules=0;
+ cssBlocks.forEach(function(css){
+  var seenSelectors={}; /* duplicate শুধু একই <style> block-এর ভিতরে */
+  var clean=css.replace(/\/\*[\s\S]*?\*\//g,"");
+  var ruleRe=/([^{}]+)\{([^{}]*)\}/g,m;
+  while((m=ruleRe.exec(clean))!==null){
+   var selPart=m[1].trim(),body=m[2].trim();
+   if(!selPart||selPart.charAt(0)==="@")continue;
+   if(!body)emptyRules++;
+   selPart.split(",").forEach(function(sel){
+    sel=sel.replace(/\s+/g," ").trim();
+    if(!sel||/^(from|to|\d+(\.\d+)?%)$/.test(sel))return;
+    if(seenSelectors[sel])dupSelectors++;
+    seenSelectors[sel]=1;
+   });
+  }
+ });
+ var dupInlineProps=0;
+ inlineStyleEls.forEach(function(el){
+  var props={};
+  (el.getAttribute("style")||"").split(";").forEach(function(decl){
+   var ci=decl.indexOf(":");
+   if(ci<0)return;
+   var prop=decl.slice(0,ci).trim().toLowerCase();
+   if(!prop)return;
+   if(props[prop])dupInlineProps++;
+   props[prop]=1;
+  });
+ });
+ var cssIssues=0;
+ if(importantCount>5){cssIssues++;add("warning","CSS",importantCount+"টা !important ব্যবহার (stylelint subset)","!important বেশি হলে পরে style override করা কঠিন হয়ে যায় — specificity যুদ্ধের লক্ষণ।","Selector specificity ঠিক করে !important কমাও; শুধু utility class-এ রাখো।",2)}
+ if(dupSelectors){cssIssues++;add("warning","CSS",dupSelectors+"টা duplicate CSS selector","একই selector দুইবার থাকলে কোন rule জিতবে বোঝা কঠিন, পুরনো rule ভুলে রয়ে যেতে পারে।","Duplicate selector-এর rule গুলো এক জায়গায় merge করো।",2)}
+ if(emptyRules){cssIssues++;add("warning","CSS",emptyRules+"টা খালি CSS rule (selector {})","খালি rule মানে অসম্পূর্ণ বা ভুলে রয়ে যাওয়া code।","খালি rule সরাও বা দরকারি declaration দাও।",1)}
+ if(dupInlineProps){cssIssues++;add("warning","CSS","Inline style-এ "+dupInlineProps+" জায়গায় একই property দুইবার","পরেরটাই জেতে, আগেরটা মরা code (ইচ্ছাকৃত fallback হলে উপেক্ষা করো)।","একটাই property রেখে বাকিটা সরাও।",2)}
+ if(!cssIssues)add("pass","CSS","CSS ঠিক আছে — duplicate selector, খালি rule বা !important-এর আধিক্য নেই","Stylelint-এর পুরো 150+ rule engine নয়; static HTML-এ দৃশ্যমান subset ("+cssBlocks.length+"টা <style> block, "+inlineStyleEls.length+"টা inline style)। External .css file এই check-এ আসে না।");
+
+ /* --- GoogleChrome/workbox: PWA signals (manifest / service worker / touch icon) --- */
+ var hasManifest=!!doc.querySelector('link[rel~="manifest"]');
+ var hasTouchIcon=!!doc.querySelector('link[rel~="apple-touch-icon"]');
+ var hasServiceWorker=false;
+ doc.querySelectorAll("script:not([src])").forEach(function(sc){
+  if(/navigator\.serviceWorker\.register\s*\(/.test(sc.textContent||""))hasServiceWorker=true;
+ });
+ if(hasManifest&&hasServiceWorker)
+  add("pass","PWA","PWA signal ঠিক আছে — manifest + service worker registration আছে"+(hasTouchIcon?", apple-touch-icon-ও আছে":" (apple-touch-icon নেই, iOS home-screen icon-এর জন্য দিলে ভালো)"),"Static HTML থেকে আসল offline caching যাচাই হয় না — সেটা live browser-এ test করতে হয়।");
+ else{
+  var pwaMissing=[];
+  if(!hasManifest)pwaMissing.push("manifest link");
+  if(!hasServiceWorker)pwaMissing.push("service worker registration");
+  add("warning","PWA","PWA signal অসম্পূর্ণ — নেই: "+pwaMissing.join(", ")+(hasTouchIcon?"":"; apple-touch-icon-ও নেই"),"Offline/install সুবিধা পাওয়া যাবে না। তবে সব site-এর PWA লাগে না — repeat-visit বা offline দরকার হলেই গুরুত্ব দাও। Static HTML থেকে আসল offline caching যাচাই হয় না।","দরকার হলে manifest + service worker (Workbox দিয়ে) যোগ করো।",hasManifest||hasServiceWorker?1:2);
+ }
+
+ /* --- mozilla/readability: visible-text readability subset --- */
+ var readWords=text.split(/\s+/).filter(Boolean).length;
+ var sentences=text.split(/[.!?।]+/).filter(function(seg){return seg.trim().split(/\s+/).filter(Boolean).length>=2});
+ var avgSentence=sentences.length?Math.round(readWords/sentences.length):0;
+ var longestPara=0,longParas=0;
+ doc.querySelectorAll("p").forEach(function(par){
+  var pw=par.textContent.trim().split(/\s+/).filter(Boolean).length;
+  if(pw>longestPara)longestPara=pw;
+  if(pw>=150)longParas++;
+ });
+ var hasMainBlock=!!doc.querySelector("article,main")||longestPara>=40;
+ var readIssues=0;
+ if((sentences.length>=3||readWords>=60)&&avgSentence>25){readIssues++;add("warning","Readability","গড় বাক্য লম্বা — প্রায় "+avgSentence+" শব্দ/বাক্য","লম্বা বাক্য পড়তে কষ্ট হয়, visitor মাঝপথে ছেড়ে দেয়। (Readability ধারণা থেকে static text check; library নিজে চালানো হয়নি।)","বড় বাক্য ভেঙে ছোট করো — লক্ষ্য গড়ে 15–20 শব্দ।",2)}
+ if(longParas){readIssues++;add("warning","Readability",longParas+"টা খুব লম্বা paragraph (সবচেয়ে বড়টা "+longestPara+" শব্দ)","150+ শব্দের paragraph দেয়ালের মতো লাগে, mobile-এ আরও খারাপ।","Paragraph ভেঙে ছোট করো, মাঝে heading/bullet দাও।",2)}
+ if(!hasMainBlock){readIssues++;add("warning","Readability","মূল content block পাওয়া যায়নি (<article>/<main> বা যথেষ্ট লম্বা paragraph নেই)","Reader View-এর মতো tool মূল লেখা আলাদা করতে পারবে না; page-টা শুধু টুকরো টুকরো লেখা মনে হতে পারে।","মূল লেখা <main> বা <article>-এর ভিতরে রাখো।",2)}
+ if(!readIssues)add("pass","Readability","পড়ার মতো লেখা — গড় বাক্য প্রায় "+avgSentence+" শব্দ, মূল content block আছে","Readability library নিজে চালানো হয়নি; তার content-extraction ধারণা থেকে static text check (বাংলা দাঁড়ি ।-ও sentence separator)।");
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -853,6 +933,8 @@ var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name
  "<meta property='og:description' content='Gentle family dentistry, cleanings and implants in Austin. Book your visit online today.'>",
  "<meta property='og:image' content='https://beckfamilydental.com/og-cover.jpg'>",
  "<link rel='icon' href='https://beckfamilydental.com/favicon.ico'>",
+ "<link rel='manifest' href='/manifest.webmanifest'>",
+ "<link rel='apple-touch-icon' href='/apple-touch-icon.png'>",
  "<meta name='theme-color' content='#246BFD'>",
 "<style>body{font-family:sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
 "<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
@@ -861,7 +943,8 @@ var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name
 "<h2>Contact</h2><form><label for='nm'>Your name</label><input id='nm' type='text'><button type='submit'>Request callback</button></form></main>",
 "<footer><h2>Hire the Expert</h2><p>Nayeem Ahamed Abir — AI Automation and Digital Marketing Specialist.</p>",
  "<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a> <a href='/privacy'>Privacy Policy</a></footer>",
- "<script src='https://code.jquery.com/jquery-3.7.1.min.js' defer><\/script></body></html>"].join("\n");
+ "<script src='https://code.jquery.com/jquery-3.7.1.min.js' defer><\/script>",
+ "<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}<\/script></body></html>"].join("\n");
 
 $("runHtml").addEventListener("click",function(){
  var html=$("htmlInput").value.trim();
