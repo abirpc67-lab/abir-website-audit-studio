@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 23 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 26 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>23</b><span>methods · 21 repos</span></div>
+      <div class="hstat"><b>26</b><span>methods · 24 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security, image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, JS leftover (console/debugger), render-blocking CSS/JS, image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 21 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 24 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -454,6 +454,9 @@ var METHODS=[
  ["stylelint/stylelint","CSS method: Stylelint 150+ rule-এর CSS linter; এখানে static HTML-এ দৃশ্যমান subset — <style> block ও inline style মিলিয়ে !important-এর আধিক্য, একই style-এ duplicate selector, খালি CSS rule, আর inline style-এ একই property দুইবার আছে কিনা যাচাই হয়। এটা Stylelint-এর পুরো rule engine নয় — external .css file এই check-এ আসে না।"],
  ["GoogleChrome/workbox","PWA method: Workbox নিজে audit tool নয়, PWA caching/service worker/offline-এর library — তার ধারণা থেকে check হয় <link rel=manifest> আছে কিনা, inline script-এ navigator.serviceWorker.register আছে কিনা, apple-touch-icon আছে কিনা। সব site-এর PWA লাগে না বলে weight ছোট; static HTML থেকে আসল offline caching যাচাই হয় না।"],
  ["mozilla/readability","Readability method: Firefox Reader View-এর content-extraction library (DOM লাগে, parse DOM বদলায়) — এখানে library নিজে চালানো হয় না, তার ধারণা থেকে visible text-এ গড় sentence length (বাংলা দাঁড়ি ।-ও separator), 150+ শব্দের লম্বা paragraph, আর মূল content block (<article>/<main> বা যথেষ্ট লম্বা paragraph) আছে কিনা যাচাই হয়।"],
+ ["google/csp-evaluator","CSP method: Content Security Policy XSS ঠেকাতে পারছে কিনা যাচাইয়ের tool (official Google product নয়)। এখানে static HTML-এ <meta http-equiv=Content-Security-Policy> থাকলে তার script-src/default-src-এ 'unsafe-inline', 'unsafe-eval', wildcard *, data:/http: source আর object-src/base-uri না থাকা ধরা হয়। Header দিয়ে দেওয়া CSP static HTML-এ দেখা যায় না, আর ওদের known-bypass allowlist-ও embed করা হয়নি — meta না থাকলে সেটা “CSP নেই” বলে দাবি করা হয় না।"],
+ ["eslint/eslint","JS code method: ESLint AST ধরে JavaScript-এর সমস্যা ধরে (no-debugger, no-console, no-alert-এর মতো rule)। এখানে inline <script>-এর লেখায় regex subset check হয় — debugger statement, console.* call আর alert/confirm/prompt call রয়ে গেছে কিনা, সংখ্যাসহ। এটা আসল ESLint/AST চালানো নয়, external .js file-ও এই check-এ আসে না।"],
+ ["addyosmani/critical","Render-blocking method: Critical above-the-fold CSS আলাদা করে inline করে, বাকি CSS পরে load করে — কারণ head-এর stylesheet প্রথম paint আটকে রাখে। এখানে static HTML-এ head-এর blocking resource গোনা হয় (media=print ছাড়া stylesheet link, async/defer/module ছাড়া head script)। আসল critical-CSS extraction বা LCP মাপা হয় না — শুধু blocking সংখ্যাটাই যাচাই হয়।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -848,6 +851,73 @@ function auditHTML(html,label,presetKey){
  if(!hasMainBlock){readIssues++;add("warning","Readability","মূল content block পাওয়া যায়নি (<article>/<main> বা যথেষ্ট লম্বা paragraph নেই)","Reader View-এর মতো tool মূল লেখা আলাদা করতে পারবে না; page-টা শুধু টুকরো টুকরো লেখা মনে হতে পারে।","মূল লেখা <main> বা <article>-এর ভিতরে রাখো।",2)}
  if(!readIssues)add("pass","Readability","পড়ার মতো লেখা — গড় বাক্য প্রায় "+avgSentence+" শব্দ, মূল content block আছে","Readability library নিজে চালানো হয়নি; তার content-extraction ধারণা থেকে static text check (বাংলা দাঁড়ি ।-ও sentence separator)।");
 
+ /* --- google/csp-evaluator: meta CSP weakness subset --- */
+ var cspMeta=null;
+ doc.querySelectorAll("meta[http-equiv]").forEach(function(m){
+  if(!cspMeta&&(m.getAttribute("http-equiv")||"").trim().toLowerCase()==="content-security-policy")cspMeta=m;
+ });
+ if(!cspMeta){
+  add("warning","Security","HTML-এ CSP meta পাওয়া যায়নি (csp-evaluator)","Header দিয়ে CSP দেওয়া থাকলে static HTML-এ দেখা যাবে না — তাই এটা “CSP নেই” প্রমাণ নয়। Meta CSP থাকলে তার দুর্বলতা এখানে ধরা পড়ত।","Server header-এ Content-Security-Policy আছে কিনা যাচাই করো; না থাকলে শক্ত CSP যোগ করো।",1);
+ }else{
+  var directives={};
+  (cspMeta.getAttribute("content")||"").split(";").forEach(function(part){
+   var toks=part.trim().split(/\s+/).filter(Boolean);
+   if(toks.length)directives[toks[0].toLowerCase()]=toks.slice(1).map(function(s){return s.toLowerCase()});
+  });
+  var scriptSrc=directives["script-src"]||directives["default-src"]||null;
+  var objectSrc=directives["object-src"]||directives["default-src"]||null;
+  var cspIssues=0;
+  if(!scriptSrc){cspIssues++;add("warning","Security","CSP-তে script-src/default-src নেই — script unrestricted","CSP থাকলেও script কোথা থেকে আসতে পারবে তার কোনো বাঁধন নেই।","script-src দিয়ে বিশ্বস্ত host-এর তালিকা বেঁধে দাও।",3)}
+  else{
+   if(scriptSrc.indexOf("'unsafe-inline'")>=0){cspIssues++;add("warning","Security","CSP script-src-এ 'unsafe-inline' আছে","Inline script চলতে দিলে CSP-র XSS-ঠেকানোর ক্ষমতা অনেকটাই নষ্ট হয়।","Inline script সরিয়ে 'unsafe-inline' বাদ দাও, দরকার হলে nonce/hash ব্যবহার করো।",4)}
+   if(scriptSrc.indexOf("'unsafe-eval'")>=0){cspIssues++;add("warning","Security","CSP script-src-এ 'unsafe-eval' আছে","eval()-জাতীয় code চলতে দিলে আক্রমণকারীর পথ খুলে যায়।","eval ব্যবহার বন্ধ করে 'unsafe-eval' সরাও।",3)}
+   if(scriptSrc.indexOf("*")>=0){cspIssues++;add("warning","Security","CSP-তে wildcard * source আছে","যেকোনো জায়গা থেকে script আসতে পারে — allowlist-এর মানেই থাকে না।","নির্দিষ্ট বিশ্বস্ত host-এর তালিকা দাও।",4)}
+   var badSchemes=[];
+   scriptSrc.concat(objectSrc||[]).forEach(function(s){
+    if((s==="data:"||s==="http:")&&badSchemes.indexOf(s)<0)badSchemes.push(s);
+   });
+   if(badSchemes.length){cspIssues++;add("warning","Security","CSP-তে ঝুঁকিপূর্ণ scheme source: "+badSchemes.join(", "),"data:/http: source script/object-এর জন্য পরিচিত bypass পথ।","ওই scheme সরিয়ে https: host নির্দিষ্ট করো।",3)}
+  }
+  var cspMissing=[];
+  if(!objectSrc)cspMissing.push("object-src (বা default-src)");
+  if(!directives["base-uri"])cspMissing.push("base-uri");
+  if(cspMissing.length){cspIssues++;add("warning","Security","CSP-তে নেই: "+cspMissing.join(", "),"object-src না থাকলে plugin/object injection, base-uri না থাকলে <base> tag বসিয়ে link ঘোরানো যেতে পারে।","object-src 'none' আর base-uri 'self' যোগ করো।",2)}
+  if(!cspIssues)add("pass","Security","CSP meta ঠিক আছে — unsafe-inline/eval, wildcard বা ঝুঁকিপূর্ণ scheme নেই","শুধু meta CSP-টাই যাচাই হয়েছে; header CSP ও known-bypass allowlist এই static check-এর বাইরে।");
+ }
+
+ /* --- eslint/eslint: inline-JS leftover subset (regex, not AST) --- */
+ var inlineJs=[];
+ doc.querySelectorAll("script:not([src])").forEach(function(sc){
+  var t=(sc.getAttribute("type")||"").trim().toLowerCase();
+  if(t===""||t==="text/javascript"||t==="application/javascript"||t==="module")inlineJs.push(sc.textContent||"");
+ });
+ var jsCode=inlineJs.join("\n")
+  .replace(/\/\*[\s\S]*?\*\//g," ")
+  .replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/g,"''")
+  .replace(/\/\/[^\n]*/g," ");
+ var dbgCount=(jsCode.match(/\bdebugger\b/g)||[]).length;
+ var consoleCount=(jsCode.match(/\bconsole\s*\.\s*(?:log|debug|info|warn|error|trace)\s*\(/g)||[]).length;
+ var dialogRe=new RegExp("(^|[^\\w$.])(?:window\\s*\\.\\s*)?(?:"+["alert","confirm","prompt"].join("|")+")\\s*\\(","g");
+ var alertCount=(jsCode.match(dialogRe)||[]).length;
+ var jsIssues=0;
+ if(dbgCount){jsIssues++;add("warning","Markup","Inline JS-এ "+dbgCount+"টা debugger statement রয়ে গেছে (eslint no-debugger)","DevTools খোলা থাকলে visitor-এর page ওই জায়গায় থেমে যাবে।","সব debugger; সরিয়ে দাও।",4)}
+ if(alertCount){jsIssues++;add("warning","Markup","Inline JS-এ "+alertCount+"টা alert/confirm/prompt call রয়ে গেছে (eslint no-alert)","Browser-এর কাঁচা popup demo-কে অসম্পূর্ণ/ভাঙা দেখায়।","নিজের সুন্দর modal/toast ব্যবহার করো।",4)}
+ if(consoleCount){jsIssues++;add("warning","Markup","Inline JS-এ "+consoleCount+"টা console.* call রয়ে গেছে (eslint no-console)","Console-এ debug লেখা client-এর সামনে অগোছালো লাগে, তথ্যও ফাঁস হতে পারে।","Production-এর আগে console call সরাও।",2)}
+ if(!jsIssues)add("pass","Markup",inlineJs.length?"Inline JS-এ debugger/console/alert leftover নেই ("+inlineJs.length+"টা inline script)":"Inline script নেই — JS leftover check-এর কিছু পাওয়া যায়নি","Regex subset check মাত্র — আসল ESLint/AST চালানো হয়নি, external .js file এই check-এ আসে না।");
+
+ /* --- addyosmani/critical: render-blocking resources in head --- */
+ var blockingCss=0;
+ if(doc.head)doc.head.querySelectorAll('link[rel~="stylesheet"]').forEach(function(l){
+  if(l.hasAttribute("disabled"))return;
+  var media=(l.getAttribute("media")||"").trim().toLowerCase();
+  if(media!=="print")blockingCss++;
+ });
+ var blockingTotal=blockingCss+blocking;
+ if(blockingCss>=3||blocking>=2||blockingTotal>=4)
+  add("warning","Performance","Head-এ render-blocking resource বেশি: "+blockingCss+"টা stylesheet + "+blocking+"টা script (critical method)","প্রতিটা blocking CSS/JS প্রথম paint দেরি করায় — visitor ফাঁকা page দেখে। Static HTML থেকে above-the-fold CSS বা LCP মাপা যায় না, শুধু blocking সংখ্যাটাই ধরা হয়েছে।","CSS একত্র করো, above-the-fold অংশ inline করে বাকিটা পরে load করো; script-এ defer/async দাও।",blockingTotal>=6?4:3);
+ else
+  add("pass","Performance","Render-blocking resource কম: head-এ "+blockingCss+"টা stylesheet, "+blocking+"টা blocking script","Critical-CSS extraction বা LCP এখানে মাপা হয়নি — শুধু blocking সংখ্যার check।");
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -916,7 +986,7 @@ $("saveReport").addEventListener("click",function(){
 $("goChecklist").addEventListener("click",function(){goView("checklist")});
 
 /* ---------- samples + HTML tab ---------- */
-var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title></head><body>",
+var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'></head><body>",
 "<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
 "<a href='#'>Book now</a> <a href=''>Call us</a></header>",
 "<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p>",
@@ -924,7 +994,8 @@ var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title></head><body>",
 "<form><input type='text' placeholder='Your name'><button></button></form>",
  "<p>Your business name here. Visit example.com for more.</p></section>",
  "<script src='https://www.googletagmanager.com/gtag/js?id=G-XXXX'><\/script>",
- "<script src='https://code.jquery.com/jquery-1.12.4.min.js'><\/script>","</body></html>"].join("\n");
+ "<script src='https://code.jquery.com/jquery-1.12.4.min.js'><\/script>",
+ "<script>console.log('debug test');debugger;<\/script>","</body></html>"].join("\n");
 var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
 "<title>Beck Family Dental — Gentle Dental Care in Austin</title>",
  "<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
