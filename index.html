@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 26 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 29 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>26</b><span>methods · 24 repos</span></div>
+      <div class="hstat"><b>29</b><span>methods · 27 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, JS leftover (console/debugger), render-blocking CSS/JS, image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP ও unsanitized DOM sink (innerHTML/document.write), JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 24 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 27 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -409,7 +409,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 var $=function(id){return document.getElementById(id)};
 var reports=[],lastReport=null,currentFilter="all",schedules=[],checkDone={};
 var settings={threshold:85,showPass:true,strictDemo:true};
-var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content","Structured data"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup","Images"]}};
+var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion","Security"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content","Structured data"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup","Images","CSS"]}};
 
 function toast(msg,kind){var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("toasts").appendChild(el);setTimeout(function(){el.remove()},3600)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -437,7 +437,7 @@ var METHODS=[
  ["dequelabs/axe-core","Accessibility: alt text, label, button name, heading order, lang attribute।"],
  ["GoogleChrome/lighthouse-ci","SEO ও best-practice: title, meta description, viewport, heading structure।"],
  ["JustinBeckwith/linkinator","ভাঙা/খালি link, javascript: link, target=_blank-এ rel না থাকা।"],
- ["pa11y/pa11y","Contrast ও readable text — inline colour যাচাই।"],
+ ["pa11y/pa11y","Readable text ও accessible name — label, button name, heading order যাচাই।"],
  ["html-validate/html-validate","Duplicate id, deprecated tag, খালি heading-এর মতো markup ভুল।"],
  ["webhintio/hint","Meta, charset, doctype — page-এর মৌলিক hygiene।"],
  ["harlan-zw/unlighthouse","এক নজরে পুরো page-এর score ও verdict — এই dashboard-এর ধারণা।"],
@@ -457,6 +457,9 @@ var METHODS=[
  ["google/csp-evaluator","CSP method: Content Security Policy XSS ঠেকাতে পারছে কিনা যাচাইয়ের tool (official Google product নয়)। এখানে static HTML-এ <meta http-equiv=Content-Security-Policy> থাকলে তার script-src/default-src-এ 'unsafe-inline', 'unsafe-eval', wildcard *, data:/http: source আর object-src/base-uri না থাকা ধরা হয়। Header দিয়ে দেওয়া CSP static HTML-এ দেখা যায় না, আর ওদের known-bypass allowlist-ও embed করা হয়নি — meta না থাকলে সেটা “CSP নেই” বলে দাবি করা হয় না।"],
  ["eslint/eslint","JS code method: ESLint AST ধরে JavaScript-এর সমস্যা ধরে (no-debugger, no-console, no-alert-এর মতো rule)। এখানে inline <script>-এর লেখায় regex subset check হয় — debugger statement, console.* call আর alert/confirm/prompt call রয়ে গেছে কিনা, সংখ্যাসহ। এটা আসল ESLint/AST চালানো নয়, external .js file-ও এই check-এ আসে না।"],
  ["addyosmani/critical","Render-blocking method: Critical above-the-fold CSS আলাদা করে inline করে, বাকি CSS পরে load করে — কারণ head-এর stylesheet প্রথম paint আটকে রাখে। এখানে static HTML-এ head-এর blocking resource গোনা হয় (media=print ছাড়া stylesheet link, async/defer/module ছাড়া head script)। আসল critical-CSS extraction বা LCP মাপা হয় না — শুধু blocking সংখ্যাটাই যাচাই হয়।"],
+ ["siege-media/contrast-ratio","Contrast method: দুটো CSS color-এর WCAG contrast ratio মাপার tool (Lea Verou-র ধারণা) — AA-তে normal text 4.5:1, বড় text 3:1। এখানে একই declaration block-এ (inline style বা <style> rule) color + background একসাথে থাকলে আসল ratio হিসাব হয়, font-size বড় হলে 3:1 threshold ধরা হয়, :root-এর CSS variable-ও resolve হয়। Inherited color, external .css, gradient/ছবির উপর লেখা — এগুলো static HTML থেকে নিশ্চিত মাপা যায় না বলে check-এর বাইরে।"],
+ ["FullHuman/purgecss","Unused CSS method: PurgeCSS content file-এর selector-এর সাথে CSS selector মিলিয়ে অব্যবহৃত selector সরিয়ে CSS ছোট করে। এখানে <style> block-এর প্রতিটা selector HTML-এর class/id/tag ও inline JS-এর token-এর সাথে মেলানো হয়; unused বেশি হলে উদাহরণসহ warning। JS দিয়ে পরে যোগ হওয়া dynamic/state class (active, open ইত্যাদি) safelist-এ বাদ, external .css file এই check-এ আসে না — সরানোর আগে interactive state test করা জরুরি।"],
+ ["mozilla/eslint-plugin-no-unsanitized","DOM XSS method: Mozilla-র ESLint plugin escape ছাড়া innerHTML/outerHTML assignment আর insertAdjacentHTML/document.write/createContextualFragment-জাতীয় call নিষেধ করে; স্থির literal আর escapeHTML/Sanitizer.escapeHTML/DOMPurify.sanitize দিয়ে মোড়ানো মান allowed। এখানে inline <script>-এ regex subset check হয় — variable/concatenation/template ${} দিয়ে ওই sink-গুলোতে লেখা হলে সংখ্যা ও sink-এর নামসহ warning। আসল ESLint/AST বা taint tracking নয়, external .js file এই check-এ আসে না।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -918,6 +921,245 @@ function auditHTML(html,label,presetKey){
  else
   add("pass","Performance","Render-blocking resource কম: head-এ "+blockingCss+"টা stylesheet, "+blocking+"টা blocking script","Critical-CSS extraction বা LCP এখানে মাপা হয়নি — শুধু blocking সংখ্যার check।");
 
+ /* --- shared CSS rule extraction for the three methods below --- */
+ function splitTopLevel(str,sep){
+  var parts=[],depth=0,cur="";
+  for(var i=0;i<str.length;i++){
+   var ch=str.charAt(i);
+   if(ch==="(")depth++;else if(ch===")")depth=Math.max(0,depth-1);
+   if(ch===sep&&depth===0){parts.push(cur);cur=""}else cur+=ch;
+  }
+  parts.push(cur);return parts;
+ }
+ function cssRules(){
+  var out=[];
+  cssBlocks.forEach(function(css){
+   var clean=css.replace(/\/\*[\s\S]*?\*\//g,"");
+   var re=/([^{}]+)\{([^{}]*)\}/g,m;
+   while((m=re.exec(clean))!==null)out.push({selector:m[1].trim(),body:m[2]});
+  });
+  return out;
+ }
+ var allCssRules=cssRules();
+ function declMap(body){
+  var map={};
+  splitTopLevel(body,";").forEach(function(decl){
+   var ci=decl.indexOf(":");
+   if(ci<0)return;
+   var prop=decl.slice(0,ci).trim().toLowerCase();
+   if(prop)map[prop]=decl.slice(ci+1).trim().replace(/!important\s*$/i,"").trim();
+  });
+  return map;
+ }
+
+ /* --- siege-media/contrast-ratio: WCAG contrast for same-block color pairs --- */
+ var NAMED_COLORS={black:[0,0,0],white:[255,255,255],red:[255,0,0],green:[0,128,0],blue:[0,0,255],yellow:[255,255,0],orange:[255,165,0],purple:[128,0,128],pink:[255,192,203],brown:[165,42,42],gray:[128,128,128],grey:[128,128,128],silver:[192,192,192],maroon:[128,0,0],olive:[128,128,0],lime:[0,255,0],aqua:[0,255,255],cyan:[0,255,255],teal:[0,128,128],navy:[0,0,128],fuchsia:[255,0,255],magenta:[255,0,255],coral:[255,127,80],salmon:[250,128,114],gold:[255,215,0],beige:[245,245,220],ivory:[255,255,240],khaki:[240,230,140],lavender:[230,230,250],indigo:[75,0,130],violet:[238,130,238],turquoise:[64,224,208],tan:[210,180,140],skyblue:[135,206,235],lightblue:[173,216,230],lightgray:[211,211,211],lightgrey:[211,211,211],darkgray:[169,169,169],darkgrey:[169,169,169],darkblue:[0,0,139],darkgreen:[0,100,0],crimson:[220,20,60],tomato:[255,99,71],royalblue:[65,105,225],seagreen:[46,139,87],slategray:[112,128,144],slategrey:[112,128,144],dimgray:[105,105,105],dimgrey:[105,105,105],whitesmoke:[245,245,245],snow:[255,250,250],midnightblue:[25,25,112],forestgreen:[34,139,34],firebrick:[178,34,34],chocolate:[210,105,30],peru:[205,133,63],sienna:[160,82,45],steelblue:[70,130,180],cadetblue:[95,158,160],darkslategray:[47,79,79],darkslategrey:[47,79,79]};
+ var cssVars={};
+ allCssRules.forEach(function(rule){
+  if(!/^(:root|html|\*)$/.test(rule.selector))return;
+  var d=declMap(rule.body);
+  Object.keys(d).forEach(function(k){if(k.slice(0,2)==="--")cssVars[k]=d[k]});
+ });
+ function parseCssColor(value,depth){
+  if(!value||depth>5)return null;
+  var v=String(value).trim().toLowerCase().replace(/!important\s*$/,"").trim();
+  var vm=v.match(/^var\(\s*(--[\w-]+)\s*(?:,([\s\S]+))?\)$/);
+  if(vm){
+   if(cssVars[vm[1]])return parseCssColor(cssVars[vm[1]],depth+1);
+   if(vm[2])return parseCssColor(vm[2],depth+1);
+   return null;
+  }
+  if(NAMED_COLORS[v])return NAMED_COLORS[v].slice();
+  var hex=v.match(/^#([0-9a-f]{3,8})$/);
+  if(hex){
+   var h=hex[1];
+   if(h.length===3||h.length===4){
+    if(h.length===4&&h.charAt(3)!=="f")return null;
+    return [parseInt(h.charAt(0)+h.charAt(0),16),parseInt(h.charAt(1)+h.charAt(1),16),parseInt(h.charAt(2)+h.charAt(2),16)];
+   }
+   if(h.length===6||h.length===8){
+    if(h.length===8&&h.slice(6)!=="ff")return null;
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+   }
+   return null;
+  }
+  var fn=v.match(/^(rgba?|hsla?)\(([^)]+)\)$/);
+  if(fn){
+   var parts=fn[2].split(/[\s,\/]+/).filter(Boolean);
+   if(parts.length<3)return null;
+   if(parts.length>=4){
+    var alpha=parseFloat(parts[3]);
+    if(/%$/.test(parts[3]))alpha/=100;
+    if(!(alpha>=0.99))return null; /* semi-transparent: backdrop unknown */
+   }
+   if(fn[1].charAt(0)==="r"){
+    var rgb=parts.slice(0,3).map(function(p){
+     var n=parseFloat(p);
+     if(/%$/.test(p))n=n*255/100;
+     return Math.max(0,Math.min(255,Math.round(n)));
+    });
+    return rgb.some(isNaN)?null:rgb;
+   }
+   var hue=parseFloat(parts[0]);
+   if(/turn$/.test(parts[0]))hue*=360;
+   else if(/rad$/.test(parts[0]))hue*=57.2958;
+   var sat=parseFloat(parts[1])/100,lig=parseFloat(parts[2])/100;
+   if(isNaN(hue)||isNaN(sat)||isNaN(lig))return null;
+   hue=((hue%360)+360)%360;
+   var c=(1-Math.abs(2*lig-1))*sat,x=c*(1-Math.abs((hue/60)%2-1)),mm=lig-c/2,seg;
+   if(hue<60)seg=[c,x,0];else if(hue<120)seg=[x,c,0];else if(hue<180)seg=[0,c,x];
+   else if(hue<240)seg=[0,x,c];else if(hue<300)seg=[x,0,c];else seg=[c,0,x];
+   return seg.map(function(n){return Math.max(0,Math.min(255,Math.round((n+mm)*255)))});
+  }
+  return null;
+ }
+ function relLuminance(rgb){
+  var lin=rgb.map(function(n){
+   var s=n/255;
+   return s<=0.03928?s/12.92:Math.pow((s+0.055)/1.055,2.4);
+  });
+  return 0.2126*lin[0]+0.7152*lin[1]+0.0722*lin[2];
+ }
+ function rgbHex(rgb){
+  return "#"+rgb.map(function(n){return n.toString(16).padStart(2,"0")}).join("");
+ }
+ var contrastPairs=[],contrastSeen={};
+ function considerContrastPair(body,label,largeHint){
+  var d=declMap(body);
+  if(!d.color)return;
+  var bgValue=d["background-color"]||null;
+  if(!bgValue&&d.background){
+   if(/gradient|url\(/i.test(d.background))return; /* ছবি/gradient-এর উপর লেখা static-এ মাপা যায় না */
+   bgValue=d.background;
+   if(!parseCssColor(bgValue,0)){
+    var token=bgValue.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\)|var\([^)]+\)/i);
+    if(token)bgValue=token[0];
+    else{
+     var named=bgValue.toLowerCase().split(/[^a-z]+/).filter(function(w){return NAMED_COLORS[w]});
+     bgValue=named.length?named[0]:null;
+    }
+   }
+  }
+  if(!bgValue)return;
+  var fg=parseCssColor(d.color,0),bg=parseCssColor(bgValue,0);
+  if(!fg||!bg)return;
+  var key=rgbHex(fg)+"|"+rgbHex(bg)+"|"+label;
+  if(contrastSeen[key])return;
+  contrastSeen[key]=1;
+  var l1=relLuminance(fg),l2=relLuminance(bg);
+  var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  var sizePx=0;
+  var fs=(d["font-size"]||"").match(/^([\d.]+)(px|pt|rem|em|%)$/);
+  if(fs)sizePx=parseFloat(fs[1])*(fs[2]==="pt"?1.333:(fs[2]==="rem"||fs[2]==="em")?16:fs[2]==="%"?0.16:1);
+  var fw=(d["font-weight"]||"").toLowerCase();
+  var bold=fw==="bold"||fw==="bolder"||parseInt(fw,10)>=700;
+  var large=largeHint||sizePx>=24||(sizePx>=18.66&&bold);
+  contrastPairs.push({label:label,fg:rgbHex(fg),bg:rgbHex(bg),ratio:ratio,threshold:large?3:4.5});
+ }
+ inlineStyleEls.forEach(function(el){
+  var tag=el.tagName.toLowerCase();
+  considerContrastPair(el.getAttribute("style")||"","<"+tag+"> inline style",tag==="h1"||tag==="h2");
+ });
+ allCssRules.forEach(function(rule){
+  if(rule.selector.charAt(0)==="@"||/^(from|to|\d+(\.\d+)?%)$/.test(rule.selector))return;
+  if(rule.selector.indexOf("::")>=0)return; /* pseudo-element (placeholder ইত্যাদি) বাদ */
+  considerContrastPair(rule.body,rule.selector.slice(0,50),/(^|[\s>+~])h[12](?=$|[\s>+~:.#\[])/i.test(rule.selector));
+ });
+ var contrastFail=contrastPairs.filter(function(p){return p.ratio<3});
+ var contrastBelow=contrastPairs.filter(function(p){return p.ratio>=3&&p.ratio<p.threshold});
+ contrastPairs.sort(function(a,b){return a.ratio-b.ratio});
+ if(contrastFail.length){
+  var worst=contrastFail[0];
+  add("warning","Accessibility","Text contrast খুব কম: "+contrastFail.length+"টা color pair 3:1-এরও নিচে (সবচেয়ে কম "+worst.ratio.toFixed(2)+":1 — "+worst.label+", "+worst.fg+" লেখা "+worst.bg+" background-এ)","WCAG AA-তে normal text 4.5:1, বড় text 3:1 লাগে (contrast-ratio method)। শুধু একই block-এ color+background থাকা pair মাপা হয়েছে — inherited/external CSS বা gradient/ছবির উপর লেখা এই check-এ আসে না।","লেখা গাঢ় বা background হালকা (বা উল্টোটা) করে অন্তত 4.5:1 করো।",Math.min(8,3+contrastFail.length));
+ }else if(contrastBelow.length){
+  var belowWorst=contrastBelow.slice().sort(function(a,b){return a.ratio-b.ratio})[0];
+  add("warning","Accessibility","Text contrast AA normal text-এর নিচে: "+contrastBelow.length+"টা pair 3–4.5:1-এর মধ্যে (সবচেয়ে কম "+belowWorst.ratio.toFixed(2)+":1 — "+belowWorst.label+", "+belowWorst.fg+" লেখা "+belowWorst.bg+" background-এ)","বড় লেখায় (24px+, বা 18.66px+ bold) 3:1 চলবে, কিন্তু ছোট লেখায় WCAG AA 4.5:1 চায় (contrast-ratio method)। শুধু একই block-এর color+background pair মাপা হয়েছে।","ছোট লেখার রঙ আরেকটু গাঢ়/হালকা করে 4.5:1-এর উপরে নাও।",3);
+ }else if(contrastPairs.length){
+  add("pass","Accessibility","Text contrast ঠিক আছে — "+contrastPairs.length+"টা যাচাইযোগ্য color pair-ই WCAG AA pass (সবচেয়ে কম "+contrastPairs[0].ratio.toFixed(2)+":1)","শুধু একই block-এ color+background থাকা pair মাপা হয়েছে; inherited/external CSS বা gradient/ছবির উপর লেখা এই static check-এ আসে না।");
+ }else{
+  add("pass","Accessibility","Contrast যাচাইযোগ্য color pair পাওয়া যায়নি","একই block-এ color+background একসাথে নেই — inherited বা external CSS-এর রঙ static HTML থেকে নিশ্চিত মাপা যায় না, তাই penalty দেওয়া হয়নি।");
+ }
+
+ /* --- FullHuman/purgecss: unused selectors in <style> blocks --- */
+ var usedClasses={},usedIds={},usedTags={},dynamicTokens={};
+ doc.querySelectorAll("*").forEach(function(el){
+  usedTags[el.tagName.toLowerCase()]=1;
+  if(el.id)usedIds[el.id]=1;
+  if(el.classList)el.classList.forEach(function(c){usedClasses[c]=1});
+ });
+ (inlineJs.join("\n").match(/[A-Za-z_-][\w-]*/g)||[]).forEach(function(t){dynamicTokens[t]=1});
+ var STATE_CLASSES={active:1,open:1,opened:1,show:1,shown:1,hidden:1,visible:1,selected:1,current:1,expanded:1,collapsed:1,loading:1,loaded:1,error:1,success:1,disabled:1,checked:1,focus:1,hover:1,"menu-open":1,"nav-open":1,"is-active":1,"is-open":1,"is-hidden":1,"is-visible":1};
+ var purgeTotal=0,purgeUnused=[];
+ allCssRules.forEach(function(rule){
+  splitTopLevel(rule.selector,",").forEach(function(rawSel){
+   var sel=rawSel.trim();
+   if(!sel||sel.charAt(0)==="@"||/^(from|to|\d+(\.\d+)?%)$/.test(sel))return;
+   if(sel.indexOf("\\")>=0||sel.indexOf("[")>=0||/:(not|has|is|where)\(/.test(sel))return; /* জটিল/framework selector-এ false warning নয় */
+   purgeTotal++;
+   var classes=sel.match(/\.([A-Za-z_-][\w-]*)/g)||[];
+   var ids=sel.match(/#([A-Za-z_-][\w-]*)/g)||[];
+   var unused=false;
+   classes.forEach(function(c){
+    var name=c.slice(1);
+    if(!usedClasses[name]&&!dynamicTokens[name]&&!STATE_CLASSES[name])unused=true;
+   });
+   ids.forEach(function(i){
+    var name=i.slice(1);
+    if(!usedIds[name]&&!dynamicTokens[name])unused=true;
+   });
+   if(!classes.length&&!ids.length){
+    var tagMatch=sel.match(/(?:^|[\s>+~])([a-z][\w-]*)/i);
+    if(tagMatch){
+     var tag=tagMatch[1].toLowerCase();
+     if(tag!=="html"&&tag!=="body"&&!usedTags[tag])unused=true;
+    }
+   }
+   if(unused)purgeUnused.push(sel.slice(0,40));
+  });
+ });
+ if(cssBlocks.length&&purgeTotal&&(purgeUnused.length>=10||(purgeUnused.length>=3&&purgeUnused.length/purgeTotal>=0.25))){
+  add("warning","CSS","Unused CSS selector "+purgeUnused.length+"/"+purgeTotal+"টা ("+Math.round(purgeUnused.length/purgeTotal*100)+"%) — উদাহরণ: "+purgeUnused.slice(0,5).join(", "),"PurgeCSS method: content-এর সাথে মিলিয়ে অব্যবহৃত selector সরালে CSS হালকা হয়। Inline JS-এর token আর dynamic/state class (active, open ইত্যাদি) বাদ দেওয়া হয়েছে; external .css file এই check-এ আসে না।","Unused selector সরাও — তবে menu/modal-এর মতো interactive state আগে test করে নাও, দরকারি dynamic class safelist-এ রাখো।",purgeUnused.length>=10&&purgeUnused.length/purgeTotal>=0.5?5:3);
+ }else if(cssBlocks.length&&purgeTotal){
+  add("pass","CSS","Unused CSS কম — "+purgeUnused.length+"/"+purgeTotal+"টা selector HTML-এ পাওয়া যায়নি","PurgeCSS method-এর subset; external .css file এই check-এ আসে না।");
+ }else{
+  add("pass","CSS","Inline <style> block নেই — unused CSS check-এর কিছু পাওয়া যায়নি","External .css file static HTML থেকে যাচাই হয় না, তাই penalty দেওয়া হয়নি।");
+ }
+
+ /* --- mozilla/eslint-plugin-no-unsanitized: DOM XSS sink subset --- */
+ var sinkJs=inlineJs.join("\n")
+  .replace(/\/\*[\s\S]*?\*\//g," ")
+  .replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/g,"''")
+  .replace(/\/\/[^\n]*/g," ");
+ function sinkValueSafe(v){
+  v=String(v||"").trim();
+  if(!v)return true;
+  if(/^''$/.test(v)||/^-?\d+(\.\d+)?$/.test(v))return true; /* স্থির literal */
+  if(/^(escapeHTML|Sanitizer\.escapeHTML)\s*`/.test(v))return true;
+  if(/^(DOMPurify\.sanitize|Sanitizer\.escapeHTML|escapeHTML)\s*\(/.test(v))return true;
+  if(/^`[^`]*`$/.test(v)&&v.indexOf("${")<0)return true; /* interpolation ছাড়া template literal */
+  return false;
+ }
+ var sinkCounts={},sinkTotal=0;
+ function noteSink(name,value){
+  if(sinkValueSafe(value))return;
+  sinkCounts[name]=(sinkCounts[name]||0)+1;sinkTotal++;
+ }
+ var sinkMatch;
+ var assignRe=/\.(innerHTML|outerHTML)\s*\+?=\s*([^;\n]+)/g;
+ while((sinkMatch=assignRe.exec(sinkJs))!==null)noteSink(sinkMatch[1],sinkMatch[2]);
+ var insertRe=/\.insertAdjacentHTML\s*\(\s*(?:''|[\w$.]+)\s*,\s*([^;\n]+?)\)\s*(?:;|\n|$)/g;
+ while((sinkMatch=insertRe.exec(sinkJs))!==null)noteSink("insertAdjacentHTML",sinkMatch[1]);
+ var writeRe=/\bdocument\s*\.\s*(write|writeln)\s*\(\s*([^;\n]*?)\)\s*(?:;|\n|$)/g;
+ while((sinkMatch=writeRe.exec(sinkJs))!==null)noteSink("document."+sinkMatch[1],sinkMatch[2]);
+ var fragRe=/\b(createContextualFragment|setHTMLUnsafe|replaceWithHTMLUnsafe|beforeHTMLUnsafe|prependHTMLUnsafe|appendHTMLUnsafe|afterHTMLUnsafe)\s*\(\s*([^;\n]*?)\)\s*(?:;|\n|$)/g;
+ while((sinkMatch=fragRe.exec(sinkJs))!==null)noteSink(sinkMatch[1],sinkMatch[2]);
+ if(sinkTotal){
+  var sinkList=Object.keys(sinkCounts).map(function(k){return k+" ×"+sinkCounts[k]}).join(", ");
+  add("warning","Security","Unsanitized DOM sink "+sinkTotal+"টা: "+sinkList+" (no-unsanitized method)","Variable, concatenation বা template ${} দিয়ে মান সরাসরি HTML হিসেবে বসানো হচ্ছে — ওই মানে user input থাকলে XSS হতে পারে। স্থির literal আর escapeHTML/DOMPurify.sanitize দিয়ে মোড়ানো মান ধরা হয়নি। Regex subset মাত্র — আসল ESLint/AST taint tracking নয়, external .js file এই check-এ আসে না।","লেখার জন্য textContent, element বানাতে createElement ব্যবহার করো; HTML-ই লাগলে DOMPurify.sanitize বা escapeHTML দিয়ে escape করো।",Math.min(8,3+sinkTotal));
+ }else{
+  add("pass","Security",inlineJs.length?"Unsanitized DOM sink পাওয়া যায়নি ("+inlineJs.length+"টা inline script)":"Inline script নেই — DOM sink check-এর কিছু পাওয়া যায়নি","innerHTML/outerHTML/insertAdjacentHTML/document.write-জাতীয় sink-এ variable মান বসানো খোঁজা হয়েছে; external .js file এই check-এ আসে না।");
+ }
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -986,16 +1228,16 @@ $("saveReport").addEventListener("click",function(){
 $("goChecklist").addEventListener("click",function(){goView("checklist")});
 
 /* ---------- samples + HTML tab ---------- */
-var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'></head><body>",
+var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}</style></head><body>",
 "<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
 "<a href='#'>Book now</a> <a href=''>Call us</a></header>",
-"<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p>",
+"<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p><p style='color:#999999;background:#ffffff'>Special offer for new patients this week only.</p>",
 "<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
 "<form><input type='text' placeholder='Your name'><button></button></form>",
  "<p>Your business name here. Visit example.com for more.</p></section>",
  "<script src='https://www.googletagmanager.com/gtag/js?id=G-XXXX'><\/script>",
  "<script src='https://code.jquery.com/jquery-1.12.4.min.js'><\/script>",
- "<script>console.log('debug test');debugger;<\/script>","</body></html>"].join("\n");
+ "<script>console.log('debug test');debugger;var q=new URLSearchParams(location.search).get('name');document.body.innerHTML=q;document.write(q);<\/script>","</body></html>"].join("\n");
 var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
 "<title>Beck Family Dental — Gentle Dental Care in Austin</title>",
  "<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
