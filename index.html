@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 32 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 35 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>32</b><span>methods · 30 repos</span></div>
+      <div class="hstat"><b>35</b><span>methods · 33 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), ভাষা/hreflang (i18n), web font loading (font-display/preload), CSS syntax ও property বানান, JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 30 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 33 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -409,7 +409,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 var $=function(id){return document.getElementById(id)};
 var reports=[],lastReport=null,currentFilter="all",schedules=[],checkDone={};
 var settings={threshold:85,showPass:true,strictDemo:true};
-var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion","Security"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content","Structured data"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup","Images","CSS"]}};
+var PRESETS={full:{name:"Full audit",cats:null},demo:{name:"Demo Gate",cats:["Demo gate","Fact-check","Design","Links","Conversion","Security"]},seo:{name:"SEO focus",cats:["SEO","Head","Structure","Content","Structured data","i18n"]},a11y:{name:"Accessibility focus",cats:["Accessibility","Forms","Mobile","i18n"]},perf:{name:"Performance focus",cats:["Performance","Design","Markup","Images","CSS","Fonts"]}};
 
 function toast(msg,kind){var el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("toasts").appendChild(el);setTimeout(function(){el.remove()},3600)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -463,6 +463,9 @@ var METHODS=[
  ["RetireJS/retire.js","Vulnerable library method: Retire.js পরিচিত vulnerability-ওয়ালা JavaScript library ধরে (CLI, browser extension, SBOM)। এখানে প্রতিটা script src থেকে library-র নাম ও version বের করে (filename, CDN path, package@version) ছোট curated তালিকার সাথে মেলানো হয় — AngularJS 1.x, Bootstrap <4.3.1, Lodash <4.17.21, Moment 2.x, Handlebars <4.7.7, Vue 2.x। jQuery এখানে বাদ, কারণ webappanalyzer check-এ পুরনো jQuery আগেই ধরা হয় — double penalty নয়। এটা Retire.js-এর পুরো vulnerability database নয়, content-hash identification বা Node dependency scan-ও হয় না।"],
  ["videojs/video.js","Media method: Video.js HTML/React-এর open-source media player framework। এখানে তার বিষয়ক্ষেত্রের HTML5 media check হয় — video/audio-তে muted ছাড়া autoplay, controls না থাকা, captions/subtitles track না থাকা বা track-এ src/srclang/label ঘাটতি, preload=auto, poster না থাকা, source-এ type না থাকা, YouTube/Vimeo embed-এ autoplay=1। Static HTML থেকে caption ঠিকঠাক/sync কিনা বা JS player সত্যিই render করেছে কিনা যাচাই হয় না — Video.js নিজে এখানে চালানো হয় না।"],
  ["textlint/textlint","Prose lint method: textlint লেখার ভাষার pluggable linter (ESLint-এর মতো, তবে গদ্যের জন্য); নিজের কোনো default rule নেই, rule আলাদা install করতে হয়। এখানে ছোট built-in subset — পাশাপাশি একই শব্দ দুইবার (বাংলা শব্দেও), visible লেখায় TBD, দুর্বল link text (\u201cclick here\u201d, \u201cএখানে ক্লিক\u201d), double punctuation (..) আর অতিরিক্ত !!। TODO/FIXME fact-check-এ আগেই ধরা হয় বলে এখানে আবার ধরা হয় না; lorem ipsum/লম্বা বাক্যও আগের check-এ আছে। এটা textlint-এর পুরো rule ecosystem/preset/fixer নয়।"],
+ ["w3c/i18n-checker","Internationalization method (W3C software licence): W3C-এর i18n Checker page-এর ভাষা-সংক্রান্ত markup যাচাই করে। এখানে static HTML-এ check হয় — <html lang> আছে কিনা ও BCP47 আকারে valid কিনা (en, en-US, bn জাতীয়; en_US বা english হলে ধরা পড়ে), dir attribute-এর মান valid (ltr/rtl/auto) কিনা, আরবি/হিব্রু/ফারসি/উর্দু জাতীয় RTL ভাষায় dir=rtl/auto না থাকলে সতর্কতা, hreflang alternate link থাকলে প্রতিটার মান valid কিনা, duplicate hreflang ও x-default আছে কিনা, আর obsolete meta http-equiv=Content-Language থাকলে সতর্কতা। সীমাবদ্ধতা: HTTP header (Content-Language/charset header), server language negotiation আর অনুবাদের সঠিকতা static HTML থেকে যাচাই হয় না; BCP47 check-টা আকারের (shape) যাচাই, ভাষার code সত্যিই assigned কিনা তা নয়।"],
+ ["zachleat/glyphhanger","Web font method (MIT): Glyphhanger web font subset করে হালকা করে, কোন glyph লাগবে তা বের করে। এখানে static HTML/CSS-এ check হয় — @font-face rule-এ font-display না থাকলে বা swap/optional ছাড়া অন্য মান হলে, Google Fonts stylesheet URL-এ display=swap (বা optional) না থাকলে, font preload link-এ as=\"font\" বা crossorigin না থাকলে, @font-face-এ woff2 format একেবারেই না থাকলে (শুধু ttf/otf/woff), আর 6-এর বেশি @font-face থাকলে ওজন সতর্কতা। কোনো web font-ই না থাকলে pass — fake warning নয়। সীমাবদ্ধতা: আসল subsetting, font binary-র glyph coverage আর FOIT/FOUT মাপা static HTML থেকে হয় না; external .css file-এর @font-face-ও এই check-এ আসে না।"],
+ ["csstree/csstree","CSS syntax/property validation method (MIT): CSSTree CSS parser, validator ও generator (mdn-data দিয়ে property/value যাচাই করে)। Library নিজে embed না করে তার ধারণার in-browser subset বসানো হয়েছে — <style> block ও inline style-এ অজানা/ভুল বানানের CSS property (পরিচিত standard property-র built-in list-এর বাইরে; vendor prefix ও --custom-property বাদ), ভাঙা declaration (colon ছাড়া, খালি মান, unbalanced brace/parenthesis), আর স্পষ্ট ভুল মান (color-এ শুধু সংখ্যা, width/height জাতীয় length-এ এককছাড়া শূন্য-ছাড়া সংখ্যা) সংখ্যা ও উদাহরণসহ ধরা হয়। Stylelint method-এর check (!important আধিক্য, duplicate selector, খালি rule) এখানে repeat করা হয়নি — এটা syntax/property-validity দিক। সীমাবদ্ধতা: এটা CSSTree-র পুরো lexer/mdn-data validation নয়, external .css file আসে না, custom property-র মান যাচাই হয় না, আর খুব নতুন standard property built-in list-এ না থাকলে ভুল করে warning আসতে পারে।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -1340,6 +1343,242 @@ function auditHTML(html,label,presetKey){
  if(!proseIssues)add("pass","Content","Prose lint ঠিক আছে — repeated word, দুর্বল link text, TBD বা double punctuation নেই",
   "textlint-এর ছোট built-in subset মাত্র — ওর pluggable rule ecosystem/preset এখানে চালানো হয়নি।");
 
+
+ /* --- w3c/i18n-checker: language / direction / hreflang subset --- */
+ function isValidLangTag(tag,allowXDefault){
+  if(!tag)return false;
+  tag=String(tag).trim();
+  if(allowXDefault&&tag.toLowerCase()==="x-default")return true;
+  if(/^(x|i)-[a-z0-9]+(-[a-z0-9]+)*$/i.test(tag))return true; /* private-use / grandfathered shape */
+  return /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(-[0-9a-wyz](-[a-z0-9]{2,8})+)*(-x(-[a-z0-9]{1,8})+)?$/i.test(tag);
+ }
+ function isRtlLang(tag){
+  if(!tag)return false;
+  var parts=String(tag).trim().toLowerCase().split("-");
+  if(["ar","he","fa","ur"].indexOf(parts[0])>=0)return true;
+  return parts.some(function(x){return ["arab","hebr","thaa","nkoo","syrc"].indexOf(x)>=0});
+ }
+ var i18nIssues=0;
+ var htmlLang=(lang||"").trim();
+ if(!htmlLang){i18nIssues++;add("warning","i18n","<html lang> নেই — page-এর ভাষা ঘোষণা করা হয়নি (i18n-checker method)","Screen reader, search engine আর browser অনুবাদ — কেউই নিশ্চিত হতে পারবে না page-টা কোন ভাষায়। (Accessibility check-এও lang না থাকা ধরা হয়।)",'<html lang="en"> জাতীয় BCP47 tag দাও (বাংলা হলে lang="bn")।',2)}
+ else if(!isValidLangTag(htmlLang,false)){i18nIssues++;add("warning","i18n","<html lang> BCP47 আকারে valid নয়: “"+htmlLang+"”","Underscore (en_US) বা পুরো ভাষার নাম (english) চলবে না — সঠিক আকার en, en-US, bn জাতীয়। এটা আকারের যাচাই; code সত্যিই assigned কিনা static HTML থেকে নিশ্চিত হয় না।","lang-এর মান সঠিক BCP47 tag করো, যেমন en, en-US বা bn।",3)}
+ var badDir=[],rtlMissing=[];
+ doc.querySelectorAll("[dir]").forEach(function(el){
+  var dv=(el.getAttribute("dir")||"").trim().toLowerCase();
+  if(["ltr","rtl","auto"].indexOf(dv)<0)badDir.push("<"+el.tagName.toLowerCase()+" dir=\""+(el.getAttribute("dir")||"")+"\">");
+ });
+ if(badDir.length){i18nIssues++;add("warning","i18n",badDir.length+" জায়গায় dir attribute-এর মান valid নয়: "+badDir.slice(0,4).join(", "),"dir-এর valid মান শুধু ltr, rtl বা auto — অন্য মান browser উপেক্ষা করে, লেখার দিক ভুল হতে পারে।","dir=\"ltr\", dir=\"rtl\" বা dir=\"auto\"-এর একটা দাও।",2)}
+ var badElemLang=[];
+ doc.querySelectorAll("[lang]").forEach(function(el){
+  var lv=(el.getAttribute("lang")||"").trim();
+  if(el===doc.documentElement)return; /* html lang উপরে আলাদা ধরা হয়েছে */
+  if(lv&&!isValidLangTag(lv,false))badElemLang.push("<"+el.tagName.toLowerCase()+" lang=\""+lv+"\">");
+  if(lv&&isRtlLang(lv)){
+   var node=el,dirOk=false;
+   while(node&&node!==doc){
+    var dv2=node.getAttribute?((node.getAttribute("dir")||"").trim().toLowerCase()):"";
+    if(dv2==="rtl"||dv2==="auto"){dirOk=true;break}
+    node=node.parentNode;
+   }
+   if(!dirOk)rtlMissing.push("<"+el.tagName.toLowerCase()+" lang=\""+lv+"\">");
+  }
+ });
+ if(htmlLang&&isRtlLang(htmlLang)){
+  var htmlDir=(doc.documentElement.getAttribute("dir")||"").trim().toLowerCase();
+  if(htmlDir!=="rtl"&&htmlDir!=="auto")rtlMissing.unshift("<html lang=\""+htmlLang+"\">");
+ }
+ if(badElemLang.length){i18nIssues++;add("warning","i18n",badElemLang.length+"টা element-এ lang BCP47 আকারে valid নয়: "+badElemLang.slice(0,4).join(", "),"ভাষা বদলানো অংশে ভুল lang থাকলে screen reader ভুল উচ্চারণে পড়বে।","প্রতিটা lang-এ সঠিক BCP47 tag দাও।",2)}
+ if(rtlMissing.length){i18nIssues++;add("warning","i18n",rtlMissing.length+" জায়গায় RTL ভাষা, কিন্তু dir=rtl/auto নেই: "+rtlMissing.slice(0,4).join(", "),"আরবি/হিব্রু/ফারসি/উর্দু লেখা বাম-থেকে-ডান সাজালে বাক্যের ক্রম, punctuation আর সংখ্যা এলোমেলো দেখাতে পারে।","ওই element বা <html>-এ dir=\"rtl\" দাও (মিশ্র content হলে dir=\"auto\" ভাবতে পারো)।",2)}
+ var hreflangLinks=doc.querySelectorAll('link[rel~="alternate"][hreflang]');
+ var hreflangSeen={},hreflangDup=[],hreflangBad=[],hasXDefault=false;
+ hreflangLinks.forEach(function(l){
+  var hv=(l.getAttribute("hreflang")||"").trim(),key=hv.toLowerCase();
+  if(key==="x-default")hasXDefault=true;
+  if(!isValidLangTag(hv,true))hreflangBad.push(hv||"(খালি)");
+  if(hreflangSeen[key]&&hreflangDup.indexOf(hv)<0)hreflangDup.push(hv);
+  hreflangSeen[key]=1;
+ });
+ if(hreflangBad.length){i18nIssues++;add("warning","i18n",hreflangBad.length+"টা hreflang মান BCP47 আকারে valid নয়: "+hreflangBad.slice(0,5).join(", "),"ভুল hreflang search engine উপেক্ষা করে — ওই ভাষার version খুঁজে পাওয়া যাবে না।","hreflang-এ en, en-US, bn বা x-default জাতীয় সঠিক tag দাও।",2)}
+ if(hreflangDup.length){i18nIssues++;add("warning","i18n","Duplicate hreflang আছে: "+hreflangDup.join(", ")+" (মোট "+hreflangLinks.length+"টা alternate link)","একই ভাষার জন্য দুটো URL থাকলে search engine কোনটা নেবে বুঝতে পারে না।","প্রতিটা ভাষা/অঞ্চলের জন্য একটাই hreflang link রাখো।",2)}
+ if(hreflangLinks.length&&!hasXDefault){i18nIssues++;add("warning","i18n","hreflang alternate link আছে ("+hreflangLinks.length+"টা), কিন্তু x-default নেই","যে visitor-এর ভাষা কোনো version-এর সাথেই মেলে না, তাকে কোন page দেখাবে তা বলা নেই।",'hreflang="x-default" দিয়ে default/fallback page-এর link যোগ করো।',1)}
+ var contentLangMeta=0;
+ doc.querySelectorAll("meta[http-equiv]").forEach(function(m){
+  if((m.getAttribute("http-equiv")||"").trim().toLowerCase()==="content-language")contentLangMeta++;
+ });
+ if(contentLangMeta){i18nIssues++;add("warning","i18n","Obsolete meta http-equiv=Content-Language আছে ("+contentLangMeta+"টা)","এটা পুরনো পদ্ধতি, আধুনিক browser/search engine এটা ধরে না — ভাষা জানাতে <html lang>-ই সঠিক জায়গা।","ওই meta সরিয়ে <html lang>-এ সঠিক tag দাও।",1)}
+ if(!i18nIssues)add("pass","i18n","ভাষা ঘোষণা ঠিক আছে — lang=\""+htmlLang+"\""+(hreflangLinks.length?", "+hreflangLinks.length+"টা hreflang link (x-default সহ)":", hreflang link নেই (এক-ভাষার site হলে ঠিক আছে)"),"i18n-checker method-এর static subset: HTTP header (Content-Language/charset header), server language negotiation আর অনুবাদের সঠিকতা static HTML থেকে যাচাই হয় না।");
+
+ /* --- zachleat/glyphhanger: web-font loading subset --- */
+ var fontFaceRules=allCssRules.filter(function(r){return /^@font-face\b/i.test(r.selector.trim())});
+ var fontFamilies=[],fontCombos={},noFontDisplay=0,badFontDisplay=[],hasWoff2=false,hasFontUrl=false;
+ fontFaceRules.forEach(function(r){
+  var d=declMap(r.body);
+  var fam=(d["font-family"]||"").replace(/["']/g,"").trim();
+  if(fam&&fontFamilies.indexOf(fam)<0)fontFamilies.push(fam);
+  fontCombos[(fam||"?").toLowerCase()+"|"+(d["font-weight"]||"400")+"|"+(d["font-style"]||"normal")]=1;
+  if(/url\(/i.test(d.src||""))hasFontUrl=true;
+  var fd=(d["font-display"]||"").trim().toLowerCase();
+  if(!fd)noFontDisplay++;
+  else if(fd!=="swap"&&fd!=="optional")badFontDisplay.push((fam||"@font-face")+": font-display="+fd);
+  if(/woff2/i.test(d.src||""))hasWoff2=true;
+ });
+ var googleFontLinks=[];
+ doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(function(l){
+  var href=l.getAttribute("href")||"";
+  /* preconnect link (fonts.googleapis.com origin) stylesheet নয় — বাদ */
+  if(/fonts\.googleapis\.com\/css/i.test(href))googleFontLinks.push(href);
+ });
+ cssBlocks.forEach(function(css){
+  var im,importRe=/@import\s+(?:url\(\s*)?["']?([^"')\s]+)/gi;
+  while((im=importRe.exec(css))!==null){
+   if(/fonts\.googleapis\.com\/css/i.test(im[1]))googleFontLinks.push(im[1]);
+  }
+ });
+ var googleNoSwap=googleFontLinks.filter(function(href){
+  var m=href.match(/[?&]display=([^&#]+)/i);
+  if(!m)return true;
+  var v=decodeURIComponent(m[1]).trim().toLowerCase();
+  return v!=="swap"&&v!=="optional";
+ });
+ var fontPreloads=[],badFontPreloads=[];
+ doc.querySelectorAll('link[rel~="preload"]').forEach(function(l){
+  var href=(l.getAttribute("href")||"").trim();
+  var asVal=(l.getAttribute("as")||"").trim().toLowerCase();
+  var typeVal=(l.getAttribute("type")||"").trim().toLowerCase();
+  var isFont=asVal==="font"||/\.(woff2|woff|ttf|otf|eot)(\?|#|$)/i.test(href)||typeVal.indexOf("font/")===0||typeVal.indexOf("application/font")===0;
+  if(!isFont)return;
+  fontPreloads.push(href);
+  var reasons=[];
+  if(asVal!=="font")reasons.push("as=\"font\" নেই");
+  if(!l.hasAttribute("crossorigin"))reasons.push("crossorigin নেই");
+  if(reasons.length)badFontPreloads.push(href.slice(0,50)+" ("+reasons.join(", ")+")");
+ });
+ var fontIssues=0;
+ if(noFontDisplay||badFontDisplay.length){fontIssues++;add("warning","Fonts","@font-face-এ font-display সমস্যা: "+(noFontDisplay?noFontDisplay+"টা rule-এ font-display নেই":"")+(noFontDisplay&&badFontDisplay.length?", ":"")+(badFontDisplay.length?badFontDisplay.length+"টায় swap/optional ছাড়া অন্য মান ("+badFontDisplay.slice(0,4).join(", ")+")":""),"font-display না থাকলে বা block/auto হলে font load হওয়ার আগে লেখা অদৃশ্য থাকতে পারে (FOIT) — visitor ফাঁকা জায়গা দেখে।","প্রতিটা @font-face-এ font-display: swap দাও (খুব ছোট/ঐচ্ছিক font হলে optional)।",3)}
+ if(googleNoSwap.length){fontIssues++;add("warning","Fonts",googleNoSwap.length+"টা Google Fonts stylesheet-এ display=swap নেই","display=swap ছাড়া Google Fonts font load না হওয়া পর্যন্ত লেখা আটকে রাখতে পারে। উদাহরণ: "+googleNoSwap[0].slice(0,80),"Google Fonts URL-এর শেষে &display=swap যোগ করো।",2)}
+ if(badFontPreloads.length){fontIssues++;add("warning","Fonts",badFontPreloads.length+"টা font preload link অসম্পূর্ণ: "+badFontPreloads.slice(0,4).join("; "),"as=\"font\" বা crossorigin না থাকলে browser preload করা font আবার download করতে পারে — preload-এর লাভই নষ্ট হয়।",'Preload link-এ as="font" type="font/woff2" crossorigin দাও।',2)}
+ if(fontFaceRules.length&&hasFontUrl&&!hasWoff2){fontIssues++;add("warning","Fonts",fontFaceRules.length+"টা @font-face-এর কোনোটাতেই woff2 format নেই (শুধু ttf/otf/woff জাতীয়)","woff2 একই font অনেক ছোট আকারে দেয় — শুধু ttf/otf থাকলে font download ভারী হয়।","Font woff2 করে src-এ সবার আগে format(\"woff2\") দাও; Glyphhanger জাতীয় tool দিয়ে subset করলে আরও হালকা হয়।",2)}
+ var fontComboCount=Object.keys(fontCombos).length;
+ if(fontComboCount>6){fontIssues++;add("warning","Fonts","@font-face অনেকগুলো: "+fontFaceRules.length+"টা rule, "+fontComboCount+"টা আলাদা family/weight/style"+(fontFamilies.length?" ("+fontFamilies.length+"টা family: "+fontFamilies.slice(0,6).join(", ")+")":""),"প্রতিটা আলাদা family/weight আলাদা font file — বেশি হলে page ভারী হয় আর লেখা দেরিতে স্থির হয়। একই family/weight-এর unicode-range subset আলাদা করে ধরা হয়নি।","দরকারি family/weight-গুলোই রাখো, বাকিগুলো সরাও বা variable font ভাবো।",2)}
+ if(!fontIssues){
+  if(!fontFaceRules.length&&!googleFontLinks.length&&!fontPreloads.length)
+   add("pass","Fonts","Web font পাওয়া যায়নি — system font ব্যবহার হচ্ছে বলে ধরা হয়েছে","কোনো @font-face, Google Fonts বা font preload নেই, তাই fake warning দেওয়া হয়নি। আসল subsetting, glyph coverage আর FOIT/FOUT static HTML থেকে মাপা হয় না।");
+  else
+   add("pass","Fonts","Web font loading ঠিক আছে — "+fontFaceRules.length+"টা @font-face, "+googleFontLinks.length+"টা Google Fonts stylesheet, "+fontPreloads.length+"টা font preload","font-display, display=swap, preload as/crossorigin আর woff2 যাচাই হয়েছে। আসল subsetting, font binary-র glyph coverage আর FOIT/FOUT static HTML থেকে মাপা হয় না।");
+ }
+
+ /* --- csstree/csstree: CSS syntax / property-validity subset (not the full lexer) --- */
+ var KNOWN_CSS_PROPS={};
+ ("accent-color align-content align-items align-self alignment-baseline all animation animation-composition animation-delay animation-direction animation-duration animation-fill-mode animation-iteration-count animation-name animation-play-state animation-range animation-range-end animation-range-start animation-timeline animation-timing-function appearance aspect-ratio backdrop-filter backface-visibility background background-attachment background-blend-mode background-clip background-color background-image background-origin background-position background-position-x background-position-y background-repeat background-size baseline-shift block-size border border-block border-block-color border-block-end border-block-end-color border-block-end-style border-block-end-width border-block-start border-block-start-color border-block-start-style border-block-start-width border-block-style border-block-width border-bottom border-bottom-color border-bottom-left-radius border-bottom-right-radius border-bottom-style border-bottom-width border-collapse border-color border-end-end-radius border-end-start-radius border-image border-image-outset border-image-repeat border-image-slice border-image-source border-image-width border-inline border-inline-color border-inline-end border-inline-end-color border-inline-end-style border-inline-end-width border-inline-start border-inline-start-color border-inline-start-style border-inline-start-width border-inline-style border-inline-width border-left border-left-color border-left-style border-left-width border-radius border-right border-right-color border-right-style border-right-width border-spacing border-start-end-radius border-start-start-radius border-style border-top border-top-color border-top-left-radius border-top-right-radius border-top-style border-top-width border-width bottom box-decoration-break box-shadow box-sizing break-after break-before break-inside caption-side caret-color clear clip clip-path clip-rule color color-interpolation color-interpolation-filters color-rendering color-scheme column-count column-fill column-gap column-rule column-rule-color column-rule-style column-rule-width column-span column-width columns contain container container-name container-type content content-visibility counter-increment counter-reset counter-set cursor cx cy d direction display dominant-baseline empty-cells field-sizing fill fill-opacity fill-rule filter flex flex-basis flex-direction flex-flow flex-grow flex-shrink flex-wrap float flood-color flood-opacity font font-family font-feature-settings font-kerning font-language-override font-optical-sizing font-palette font-size font-size-adjust font-stretch font-style font-synthesis font-synthesis-position font-synthesis-small-caps font-synthesis-style font-synthesis-weight font-variant font-variant-alternates font-variant-caps font-variant-east-asian font-variant-emoji font-variant-ligatures font-variant-numeric font-variant-position font-variation-settings font-weight forced-color-adjust gap grid grid-area grid-auto-columns grid-auto-flow grid-auto-rows grid-column grid-column-end grid-column-gap grid-row grid-row-end grid-row-gap grid-template grid-template-areas grid-template-columns grid-template-rows hanging-punctuation height hyphens image-orientation image-rendering inline-size inset inset-block inset-block-end inset-block-start inset-inline inset-inline-end inset-inline-start interpolate-size isolation justify-content justify-items justify-self left letter-spacing lighting-color line-break line-clamp line-height list-style list-style-image list-style-position list-style-type margin margin-block margin-block-end margin-block-start margin-bottom margin-inline margin-inline-end margin-inline-start margin-left margin-right margin-top marker marker-end marker-mid marker-start mask mask-border mask-border-mode mask-border-outset mask-border-repeat mask-border-slice mask-border-source mask-border-width mask-clip mask-composite mask-image mask-mode mask-origin mask-position mask-repeat mask-size mask-type math-depth math-shift math-style max-block-size max-height max-inline-size max-width min-block-size min-height min-inline-size min-width mix-blend-mode object-fit object-position offset offset-anchor offset-distance offset-path offset-position offset-rotate opacity order orphans outline outline-color outline-offset outline-style outline-width overflow overflow-anchor overflow-block overflow-clip-margin overflow-inline overflow-wrap overflow-x overflow-y overscroll-behavior overscroll-behavior-block overscroll-behavior-inline overscroll-behavior-x overscroll-behavior-y padding padding-block padding-block-end padding-block-start padding-bottom padding-inline padding-inline-end padding-inline-start padding-left padding-right padding-top page page-break-after page-break-before page-break-inside paint-order perspective perspective-origin place-content place-items place-self pointer-events position position-anchor position-area position-try position-try-fallbacks position-try-order position-visibility print-color-adjust quotes r resize right rotate row-gap ruby-align ruby-position rx ry scale scrollbar-color scrollbar-gutter scrollbar-width scroll-behavior scroll-margin scroll-margin-block scroll-margin-block-end scroll-margin-block-start scroll-margin-bottom scroll-margin-inline scroll-margin-inline-end scroll-margin-inline-start scroll-margin-left scroll-margin-right scroll-margin-top scroll-padding scroll-padding-block scroll-padding-block-end scroll-padding-block-start scroll-padding-bottom scroll-padding-inline scroll-padding-inline-end scroll-padding-inline-start scroll-padding-left scroll-padding-right scroll-padding-top scroll-snap-align scroll-snap-stop scroll-snap-type scroll-timeline scroll-timeline-axis scroll-timeline-name shape-image-threshold shape-margin shape-outside shape-rendering speak src stop-color stop-opacity stroke stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width tab-size table-layout text-align text-align-last text-anchor text-autospace text-box text-box-edge text-box-trim text-combine-upright text-decoration text-decoration-color text-decoration-line text-decoration-skip-ink text-decoration-style text-decoration-thickness text-emphasis text-emphasis-color text-emphasis-position text-emphasis-style text-indent text-justify text-orientation text-overflow text-rendering text-shadow text-size-adjust text-spacing-trim text-transform text-underline-offset text-underline-position text-wrap text-wrap-mode text-wrap-style timeline-scope top touch-action transform transform-box transform-origin transform-style transition transition-behavior transition-delay transition-duration transition-property transition-timing-function translate unicode-bidi unicode-range user-select vector-effect vertical-align view-timeline view-timeline-axis view-timeline-inset view-timeline-name view-transition-class view-transition-name visibility white-space white-space-collapse widows width will-change word-break word-spacing word-wrap writing-mode x y z-index zoom "+
+  "font-width text-spacing margin-trim hyphenate-character initial-letter ruby-overhang line-height-step color-adjust font-display ascent-override descent-override line-gap-override size-adjust syntax inherits initial-value system symbols additive-symbols suffix prefix range pad fallback negative speak-as marks size bleed base-palette override-colors").split(/\s+/).forEach(function(k){KNOWN_CSS_PROPS[k]=1});
+ var COLOR_PROPS={color:1,"background-color":1,"border-color":1,"border-top-color":1,"border-right-color":1,"border-bottom-color":1,"border-left-color":1,"outline-color":1,"text-decoration-color":1,"caret-color":1,"column-rule-color":1,fill:1,stroke:1,"stop-color":1,"flood-color":1,"lighting-color":1,"accent-color":1,"text-emphasis-color":1};
+ var LENGTH_PROPS={width:1,height:1,"min-width":1,"max-width":1,"min-height":1,"max-height":1,"block-size":1,"inline-size":1,"min-block-size":1,"max-block-size":1,"min-inline-size":1,"max-inline-size":1,top:1,left:1,right:1,bottom:1,inset:1,"inset-block":1,"inset-block-end":1,"inset-block-start":1,"inset-inline":1,"inset-inline-end":1,"inset-inline-start":1,"font-size":1,margin:1,"margin-top":1,"margin-right":1,"margin-bottom":1,"margin-left":1,"margin-block":1,"margin-block-end":1,"margin-block-start":1,"margin-inline":1,"margin-inline-end":1,"margin-inline-start":1,padding:1,"padding-top":1,"padding-right":1,"padding-bottom":1,"padding-left":1,"padding-block":1,"padding-block-end":1,"padding-block-start":1,"padding-inline":1,"padding-inline-end":1,"padding-inline-start":1,gap:1,"row-gap":1,"column-gap":1,"border-width":1,"border-top-width":1,"border-right-width":1,"border-bottom-width":1,"border-left-width":1,"outline-width":1,"outline-offset":1,"text-indent":1,"letter-spacing":1,"word-spacing":1,"flex-basis":1,"border-radius":1,"border-top-left-radius":1,"border-top-right-radius":1,"border-bottom-left-radius":1,"border-bottom-right-radius":1};
+ function splitDeclSegments(body){
+  var parts=[],depth=0,quote=null,cur="";
+  for(var i=0;i<body.length;i++){
+   var ch=body.charAt(i);
+   if(quote){
+    cur+=ch;
+    if(ch==="\\"&&i+1<body.length){cur+=body.charAt(i+1);i++}
+    else if(ch===quote)quote=null;
+    continue;
+   }
+   if(ch==='"'||ch==="'"){quote=ch;cur+=ch;continue}
+   if(ch==="("||ch==="[")depth++;
+   else if(ch===")"||ch==="]")depth=Math.max(0,depth-1);
+   if(ch===";"&&depth===0){parts.push(cur);cur=""}else cur+=ch;
+  }
+  parts.push(cur);return parts;
+ }
+ function declColonIndex(seg){
+  var depth=0,quote=null;
+  for(var i=0;i<seg.length;i++){
+   var ch=seg.charAt(i);
+   if(quote){
+    if(ch==="\\")i++;
+    else if(ch===quote)quote=null;
+    continue;
+   }
+   if(ch==='"'||ch==="'"){quote=ch;continue}
+   if(ch==="("||ch==="[")depth++;
+   else if(ch===")"||ch==="]")depth=Math.max(0,depth-1);
+   else if(ch===":"&&depth===0)return i;
+  }
+  return -1;
+ }
+ var unknownProps=[],unknownSeen={},brokenDecls=[],wrongValues=[],declChecked=0;
+ function checkDeclBody(body,label){
+  splitDeclSegments(body).forEach(function(segRaw){
+   var seg=segRaw.trim();
+   if(!seg||seg.charAt(0)==="@")return;
+   declChecked++;
+   var ci=declColonIndex(seg);
+   if(ci<0){brokenDecls.push(label+": “"+seg.slice(0,40)+"” (colon নেই)");return}
+   var prop=seg.slice(0,ci).trim().toLowerCase();
+   var value=seg.slice(ci+1).trim();
+   if(prop.slice(0,2)==="--")return; /* custom property-র মান যাচাই হয় না */
+   if(!/^-?[a-z][a-z0-9-]*$/.test(prop)){brokenDecls.push(label+": “"+seg.slice(0,40)+"” (property নাম ভাঙা)");return}
+   if(/^-(webkit|moz|ms|o)-/.test(prop))return; /* vendor prefix বাদ */
+   if(!KNOWN_CSS_PROPS[prop]){
+    unknownProps.push(prop);
+    if(!unknownSeen[prop])unknownSeen[prop]=label;
+    return;
+   }
+   var cleanValue=value.replace(/!important\s*$/i,"").trim();
+   if(!cleanValue){brokenDecls.push(label+": “"+prop+":” (খালি মান)");return}
+   if(/var\(|calc\(|min\(|max\(|clamp\(|env\(/i.test(cleanValue))return;
+   if(COLOR_PROPS[prop]){
+    if(/^-?\d+(\.\d+)?$/.test(cleanValue))wrongValues.push(label+": "+prop+": "+cleanValue+" (color-এ শুধু সংখ্যা)");
+    else if(/^#[0-9a-f]+$/i.test(cleanValue)&&[3,4,6,8].indexOf(cleanValue.length-1)<0)wrongValues.push(label+": "+prop+": "+cleanValue+" (hex color-এর দৈর্ঘ্য ভুল)");
+    else if(/^#\S+$/.test(cleanValue)&&!/^#[0-9a-f]+$/i.test(cleanValue))wrongValues.push(label+": "+prop+": "+cleanValue+" (hex color নয়)");
+   }
+   if(LENGTH_PROPS[prop]){
+    var tokens=cleanValue.split(/[\s\/,]+/).filter(Boolean);
+    var badToken=tokens.some(function(t){return /^-?\d+(\.\d+)?$/.test(t)&&parseFloat(t)!==0});
+    if(badToken)wrongValues.push(label+": "+prop+": "+cleanValue+" (এককছাড়া সংখ্যা — px/rem/% জাতীয় একক লাগবে, শুধু 0 চলবে)");
+   }
+  });
+ }
+ allCssRules.forEach(function(rule){
+  checkDeclBody(rule.body,rule.selector.replace(/\s+/g," ").slice(0,40));
+ });
+ inlineStyleEls.forEach(function(el){
+  checkDeclBody(el.getAttribute("style")||"","<"+el.tagName.toLowerCase()+"> inline style");
+ });
+ cssBlocks.forEach(function(css,idx){
+  var stripped=css.replace(/\/\*[\s\S]*?\*\//g," ").replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,"''");
+  var openB=(stripped.match(/\{/g)||[]).length,closeB=(stripped.match(/\}/g)||[]).length;
+  var openP=(stripped.match(/\(/g)||[]).length,closeP=(stripped.match(/\)/g)||[]).length;
+  if(openB!==closeB)brokenDecls.push("<style> block "+(idx+1)+": unbalanced brace ({ "+openB+"টা, } "+closeB+"টা)");
+  if(openP!==closeP)brokenDecls.push("<style> block "+(idx+1)+": unbalanced parenthesis (( "+openP+"টা, ) "+closeP+"টা)");
+ });
+ var cssSyntaxIssues=0;
+ if(unknownProps.length){
+  cssSyntaxIssues++;
+  var distinctUnknown=Object.keys(unknownSeen);
+  add("warning","CSS","অজানা/ভুল বানানের CSS property "+unknownProps.length+"টা ("+distinctUnknown.length+"টা আলাদা): "+distinctUnknown.slice(0,6).map(function(k){return k+" ("+unknownSeen[k]+")"}).join(", "),
+   "Browser অজানা property চুপচাপ উপেক্ষা করে — ওই style কখনোই লাগে না, চোখেও ধরা পড়ে না। (CSSTree method-এর subset: পরিচিত standard property-র built-in list-এর বাইরের নাম ধরা হয়েছে; vendor prefix ও --custom-property বাদ। খুব নতুন property হলে list-এ না থাকায়ও আসতে পারে — বানান যাচাই করে নাও।)",
+   "Property-র বানান ঠিক করো (যেমন colr → color, widht → width)।",Math.min(5,2+distinctUnknown.length));
+ }
+ if(brokenDecls.length){
+  cssSyntaxIssues++;
+  add("warning","CSS","ভাঙা CSS declaration "+brokenDecls.length+"টা: "+brokenDecls.slice(0,5).join("; "),
+   "Colon ছাড়া, খালি মান, বা unbalanced brace/parenthesis থাকলে browser ওই declaration (কখনো পুরো rule-টাই) ফেলে দেয়।",
+   "প্রতিটা declaration property: value; আকারে লিখো, brace/parenthesis জোড়া মেলাও।",Math.min(5,2+brokenDecls.length));
+ }
+ if(wrongValues.length){
+  cssSyntaxIssues++;
+  add("warning","CSS","স্পষ্ট ভুল CSS মান "+wrongValues.length+"টা: "+wrongValues.slice(0,5).join("; "),
+   "এই মানগুলো browser invalid ধরে উপেক্ষা করবে — color-এ শুধু সংখ্যা চলে না, width/height জাতীয় length-এ একক (px/rem/%) লাগে, শুধু 0 এককছাড়া চলে।",
+   "মান ঠিক করো — color-এ #rrggbb/rgb()/নাম, length-এ এককসহ সংখ্যা দাও।",Math.min(5,2+wrongValues.length));
+ }
+ if(!cssSyntaxIssues){
+  if(!cssBlocks.length&&!inlineStyleEls.length)
+   add("pass","CSS","Inline CSS নেই — CSS syntax check-এর কিছু পাওয়া যায়নি","External .css file static HTML থেকে যাচাই হয় না, তাই penalty দেওয়া হয়নি। এটা CSSTree-র পুরো lexer/mdn-data validation নয়।");
+  else
+   add("pass","CSS","CSS syntax ঠিক আছে — "+declChecked+"টা declaration যাচাই হয়েছে, অজানা property/ভাঙা declaration/স্পষ্ট ভুল মান নেই","CSSTree method-এর in-browser subset মাত্র — পুরো lexer/mdn-data validation নয়, external .css file আসে না, custom property-র মান যাচাই হয় না। ("+cssBlocks.length+"টা <style> block, "+inlineStyleEls.length+"টা inline style।)");
+ }
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -1408,10 +1647,10 @@ $("saveReport").addEventListener("click",function(){
 $("goChecklist").addEventListener("click",function(){goView("checklist")});
 
 /* ---------- samples + HTML tab ---------- */
-var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}</style></head><body>",
+var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-equiv='Content-Language' content='en'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/en/'><link rel='alternate' hreflang='english_US' href='https://beckfamilydental.com/bad/'><link rel='preload' href='/fonts/clinic.ttf'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700'><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>@font-face{font-family:'ClinicSans';src:url('clinic-sans.ttf') format('truetype')}@font-face{font-family:'ClinicSerif';src:url('clinic-serif.ttf') format('truetype')}@font-face{font-family:'ClinicMono';src:url('clinic-mono.ttf') format('truetype')}@font-face{font-family:'ClinicDisplay';src:url('clinic-display.ttf') format('truetype')}@font-face{font-family:'ClinicCondensed';src:url('clinic-condensed.ttf') format('truetype')}@font-face{font-family:'ClinicLight';src:url('clinic-light.ttf') format('truetype')}@font-face{font-family:'ClinicBold';src:url('clinic-bold.ttf') format('truetype')}.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}.broken-card{colr:red;widht:200px;color:123;width:50;height:;font-size}</style></head><body>",
 "<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
 "<a href='#'>Book now</a> <a href=''>Call us</a></header>",
-"<section style='background:black'><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p><p style='color:#999999;background:#ffffff'>Special offer for new patients this week only.</p>",
+"<section style='background:black;colr:#ffffff;width:50'><p lang='ar'>مرحبا بكم في العيادة</p><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p><p style='color:#999999;background:#ffffff'>Special offer for new patients this week only.</p>",
 "<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
 "<form><input type='text' placeholder='Your name'><button></button></form>",
  "<p>Your business name here. Visit example.com for more. Opening hours TBD — see the the tour and <a href='/tour'>click here</a>.</p>",
@@ -1420,7 +1659,13 @@ var SAMPLE=["<!DOCTYPE html><html><head><title>Beck</title><link rel='stylesheet
  "<script src='https://code.jquery.com/jquery-1.12.4.min.js'><\/script>",
  "<script src='https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.20/lodash.min.js'><\/script>",
  "<script>console.log('debug test');debugger;var q=new URLSearchParams(location.search).get('name');document.body.innerHTML=q;document.write(q);<\/script>","</body></html>"].join("\n");
-var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
+var GOOD=["<!DOCTYPE html><html lang='en' dir='ltr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
+"<link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'>",
+"<link rel='alternate' hreflang='bn' href='https://beckfamilydental.com/bn/'>",
+"<link rel='alternate' hreflang='x-default' href='https://beckfamilydental.com/'>",
+"<link rel='preconnect' href='https://fonts.googleapis.com'>",
+"<link rel='preload' href='https://beckfamilydental.com/fonts/inter.woff2' as='font' type='font/woff2' crossorigin>",
+"<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap'>",
 "<title>Beck Family Dental — Gentle Dental Care in Austin</title>",
  "<meta name='description' content='Beck Family Dental offers gentle family dentistry, cleanings, implants and same-week appointments in Austin. Book your visit online today.'>",
  "<link rel='canonical' href='https://beckfamilydental.com/'>",
@@ -1431,7 +1676,7 @@ var GOOD=["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name
  "<link rel='manifest' href='/manifest.webmanifest'>",
  "<link rel='apple-touch-icon' href='/apple-touch-icon.png'>",
  "<meta name='theme-color' content='#246BFD'>",
-"<style>body{font-family:sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
+"<style>@font-face{font-family:'Inter';src:url('/fonts/inter.woff2') format('woff2');font-display:swap;font-weight:400}body{font-family:'Inter',sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
 "<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
 "<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin. Our team explains every treatment option clearly before we begin, with honest pricing, gentle techniques, modern equipment, and follow-up care so every visit feels calm, comfortable, and completely stress free for children, parents, and grandparents alike.</p>",
 "<img src='clinic.jpg' alt='Inside Beck Family Dental clinic' width='800' height='500' loading='lazy'>",
