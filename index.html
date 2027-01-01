@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 38 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 41 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>38</b><span>methods · 36 repos</span></div>
+      <div class="hstat"><b>41</b><span>methods · 39 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), ভাষা/hreflang (i18n), web font loading (font-display/preload), CSS syntax ও property বানান, inline SVG (accessible name, editor metadata, অতিরিক্ত precision), tel: link (country code ও দেখানো নম্বরের মিল), third-party origin inventory, JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), ভাষা/hreflang (i18n), web font loading (font-display/preload), CSS syntax ও property বানান, inline SVG (accessible name, editor metadata, অতিরিক্ত precision), tel: link (country code ও দেখানো নম্বরের মিল), embed iframe (title, loading=lazy, YouTube nocookie host), form field-এর type ও autocomplete, CSS browser-support (নতুন feature-এ @supports guard আছে কিনা), third-party origin inventory, JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 36 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 39 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -469,6 +469,9 @@ var METHODS=[
  ["svg/svgo","Inline SVG method (MIT): SVGO SVG file optimize করে — rendering না বদলে অপ্রয়োজনীয় তথ্য সরায়। Library নিজে চালানো হয় না; static HTML-এ inline <svg> যাচাই হয় — decorative না হলে accessible name (<title>/aria-label/aria-labelledby) আছে কিনা, editor metadata (sodipodi:/inkscape: namespace, <metadata>) রয়ে গেছে কিনা, path-এ 4+ decimal-এর অতিরিক্ত precision, deprecated xlink:href, আর অস্বাভাবিক বড় inline SVG ওজন। সীমাবদ্ধতা: আসল optimization বা কত byte বাঁচবে তা হিসাব হয় না, <img> দিয়ে আনা বাইরের .svg file দেখা হয় না, accessible-name check static — screen reader test নয়।"],
  ["google/libphonenumber","Phone number method (Apache-2.0): Google-এর library আন্তর্জাতিক নম্বর parse/format/validate করে। Library নিজে embed করা হয়নি; static HTML-এ tel: link যাচাই হয় — href-এ space/parenthesis জাতীয় formatting রয়ে গেছে কিনা, +country code আছে কিনা, digit সংখ্যা E.164 আকারে plausible (7–15) কিনা, আর দেখানো নম্বরের digit href-এর digit-এর সাথে মেলে কিনা (country code prefix যোগ হলে suffix মিললেই ঠিক)। সীমাবদ্ধতা: দেশভিত্তিক আসল validity বা number type (mobile/landline) যাচাই হয় না — শুধু E.164 আকার, formatting আর text-vs-href মিল।"],
  ["patrickhulce/third-party-web","Third-party origin method (MIT): HTTP Archive data থেকে third-party entity চেনার dataset/library। ওদের entity/category dataset embed করা হয়নি; static HTML-এ script/iframe/img/link/source/media resource-এর absolute URL থেকে distinct external host গোনা হয় — 8+ host হলে warning, 15+ হলে বেশি ওজন, host-এর তালিকাসহ। Navigation link (a[href], canonical, og:url) resource নয় বলে গোনা হয় না; tracker ধরা আর render-blocking আগের check-এই আছে, এখানে double penalty নয়। সীমাবদ্ধতা: entity classification হয় না, আসল transfer size/timing মাপা হয় না, আর pasted HTML-এ base URL না থাকায় নিজের CDN/subdomain-ও external host হিসেবে গোনা হতে পারে।"],
+ ["paulirish/lite-youtube-embed","Embed method (Apache-2.0): দ্রুত YouTube embed — <lite-youtube> element thumbnail/play-button facade দেখায়, আসল player load হয় শুধু click-এ; playlabel play button-এর aria-label হিসেবে screen reader-কে নাম দেয়। এখানে static HTML-এ check হয় — embed iframe-এ title আছে কিনা, loading=lazy আছে কিনা (ভারী player/map scroll-এর আগেই load হচ্ছে কিনা), YouTube embed youtube-nocookie host-এ কিনা (play চাপার আগেই cookie বসতে পারে), আর <lite-youtube>-এ playlabel আছে কিনা (এটা সরাসরি README থেকে)। সৎ সীমাবদ্ধতা: library নিজে চালানো হয় না, load-time saving-ও মাপা হয় না; title/loading=lazy/nocookie repo-র feature নয় — এই tool-এর embed-audit practice; সত্যিকারের above-the-fold hero embed eager থাকতেই পারে, static HTML থেকে সেটা জানা যায় না বলে lazy warning-টা পরামর্শ, কঠোর দোষ নয়। Embed-এ autoplay=1 আগের videojs check-এই ধরা হয়, এখানে double penalty নয়।"],
+ ["validatorjs/validator.js","Form-field semantics method (MIT): string validation library — isEmail, isMobilePhone, isPostalCode, isStrongPassword, isDate জাতীয় validator দিয়ে মান যাচাই করে। এখানে library embed করা হয়নি, কোনো entered value-ও validate হয় না; ওই category-গুলো থেকে ধারণা নিয়ে static HTML-এ check হয় field-এর উদ্দেশ্য (name/id/placeholder/label দেখে অনুমান) অনুযায়ী সঠিক input type আছে কিনা — email field-এ type=email, phone-এ type=tel (type=number হলে leading zero আর + হারায়), website-এ type=url, password-এ type=password (নাহলে লেখা পর্দায় দেখা যায়), date-of-birth-এ type=date; autocomplete token (email/tel/name/current-password/username) আছে কিনা, আর password field-ওয়ালা form GET method-এ যাচ্ছে কিনা (credential URL/history/log-এ থেকে যায়)। সৎ সীমাবদ্ধতা: autocomplete/inputmode mapping README-তে নেই — এটা এই tool-এর audit design; উদ্দেশ্য অনুমান heuristic, অস্বাভাবিক নামের field বাদ পড়তে বা ভুল পড়া হতে পারে। Label না থাকা আগের check-এই ধরা হয়, এখানে repeat নয়।"],
+ ["anandthakker/doiuse","CSS browser-support method (MIT): Can I use database-এর বিপরীতে CSS lint করে — বেছে নেওয়া browser set-এ কোন feature চলবে না তা জানায়; README নিজেই বলে feature detection “currently quite naive” (property/value regex মিল)। এখানে doiuse বা caniuse database embed করা হয়নি; <style> block ও inline style-এ ছোট built-in তালিকার নতুন feature (:has(), @container, oklch()/lab()/lch(), color-mix(), -webkit- ছাড়া backdrop-filter, text-wrap: balance/pretty, dvh/svh/lvh unit, @layer, @property, subgrid, CSS nesting, anchor positioning, scroll-driven timeline, @starting-style, field-sizing, interpolate-size, view transition, content-visibility) খোঁজা হয়, আর কোথাও @supports guard না থাকলে “target browser যাচাই করো” warning আসে। সৎ সীমাবদ্ধতা: @supports/fallback যাচাই doiuse করে না — এটা এই tool-এর বাড়তি audit logic; কোনো browserslist target পড়া হয় না, external .css file আসে না, আর feature flagged মানেই কোনো আসল visitor-এর browser-এ সেটা নেই তার প্রমাণ নয় — পুরনো Safari/Chrome চুপচাপ উপেক্ষা করতে পারে বলেই সতর্কতা। !important/duplicate selector (stylelint), unused selector (purgecss) আর property বানান (csstree) আগের check-এই আছে।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -1662,6 +1665,171 @@ function auditHTML(html,label,presetKey){
    "third-party-web-এর entity dataset embed করা হয়নি — entity classification বা আসল transfer size/timing মাপা হয় না। Pasted HTML-এ base URL না থাকায় নিজের CDN/subdomain-ও external হিসেবে গোনা হতে পারে।"+(protoRel?" "+protoRel+"টা protocol-relative (//host) resource পাওয়া গেছে — স্পষ্ট https:// লেখাই ভালো।":""));
  }
 
+ /* --- paulirish/lite-youtube-embed: embed title/lazy/nocookie/playlabel subset --- */
+ var embedIframes=doc.querySelectorAll("iframe[src]");
+ var liteYtEls=doc.querySelectorAll("lite-youtube");
+ if(!embedIframes.length&&!liteYtEls.length){
+  add("pass","Performance","Embed iframe নেই — embed check-এর কিছু পাওয়া যায়নি","lite-youtube-embed method-এর static subset; embed থাকলে title, loading=lazy, YouTube host আর lite-youtube-এর playlabel যাচাই হতো। Library নিজে চালানো হয় না।");
+ }else{
+  var embNoTitle=[],embNotLazy=[],embYtCookie=[],liteNoLabel=0;
+  embedIframes.forEach(function(fr){
+   var src=(fr.getAttribute("src")||"").trim();
+   if(!(fr.getAttribute("title")||"").trim())embNoTitle.push(src.slice(0,60)||"(src খালি)");
+   if((fr.getAttribute("loading")||"").trim().toLowerCase()!=="lazy")embNotLazy.push(src.slice(0,60)||"(src খালি)");
+   var ehm=src.match(/^(https?:)?\/\/([^/?#:]+)/i);
+   var ehost=ehm?ehm[2].toLowerCase():"";
+   if(ehost==="youtube.com"||ehost==="www.youtube.com")embYtCookie.push(src.slice(0,60));
+  });
+  liteYtEls.forEach(function(el){if(!(el.getAttribute("playlabel")||"").trim())liteNoLabel++});
+  var embIssues=0;
+  if(embNoTitle.length){embIssues++;add("warning","Accessibility",embNoTitle.length+"টা embed iframe-এ title নেই (lite-youtube-embed method): "+embNoTitle.slice(0,3).join(", "),
+   "Title ছাড়া screen reader শুধু “frame” বলে — ভিতরে কী আছে (video, map, form) visitor বুঝতে পারে না।",
+   "প্রতিটা iframe-এ অর্থবহ title দাও, যেমন title=\"Clinic tour video\"।",3)}
+  if(embNotLazy.length){embIssues++;add("warning","Performance",embNotLazy.length+"টা embed iframe-এ loading=lazy নেই: "+embNotLazy.slice(0,3).join(", "),
+   "ভারী third-party player/map page খুললেই load হয়ে যায়, visitor scroll করে সেখানে পৌঁছাক বা না পৌঁছাক। Facade (lite-youtube জাতীয়) বা lazy load এই ওজন বাঁচায়। তবে সত্যিকারের above-the-fold hero embed eager থাকতেই পারে — static HTML থেকে সেটা জানা যায় না, তাই এটা পরামর্শ, কঠোর দোষ নয়।",
+   "নিচের দিকের embed-এ loading=\"lazy\" দাও, বা click-এ load হয় এমন facade ব্যবহার করো।",2)}
+  if(embYtCookie.length){embIssues++;add("warning","Privacy",embYtCookie.length+"টা YouTube embed youtube.com host-এ, youtube-nocookie নয়: "+embYtCookie.slice(0,3).join(", "),
+   "সাধারণ youtube.com embed visitor play চাপার আগেই cookie বসাতে পারে — privacy/consent-এর দিক থেকে ঝুঁকি।",
+   "Host বদলে www.youtube-nocookie.com করো, বা facade দিয়ে click-এর আগে player load কোরো না।",3)}
+  if(liteNoLabel){embIssues++;add("warning","Accessibility",liteNoLabel+"টা <lite-youtube>-এ playlabel নেই",
+   "playlabel-ই play button-এর aria-label হয়; না থাকলে screen reader-এ button-টার কোনো নাম থাকে না।",
+   "playlabel দাও, যেমন playlabel=\"Play: Clinic tour\"।",2)}
+  if(!embIssues)add("pass","Performance","Embed ঠিক আছে ("+embedIframes.length+"টা iframe"+(liteYtEls.length?", "+liteYtEls.length+"টা lite-youtube facade":"")+") — title/loading/host/playlabel-এ ঘাটতি নেই",
+   "Library নিজে চালানো হয়নি, load-time saving-ও মাপা হয়নি — static HTML check মাত্র। Embed-এ autoplay আগের media check-এই ধরা হয়।");
+ }
+
+ /* --- validatorjs/validator.js: form-field type/autocomplete semantics subset --- */
+ var SKIP_INPUT_TYPES={hidden:1,submit:1,button:1,reset:1,checkbox:1,radio:1,file:1,image:1};
+ function fieldSignal(inp){
+  var labelText="";
+  if(inp.id){var lab=doc.querySelector('label[for="'+inp.id.replace(/"/g,'\\"')+'"]');if(lab)labelText=lab.textContent||""}
+  if(!labelText&&inp.closest&&inp.closest("label"))labelText=inp.closest("label").textContent||"";
+  var rawSignal=[inp.getAttribute("name")||"",inp.id||"",inp.getAttribute("placeholder")||"",
+   inp.getAttribute("aria-label")||"",inp.getAttribute("autocomplete")||"",labelText].join(" ");
+  return rawSignal.replace(/([a-z])([A-Z])/g,"$1 $2").replace(/[_-]+/g," ").toLowerCase();
+ }
+ function fieldName(inp){
+  return (inp.getAttribute("name")||inp.id||inp.getAttribute("placeholder")||inp.getAttribute("aria-label")||"field").trim();
+ }
+ var visibleInputs=[];
+ doc.querySelectorAll("input").forEach(function(inp){
+  var t=(inp.getAttribute("type")||"text").trim().toLowerCase()||"text";
+  if(!SKIP_INPUT_TYPES[t])visibleInputs.push({el:inp,type:t,signal:fieldSignal(inp)});
+ });
+ if(!visibleInputs.length){
+  add("pass","Forms","দৃশ্যমান input field নেই — form-field type check-এর কিছু পাওয়া যায়নি","validator.js method-এর static subset; field থাকলে উদ্দেশ্য অনুযায়ী type ও autocomplete যাচাই হতো। কোনো entered value এখানে validate হয় না।");
+ }else{
+  var typeBad={email:[],phone:[],url:[],password:[],dob:[],postalNumber:[]};
+  var phoneAsNumber=false,autoBad=[],formIssues=0;
+  visibleInputs.forEach(function(f){
+   var s=f.signal,ex=fieldName(f.el)+" (type="+f.type+")";
+   var isEmail=/e ?mail/.test(s);
+   var isPhone=/phone|telephone|mobile|whatsapp/.test(s)||/\btel\b/.test(s);
+   var isUrl=/website|web site|homepage/.test(s)||/\burl\b/.test(s);
+   var isPassword=/password|passwd/.test(s)||/\bpwd\b/.test(s);
+   var isDob=/birth ?date|date of birth/.test(s)||/\bdob\b/.test(s);
+   var isPostal=/postal|postcode|post code|zip code/.test(s)||/\bzip\b/.test(s);
+   var isUsername=/user ?name|login id/.test(s);
+   var isName=!isUsername&&!/(company|business|organi[sz]ation)/.test(s)&&
+    /\b(full ?name|first name|last name|given name|family name|your name|name)\b/.test(s);
+   if(isEmail&&f.type!=="email")typeBad.email.push(ex);
+   if(isPhone&&f.type!=="tel"){typeBad.phone.push(ex);if(f.type==="number")phoneAsNumber=true}
+   if(isUrl&&f.type!=="url")typeBad.url.push(ex);
+   if(isPassword&&f.type!=="password")typeBad.password.push(ex);
+   if(isDob&&f.type!=="date")typeBad.dob.push(ex);
+   if(isPostal&&f.type==="number")typeBad.postalNumber.push(ex);
+   var tokens=(f.el.getAttribute("autocomplete")||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+   function hasToken(list){return tokens.some(function(tok){return list.indexOf(tok)>=0})}
+   if(isEmail&&!hasToken(["email"]))autoBad.push(fieldName(f.el)+" (email)");
+   else if(isPhone&&!tokens.some(function(tok){return tok==="tel"||tok.indexOf("tel-")===0}))autoBad.push(fieldName(f.el)+" (tel)");
+   else if(isPassword&&!hasToken(["current-password","new-password"]))autoBad.push(fieldName(f.el)+" (password)");
+   else if(isUsername&&!hasToken(["username"]))autoBad.push(fieldName(f.el)+" (username)");
+   else if(isName&&!hasToken(["name","given-name","family-name","additional-name"]))autoBad.push(fieldName(f.el)+" (name)");
+  });
+  if(typeBad.email.length){formIssues++;add("warning","Forms",typeBad.email.length+"টা email field-এ type=email নেই (validator.js method): "+typeBad.email.slice(0,3).join(", "),
+   "type=email না হলে browser-এর নিজের validation আর mobile-এর @-ওয়ালা keyboard দুটোই হারায় — ভুল email জমা পড়ে।",
+   "ওই field-গুলোতে type=\"email\" দাও।",2)}
+  if(typeBad.phone.length){formIssues++;add("warning","Forms",typeBad.phone.length+"টা phone field-এ type=tel নেই: "+typeBad.phone.slice(0,3).join(", "),
+   "type=tel হলে mobile-এ dial-pad keyboard আসে।"+(phoneAsNumber?" type=number বিশেষভাবে ভুল — leading zero আর +country code হারিয়ে যায়, পাশে spinner-ও আসে।":""),
+   "ওই field-গুলোতে type=\"tel\" দাও (number নয়)।",3)}
+  if(typeBad.url.length){formIssues++;add("warning","Forms",typeBad.url.length+"টা website/URL field-এ type=url নেই: "+typeBad.url.slice(0,3).join(", "),
+   "type=url না হলে browser validation আর URL keyboard পাওয়া যায় না।",
+   "ওই field-গুলোতে type=\"url\" দাও।",2)}
+  if(typeBad.password.length){formIssues++;add("warning","Forms",typeBad.password.length+"টা password field-এ type=password নেই: "+typeBad.password.slice(0,3).join(", "),
+   "Password পর্দায় খোলা অক্ষরে দেখা যাচ্ছে — পাশে দাঁড়ানো যে কেউ পড়তে পারবে, browser password manager-ও চিনবে না।",
+   "ওই field-গুলোতে type=\"password\" দাও।",4)}
+  if(typeBad.dob.length){formIssues++;add("warning","Forms",typeBad.dob.length+"টা date-of-birth field-এ type=date নেই: "+typeBad.dob.slice(0,3).join(", "),
+   "type=date হলে date picker আসে আর format ভুল কমে। (সাধারণ booking date ইচ্ছে করে text রাখা হতে পারে বলে শুধু dob/birthdate ধরা হয়েছে।)",
+   "জন্মতারিখের field-এ type=\"date\" দাও।",2)}
+  if(typeBad.postalNumber.length){formIssues++;add("warning","Forms",typeBad.postalNumber.length+"টা postal/ZIP field-এ type=number: "+typeBad.postalNumber.slice(0,3).join(", "),
+   "ZIP/postal code সংখ্যা নয় — leading zero হারিয়ে যায়, অক্ষরওয়ালা code (যেমন UK/Canada) লেখাই যায় না।",
+   "Postal field-এ type=\"text\" দাও, চাইলে inputmode=\"numeric\" যোগ করো।",2)}
+  if(autoBad.length){formIssues++;add("warning","Forms",autoBad.length+"টা field-এ সঠিক autocomplete token নেই: "+autoBad.slice(0,4).join(", "),
+   "Autocomplete না থাকলে browser autofill কাজ করে না — visitor-কে সব হাতে লিখতে হয়, form অসম্পূর্ণ রেখে চলে যাওয়ার হার বাড়ে। (এই mapping audit practice, validator.js-এর feature নয়।)",
+   "Field অনুযায়ী autocomplete দাও — email, tel, name, username, current-password/new-password।",2)}
+  var getPasswordForms=0;
+  doc.querySelectorAll("form").forEach(function(form){
+   var method=(form.getAttribute("method")||"").trim().toLowerCase();
+   if(method==="post")return;
+   var hasPw=false;
+   form.querySelectorAll("input").forEach(function(inp){
+    var t=(inp.getAttribute("type")||"").trim().toLowerCase();
+    if(t==="password"||/password|passwd/.test(fieldSignal(inp)))hasPw=true;
+   });
+   if(hasPw)getPasswordForms++;
+  });
+  if(getPasswordForms){formIssues++;add("warning","Forms",getPasswordForms+"টা password-ওয়ালা form GET method-এ যাচ্ছে (method=post নেই)",
+   "GET হলে credential URL-এ চলে যায় — browser history, server log আর share করা link-এ password থেকে যায়।",
+   "ওই form-এ method=\"post\" দাও।",4)}
+  if(!formIssues)add("pass","Forms","Form field ঠিক আছে ("+visibleInputs.length+"টা দৃশ্যমান input) — উদ্দেশ্য অনুযায়ী type ও autocomplete আছে, password form GET-এ যাচ্ছে না",
+   "validator.js নিজে embed করা হয়নি, entered value-ও validate হয়নি; উদ্দেশ্য name/label দেখে অনুমান — অস্বাভাবিক নামের field বাদ পড়তে পারে।");
+ }
+
+ /* --- anandthakker/doiuse: CSS feature vs browser-support subset --- */
+ var cssAllText=cssBlocks.join("\n")+"\n"+Array.prototype.map.call(inlineStyleEls,function(el){
+  return el.getAttribute("style")||"";
+ }).join("\n");
+ if(!cssAllText.trim()){
+  add("pass","CSS","Inline CSS নেই — browser-support check-এর কিছু পাওয়া যায়নি","doiuse method-এর static subset; external .css file এই check-এ আসে না, penalty-ও দেওয়া হয়নি।");
+ }else{
+  var cssScan=cssAllText.replace(/\/\*[\s\S]*?\*\//g," ");
+  var CSS_FEATURES=[
+   [":has() selector",/:has\s*\(/i],
+   ["@container query",/@container\b/i],
+   ["oklch()/lab()/lch() color",/\b(oklch|lab|lch)\s*\(/i],
+   ["color-mix()",/color-mix\s*\(/i],
+   ["text-wrap: balance/pretty",/text-wrap\s*:\s*(balance|pretty)\b/i],
+   ["dvh/svh/lvh viewport unit",/\d*\.?\d+(dvh|svh|lvh)\b/i],
+   ["@layer",/@layer\b/i],
+   ["@property",/@property\b/i],
+   ["subgrid",/\bsubgrid\b/i],
+   ["CSS nesting (& selector)",/(^|[{};])\s*&[^\n{]*\{/m],
+   ["anchor positioning (anchor-name/position-anchor)",/\b(anchor-name|position-anchor)\s*:/i],
+   ["scroll-driven animation timeline",/\b(animation-timeline|scroll-timeline|view-timeline)(-[a-z]+)?\s*:/i],
+   ["@starting-style",/@starting-style\b/i],
+   ["field-sizing",/\bfield-sizing\s*:/i],
+   ["interpolate-size",/\binterpolate-size\s*:/i],
+   ["view transition (view-transition-name/::view-transition)",/view-transition-name\s*:|::view-transition/i],
+   ["content-visibility",/\bcontent-visibility\s*:/i]
+  ];
+  var foundFeatures=[];
+  CSS_FEATURES.forEach(function(feat){if(feat[1].test(cssScan))foundFeatures.push(feat[0])});
+  if(/(^|[\s;{])backdrop-filter\s*:/i.test(cssScan)&&!/-webkit-backdrop-filter\s*:/i.test(cssScan))
+   foundFeatures.push("backdrop-filter (-webkit- prefix ছাড়া)");
+  var hasSupports=/@supports\b/i.test(cssScan);
+  if(foundFeatures.length&&!hasSupports){
+   add("warning","CSS","নতুন CSS feature "+foundFeatures.length+"টা, কিন্তু @supports guard নেই (doiuse method): "+foundFeatures.join(", "),
+    "Target browser static HTML থেকে জানা যায় না; পুরনো Safari/Chrome এই feature চুপচাপ উপেক্ষা করতে পারে — layout/রঙ নীরবে ভেঙে যাবে। এটা “CSS ভাঙা” দাবি নয়, “target যাচাই করো” সতর্কতা: হয় fallback/@supports guard দাও, নয় নিশ্চিত হও browserslist target সত্যিই এগুলো cover করে।",
+    "গুরুত্বপূর্ণ feature-এর আগে fallback declaration বা @supports block দাও।",foundFeatures.length>=4?4:3);
+  }else if(foundFeatures.length){
+   add("pass","CSS","নতুন CSS feature আছে ("+foundFeatures.join(", ")+") আর @supports guard-ও আছে",
+    "doiuse/caniuse embed করা হয়নি, browserslist target-ও পড়া হয়নি — ছোট built-in feature তালিকার static check মাত্র, external .css আসে না।");
+  }else{
+   add("pass","CSS","CSS browser-support ঠিক আছে — তালিকার নতুন feature পাওয়া যায়নি",
+    "doiuse/caniuse embed করা হয়নি — ছোট built-in feature তালিকার static check মাত্র, external .css file আসে না, flagged মানেই visitor-এর browser-এ feature নেই তার প্রমাণও নয়।");
+  }
+ }
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -1730,12 +1898,12 @@ $("saveReport").addEventListener("click",function(){
 $("goChecklist").addEventListener("click",function(){goView("checklist")});
 
 /* ---------- samples + HTML tab ---------- */
-var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-equiv='Content-Language' content='en'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/en/'><link rel='alternate' hreflang='english_US' href='https://beckfamilydental.com/bad/'><link rel='preload' href='/fonts/clinic.ttf'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700'><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>@font-face{font-family:'ClinicSans';src:url('clinic-sans.ttf') format('truetype')}@font-face{font-family:'ClinicSerif';src:url('clinic-serif.ttf') format('truetype')}@font-face{font-family:'ClinicMono';src:url('clinic-mono.ttf') format('truetype')}@font-face{font-family:'ClinicDisplay';src:url('clinic-display.ttf') format('truetype')}@font-face{font-family:'ClinicCondensed';src:url('clinic-condensed.ttf') format('truetype')}@font-face{font-family:'ClinicLight';src:url('clinic-light.ttf') format('truetype')}@font-face{font-family:'ClinicBold';src:url('clinic-bold.ttf') format('truetype')}.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}.broken-card{colr:red;widht:200px;color:123;width:50;height:;font-size}</style></head><body>",
+var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-equiv='Content-Language' content='en'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/en/'><link rel='alternate' hreflang='english_US' href='https://beckfamilydental.com/bad/'><link rel='preload' href='/fonts/clinic.ttf'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700'><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>@font-face{font-family:'ClinicSans';src:url('clinic-sans.ttf') format('truetype')}@font-face{font-family:'ClinicSerif';src:url('clinic-serif.ttf') format('truetype')}@font-face{font-family:'ClinicMono';src:url('clinic-mono.ttf') format('truetype')}@font-face{font-family:'ClinicDisplay';src:url('clinic-display.ttf') format('truetype')}@font-face{font-family:'ClinicCondensed';src:url('clinic-condensed.ttf') format('truetype')}@font-face{font-family:'ClinicLight';src:url('clinic-light.ttf') format('truetype')}@font-face{font-family:'ClinicBold';src:url('clinic-bold.ttf') format('truetype')}.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}.broken-card{colr:red;widht:200px;color:123;width:50;height:;font-size}header:has(a){background:oklch(0.7 0.15 240);backdrop-filter:blur(8px);min-height:100dvh;text-wrap:balance}@container (min-width:600px){header{padding:2rem}}</style></head><body>",
 "<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
 "<a href='#'>Book now</a> <a href=''>Call us</a></header>",
 "<section style='background:black;colr:#ffffff;width:50'><p lang='ar'>مرحبا بكم في العيادة</p><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p><p style='color:#999999;background:#ffffff'>Special offer for new patients this week only.</p>",
 "<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
-"<form><input type='text' placeholder='Your name'><button></button></form>",
+"<form><input type='text' placeholder='Your name'><input type='text' name='email' placeholder='Email'><input type='number' name='phone' placeholder='Phone'><input type='text' name='password' placeholder='Password'><button></button></form>",
  "<p>Your business name here. Visit example.com for more. Opening hours TBD — see the the tour and <a href='/tour'>click here</a>.</p>",
  "<video autoplay preload='auto'><source src='tour.mp4'></video></section>",
  "<script src='https://www.googletagmanager.com/gtag/js?id=G-XXXX'><\/script>",
@@ -1771,7 +1939,7 @@ var GOOD=["<!DOCTYPE html><html lang='en' dir='ltr'><head><meta charset='utf-8'>
 "<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
 "<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin. Our team explains every treatment option clearly before we begin, with honest pricing, gentle techniques, modern equipment, and follow-up care so every visit feels calm, comfortable, and completely stress free for children, parents, and grandparents alike.</p>",
 "<img src='clinic.jpg' alt='Inside Beck Family Dental clinic' width='800' height='500' loading='lazy'>",
-"<h2>Contact</h2><form><label for='nm'>Your name</label><input id='nm' type='text'><button type='submit'>Request callback</button></form></main>",
+"<h2>Contact</h2><form method='post'><label for='nm'>Your name</label><input id='nm' name='name' type='text' autocomplete='name'><label for='em'>Your email</label><input id='em' name='email' type='email' autocomplete='email'><label for='ph'>Your phone</label><input id='ph' name='phone' type='tel' autocomplete='tel'><button type='submit'>Request callback</button></form><iframe src='https://www.youtube-nocookie.com/embed/xxxx' title='Clinic tour video' loading='lazy'></iframe></main>",
 "<footer><h2>Hire the Expert</h2><p>Nayeem Ahamed Abir — AI Automation and Digital Marketing Specialist.</p>",
  "<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a> <a href='/privacy'>Privacy Policy</a></footer>",
  "<script src='https://code.jquery.com/jquery-3.7.1.min.js' defer><\/script>",
