@@ -153,7 +153,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
   <span class="nav-label">Plan &amp; reuse</span>
   <button class="nav-item" data-view="scheduled"><span class="nav-ico" style="background:#F28A32"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Scheduled</button>
   <button class="nav-item" data-view="templates"><span class="nav-ico" style="background:#8058E8"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Templates</button>
-  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 41 methods</button>
+  <button class="nav-item" data-view="method"><span class="nav-ico" style="background:#246BFD"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/></svg></span>Method · 44 methods</button>
   <span class="nav-label">Account</span>
   <button class="nav-item" data-view="settings"><span class="nav-ico" style="background:#66738C"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Settings</button>
   <button class="nav-item" data-view="help"><span class="nav-ico" style="background:#0DAB91"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1"/><circle cx="12" cy="17" r=".5"/></svg></span>Help</button>
@@ -177,7 +177,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
       <div class="hstat"><b id="statRuns">0</b><span>audits this session</span></div>
       <div class="hstat"><b id="statBest">–</b><span>best score</span></div>
       <div class="hstat"><b id="statSaved">0</b><span>saved reports</span></div>
-      <div class="hstat"><b>41</b><span>methods · 39 repos</span></div>
+      <div class="hstat"><b>44</b><span>methods · 42 repos</span></div>
      </div>
     </div>
 
@@ -189,7 +189,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
     <div class="card" id="panel-html">
      <h2>HTML audit</h2>
-     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), ভাষা/hreflang (i18n), web font loading (font-display/preload), CSS syntax ও property বানান, inline SVG (accessible name, editor metadata, অতিরিক্ত precision), tel: link (country code ও দেখানো নম্বরের মিল), embed iframe (title, loading=lazy, YouTube nocookie host), form field-এর type ও autocomplete, CSS browser-support (নতুন feature-এ @supports guard আছে কিনা), third-party origin inventory, JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
+     <p class="hint">Page-এর HTML paste করো — SEO, head/social meta, structured data, security/CSP, unsanitized DOM sink (innerHTML/document.write) ও পুরনো vulnerable JS library, video/audio-র autoplay/caption, লেখার prose lint (repeated word, দুর্বল link text), ভাষা/hreflang (i18n), web font loading (font-display/preload), CSS syntax ও property বানান, inline SVG (accessible name, editor metadata, অতিরিক্ত precision), tel: link (country code ও দেখানো নম্বরের মিল), embed iframe (title, loading=lazy, YouTube nocookie host), form field-এর type ও autocomplete, target=_blank-এ noreferrer / iframe sandbox / button type, CSS accessibility (reduced-motion, outline:none, hover-only reveal, ছোট font), HTML-এর ওজন থেকে carbon estimate (HTML-only lower bound), CSS browser-support (নতুন feature-এ @supports guard আছে কিনা), third-party origin inventory, JS leftover (console/debugger), render-blocking CSS/JS, unused CSS selector, text contrast (WCAG ratio), image format, privacy tracker, tech stack, CSS, PWA, readability, accessibility, কালো/ভাঙা section, placeholder, profile section সব check হবে।</p>
      <div class="field" style="margin-bottom:10px">
       <div class="grow"><label class="lbl" for="presetSel">Audit template</label>
        <select id="presetSel"><option value="full">Full audit (সবকিছু)</option><option value="demo">Demo Gate (client demo strict)</option><option value="seo">SEO focus</option><option value="a11y">Accessibility focus</option><option value="perf">Performance focus</option></select></div>
@@ -341,7 +341,7 @@ details p{font-size:12.5px;color:var(--muted);margin-top:7px}
 
    <!-- METHOD -->
    <section class="view" id="view-method">
-    <div class="card"><h2>Method — 39 GitHub repo + নিজের 2 gate, একসাথে</h2>
+    <div class="card"><h2>Method — 42 GitHub repo + নিজের 2 gate, একসাথে</h2>
      <p class="hint">ChatGPT design idea + DeepSeek coding model দিয়ে বানানো। নিচের repo-গুলোর check-ধারণা এই in-browser engine-এ প্রয়োগ করা হয়েছে; যেটা browser-এ সত্যিই চালানো যায় না (real browser click, network timing) সেটা fake করা হয়নি।</p>
      <div class="grid2" id="methodGrid"></div>
     </div>
@@ -472,6 +472,9 @@ var METHODS=[
  ["paulirish/lite-youtube-embed","Embed method (Apache-2.0): দ্রুত YouTube embed — <lite-youtube> element thumbnail/play-button facade দেখায়, আসল player load হয় শুধু click-এ; playlabel play button-এর aria-label হিসেবে screen reader-কে নাম দেয়। এখানে static HTML-এ check হয় — embed iframe-এ title আছে কিনা, loading=lazy আছে কিনা (ভারী player/map scroll-এর আগেই load হচ্ছে কিনা), YouTube embed youtube-nocookie host-এ কিনা (play চাপার আগেই cookie বসতে পারে), আর <lite-youtube>-এ playlabel আছে কিনা (এটা সরাসরি README থেকে)। সৎ সীমাবদ্ধতা: library নিজে চালানো হয় না, load-time saving-ও মাপা হয় না; title/loading=lazy/nocookie repo-র feature নয় — এই tool-এর embed-audit practice; সত্যিকারের above-the-fold hero embed eager থাকতেই পারে, static HTML থেকে সেটা জানা যায় না বলে lazy warning-টা পরামর্শ, কঠোর দোষ নয়। Embed-এ autoplay=1 আগের videojs check-এই ধরা হয়, এখানে double penalty নয়।"],
  ["validatorjs/validator.js","Form-field semantics method (MIT): string validation library — isEmail, isMobilePhone, isPostalCode, isStrongPassword, isDate জাতীয় validator দিয়ে মান যাচাই করে। এখানে library embed করা হয়নি, কোনো entered value-ও validate হয় না; ওই category-গুলো থেকে ধারণা নিয়ে static HTML-এ check হয় field-এর উদ্দেশ্য (name/id/placeholder/label দেখে অনুমান) অনুযায়ী সঠিক input type আছে কিনা — email field-এ type=email, phone-এ type=tel (type=number হলে leading zero আর + হারায়), website-এ type=url, password-এ type=password (নাহলে লেখা পর্দায় দেখা যায়), date-of-birth-এ type=date; autocomplete token (email/tel/name/current-password/username) আছে কিনা, আর password field-ওয়ালা form GET method-এ যাচ্ছে কিনা (credential URL/history/log-এ থেকে যায়)। সৎ সীমাবদ্ধতা: autocomplete/inputmode mapping README-তে নেই — এটা এই tool-এর audit design; উদ্দেশ্য অনুমান heuristic, অস্বাভাবিক নামের field বাদ পড়তে বা ভুল পড়া হতে পারে। Label না থাকা আগের check-এই ধরা হয়, এখানে repeat নয়।"],
  ["anandthakker/doiuse","CSS browser-support method (MIT): Can I use database-এর বিপরীতে CSS lint করে — বেছে নেওয়া browser set-এ কোন feature চলবে না তা জানায়; README নিজেই বলে feature detection “currently quite naive” (property/value regex মিল)। এখানে doiuse বা caniuse database embed করা হয়নি; <style> block ও inline style-এ ছোট built-in তালিকার নতুন feature (:has(), @container, oklch()/lab()/lch(), color-mix(), -webkit- ছাড়া backdrop-filter, text-wrap: balance/pretty, dvh/svh/lvh unit, @layer, @property, subgrid, CSS nesting, anchor positioning, scroll-driven timeline, @starting-style, field-sizing, interpolate-size, view transition, content-visibility) খোঁজা হয়, আর কোথাও @supports guard না থাকলে “target browser যাচাই করো” warning আসে। সৎ সীমাবদ্ধতা: @supports/fallback যাচাই doiuse করে না — এটা এই tool-এর বাড়তি audit logic; কোনো browserslist target পড়া হয় না, external .css file আসে না, আর feature flagged মানেই কোনো আসল visitor-এর browser-এ সেটা নেই তার প্রমাণ নয় — পুরনো Safari/Chrome চুপচাপ উপেক্ষা করতে পারে বলেই সতর্কতা। !important/duplicate selector (stylelint), unused selector (purgecss) আর property বানান (csstree) আগের check-এই আছে।"],
+ ["jsx-eslint/eslint-plugin-react","Attribute-safety method (MIT): এটা React/JSX ESLint plugin, HTML auditor নয় — তার attribute-level rule-গুলো static HTML-এ translate করা হয়েছে। README rule jsx-no-target-blank অনুযায়ী target=_blank link-এ rel=\"noreferrer\" আছে কিনা (noopener আলাদা করে চাওয়া এই tool-এর নিজের practice, আগের linkinator check-এ ধরা হয়), iframe-missing-sandbox অনুযায়ী iframe-এ sandbox attribute আছে কিনা ও তার token inventory (allow-scripts + allow-same-origin একসাথে থাকলে বাড়তি সতর্কতা — এটাও tool-এর নিজের practice), আর button-has-type অনুযায়ী button-এ explicit type আছে কিনা যাচাই হয়। javascript: href এখানে আবার ধরা হয় না — linkinator check-এই আছে।"],
+ ["YozhikM/stylelint-a11y","CSS accessibility method (MIT): Stylelint-এর accessibility plugin; README-তে শুধু rule-এর নামের তালিকা আছে, prose বর্ণনা নেই — তাই check-এর অর্থ rule-নামের plain reading (interpretation), আর repo-র শেষ activity 2023। Inline <style> ও style attribute-এ animation/transition/@keyframes থাকলে @media (prefers-reduced-motion) block আছে কিনা (media-prefers-reduced-motion), দৃশ্যমান বিকল্প ছাড়া outline:none/0 আছে কিনা (no-outline-none), :hover-এ content reveal-এর :focus/:focus-within counterpart আছে কিনা (content-no-hover / selector-pseudo-class-focus ধারণা), আর 12px-এর নিচে fixed font-size আছে কিনা (font-size-is-readable; threshold tool-এর নিজের policy) যাচাই হয়। External .css file এই check-এ আসে না — inline CSS only। Contrast ও obsolete element/attribute আগের check-এই আছে, এখানে repeat নয়।"],
+ ["thegreenwebfoundation/co2.js","Carbon estimate method (Apache-2.0): Green Web Foundation-এর co2.js Sustainable Web Design (SWD) model-এ page-এর carbon emission estimate করে। Library নিজে embed/চালানো হয় না — SWD v4 formula প্রয়োগ হয়: grams CO2e = HTML bytes ÷ 1e9 × 0.300 kWh/GB × 494 g/kWh, TextEncoder দিয়ে UTF-8 byte মেপে, inline data-URI payload আলাদা গুনে। এটা HTML-only lower bound estimate — external CSS/JS/image pasted HTML-এ নেই, তাই আসল page আরও বেশি হবে; মোট emission বা A+–F rating দাবি করা হয় না। 500KB+/1MB+ threshold tool-এর নিজের budget policy। Green-hosting API check-এ network লাগে বলে বাদ দেওয়া হয়েছে।"],
  ["Abir fact-check (নিজের)","Lorem ipsum, placeholder phone, বানানো claim, demo label, Hire-the-Expert profile আছে কিনা।"],
  ["Abir screenshot gate (নিজের)","Pixel মেপে কালো block %, brightness, palette — চোখে দেখার আগেই ধরা।"]
 ];
@@ -1830,6 +1833,134 @@ function auditHTML(html,label,presetKey){
   }
  }
 
+ /* --- jsx-eslint/eslint-plugin-react: attribute-level rules translated to static HTML --- */
+ var blankNoRef=[];
+ links.forEach(function(a){
+  if((a.getAttribute("target")||"").trim().toLowerCase()!=="_blank")return;
+  var rel=(a.getAttribute("rel")||"").toLowerCase().split(/\s+/);
+  if(rel.indexOf("noreferrer")<0)blankNoRef.push((a.getAttribute("href")||"(href নেই)").slice(0,60));
+ });
+ var reactIssues=0;
+ if(blankNoRef.length){reactIssues++;add("warning","Links",blankNoRef.length+"টা target=_blank link-এ rel=\"noreferrer\" নেই (eslint-plugin-react jsx-no-target-blank): "+blankNoRef.slice(0,3).join(", "),
+  "নতুন tab-এর page referrer তথ্য পেয়ে যায়। (noopener আগের linkinator check-এ আলাদা ধরা হয় — ওটা এই tool-এর নিজের practice, README rule নয়। এই plugin React/JSX-এর, HTML auditor নয়; rule-টা static HTML-এ translate করা।)",
+  "ওই link-গুলোতে rel=\"noopener noreferrer\" দাও।",Math.min(5,2+blankNoRef.length))}
+ var allIframes=doc.querySelectorAll("iframe");
+ var noSandbox=[],sandboxTokens={},dangerSandbox=0;
+ allIframes.forEach(function(fr){
+  if(!fr.hasAttribute("sandbox")){noSandbox.push((fr.getAttribute("src")||"(src নেই)").slice(0,60));return}
+  var toks=(fr.getAttribute("sandbox")||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  toks.forEach(function(t){sandboxTokens[t]=1});
+  if(toks.indexOf("allow-scripts")>=0&&toks.indexOf("allow-same-origin")>=0)dangerSandbox++;
+ });
+ if(noSandbox.length){reactIssues++;add("warning","Security",noSandbox.length+"টা iframe-এ sandbox attribute নেই (eslint-plugin-react iframe-missing-sandbox): "+noSandbox.slice(0,3).join(", "),
+  "Sandbox ছাড়া embedded page script চালানো, form submit, top-level navigation জাতীয় কাজে বেশি স্বাধীনতা পায়।",
+  "দরকারি token-গুলোই দিয়ে sandbox দাও, যেমন sandbox=\"allow-scripts allow-presentation\"।",Math.min(6,2+noSandbox.length))}
+ if(dangerSandbox){reactIssues++;add("warning","Security",dangerSandbox+"টা iframe sandbox-এ allow-scripts + allow-same-origin একসাথে আছে",
+  "এই জুটি থাকলে embedded page নিজের sandbox সরিয়ে ফেলতে পারে — sandbox-এর সুরক্ষা অনেকটাই নষ্ট হয়। (এটা tool-এর নিজের practice, README rule নয়।)",
+  "সম্ভব হলে দুটোর একটা সরাও; দুটোই লাগলে embed-টা বিশ্বস্ত কিনা নিশ্চিত হও।",3)}
+ var noTypeBtns=0;
+ btns.forEach(function(b){if(!(b.getAttribute("type")||"").trim())noTypeBtns++});
+ if(noTypeBtns){reactIssues++;add("warning","Forms",noTypeBtns+"টা button-এ explicit type নেই (eslint-plugin-react button-has-type)",
+  "Form-এর ভিতরে type ছাড়া button মানেই implicit submit — click করলেই অজান্তে form জমা পড়তে পারে।",
+  "প্রতিটা button-এ type দাও: পাঠানোর হলে type=\"submit\", নাহলে type=\"button\"।",Math.min(5,1+noTypeBtns))}
+ if(!reactIssues)add("pass","Security","Attribute safety ঠিক আছে — target=_blank-এ noreferrer, iframe-এ sandbox"+(Object.keys(sandboxTokens).length?" (token: "+Object.keys(sandboxTokens).join(", ")+")":"")+", button-এ explicit type আছে",
+  "eslint-plugin-react-এর attribute-level rule static HTML-এ translate করা check; javascript: href linkinator check-এই ধরা হয়, এখানে double penalty নয়।");
+
+ /* --- YozhikM/stylelint-a11y: CSS accessibility subset, inline CSS only --- */
+ var inlineCssText=cssBlocks.join("\n");
+ var inlineStyleText=Array.prototype.map.call(inlineStyleEls,function(el){return el.getAttribute("style")||""}).join("\n");
+ var a11yCssIssues=0;
+ var hasMotion=/@keyframes\b/i.test(inlineCssText)||/(^|[;{])\s*(animation|transition)(-[a-z]+)?\s*:/i.test(inlineCssText+"\n"+inlineStyleText);
+ var hasReducedMotion=/@media[^{]*prefers-reduced-motion/i.test(inlineCssText);
+ if(hasMotion&&!hasReducedMotion){a11yCssIssues++;add("warning","Accessibility","Animation/transition আছে, কিন্তু @media (prefers-reduced-motion) block নেই (stylelint-a11y media-prefers-reduced-motion)",
+  "Motion-সংবেদনশীল visitor-এর জন্য নড়াচড়া অস্বস্তি/মাথা ঘোরার কারণ হতে পারে; OS-এ reduced motion চালু থাকলেও page তা মানছে না। Inline CSS only — external .css file এই check-এ আসে না।",
+  "@media (prefers-reduced-motion: reduce) block-এ animation/transition বন্ধ বা কমিয়ে দাও।",3)}
+ var outlineBad=[];
+ allCssRules.forEach(function(rule){
+  var d=declMap(rule.body);
+  var ov=(d.outline||"").trim().toLowerCase();
+  if((ov==="none"||ov==="0"||ov==="0px")&&!d["box-shadow"]&&!d.border&&!d["border-width"])
+   outlineBad.push(rule.selector.replace(/\s+/g," ").slice(0,40));
+ });
+ inlineStyleEls.forEach(function(el){
+  var d=declMap(el.getAttribute("style")||"");
+  var ov=(d.outline||"").trim().toLowerCase();
+  if((ov==="none"||ov==="0"||ov==="0px")&&!d["box-shadow"]&&!d.border)
+   outlineBad.push("<"+el.tagName.toLowerCase()+"> inline style");
+ });
+ if(outlineBad.length){a11yCssIssues++;add("warning","Accessibility","দৃশ্যমান বিকল্প ছাড়া outline সরানো হয়েছে "+outlineBad.length+" জায়গায় (stylelint-a11y no-outline-none): "+outlineBad.slice(0,4).join(", "),
+  "Keyboard দিয়ে navigate করা visitor focus কোথায় আছে দেখতেই পাবে না। Inline CSS only — external .css file এই check-এ আসে না।",
+  "outline:none সরাও, বা :focus-visible-এ স্পষ্ট outline/box-shadow দাও।",Math.min(6,2+outlineBad.length))}
+ var hoverReveals=[];
+ allCssRules.forEach(function(rule){
+  splitTopLevel(rule.selector,",").forEach(function(rawSel){
+   var sel=rawSel.trim();
+   if(sel.indexOf(":hover")<0)return;
+   var d=declMap(rule.body);
+   if(!(d.display||d.visibility||d.opacity))return;
+   var base=sel.replace(/:hover\b/g,"").replace(/\s+/g," ").trim();
+   var focusSel1=base+":focus",focusSel2=base+":focus-within";
+   var hasFocus=allCssRules.some(function(r2){
+    return splitTopLevel(r2.selector,",").some(function(s2){
+     s2=s2.trim().replace(/\s+/g," ");
+     return s2===focusSel1||s2===focusSel2||s2.indexOf(base+":focus")===0||s2.indexOf(":focus-within")>=0&&s2.replace(/:focus-within\b/g,"").replace(/\s+/g," ").trim()===base;
+    });
+   });
+   if(!hasFocus)hoverReveals.push(sel.slice(0,50));
+  });
+ });
+ if(hoverReveals.length){a11yCssIssues++;add("warning","Accessibility","Hover-only content reveal "+hoverReveals.length+"টা, :focus/:focus-within counterpart নেই (stylelint-a11y content-no-hover): "+hoverReveals.slice(0,4).join(", "),
+  "Touch screen আর keyboard visitor hover করতে পারে না — ওই content তাদের কাছে পৌঁছাবেই না। Inline CSS only — external .css file এই check-এ আসে না।",
+  "একই reveal :focus-within (বা :focus) দিয়েও খোলার ব্যবস্থা করো।",Math.min(5,2+hoverReveals.length))}
+ var smallFonts=[];
+ function scanSmallFont(body,label){
+  var d=declMap(body);
+  var m=(d["font-size"]||"").match(/^([\d.]+)px$/i);
+  if(m&&parseFloat(m[1])<12)smallFonts.push(label+": "+m[1]+"px");
+ }
+ allCssRules.forEach(function(rule){scanSmallFont(rule.body,rule.selector.replace(/\s+/g," ").slice(0,40))});
+ inlineStyleEls.forEach(function(el){scanSmallFont(el.getAttribute("style")||"","<"+el.tagName.toLowerCase()+"> inline style")});
+ if(smallFonts.length){a11yCssIssues++;add("warning","Accessibility","খুব ছোট fixed font-size "+smallFonts.length+" জায়গায়, 12px-এর নিচে (stylelint-a11y font-size-is-readable): "+smallFonts.slice(0,4).join(", "),
+  "এত ছোট লেখা mobile-এ পড়া কঠিন, zoom ছাড়া অনেকের চোখে পড়ে না। 12px threshold tool-এর নিজের policy। Inline CSS only — external .css file এই check-এ আসে না।",
+  "মূল লেখা অন্তত 14–16px রাখো; ছোট note-ও 12px-এর নিচে নামিও না।",Math.min(5,1+smallFonts.length))}
+ if(!a11yCssIssues)add("pass","Accessibility","CSS accessibility ঠিক আছে — reduced-motion, outline, hover-reveal আর font-size-এ ঘাটতি নেই (inline CSS)",
+  "stylelint-a11y rule-নামের plain reading (interpretation) থেকে static check; repo-র শেষ activity 2023। External .css file এই check-এ আসে না — inline CSS only।");
+
+ /* --- thegreenwebfoundation/co2.js: SWD v4 carbon estimate, HTML-only lower bound --- */
+ var htmlBytes=0;
+ try{htmlBytes=new TextEncoder().encode(raw).length}catch(e){htmlBytes=raw.length}
+ var dataUriBytes=0,dataUriCount=0;
+ (raw.match(/data:[^"')\s]+/gi)||[]).forEach(function(uri){
+  dataUriCount++;
+  var comma=uri.indexOf(",");
+  if(comma<0)return;
+  var payload=uri.slice(comma+1);
+  if(/;base64/i.test(uri.slice(0,comma))){
+   var pad=(payload.match(/=+$/)||[""])[0].length;
+   dataUriBytes+=Math.max(0,Math.floor(payload.length*3/4)-pad);
+  }else{
+   try{dataUriBytes+=new TextEncoder().encode(decodeURIComponent(payload)).length}
+   catch(e2){dataUriBytes+=payload.length}
+  }
+ });
+ var co2Grams=htmlBytes/1e9*0.300*494;
+ var co2Text=co2Grams>=0.01?co2Grams.toFixed(3)+" g CO2e":(co2Grams*1000).toFixed(1)+" mg CO2e";
+ var htmlKb=Math.round(htmlBytes/1024);
+ var dataShare=htmlBytes?Math.round(dataUriBytes/htmlBytes*100):0;
+ var co2Detail="SWD v4 formula: "+htmlBytes.toLocaleString("en-US")+" byte ÷ 1e9 × 0.300 kWh/GB × 494 g/kWh = প্রায় "+co2Text+" প্রতি page view। এটা HTML-only lower bound estimate — external CSS/JS/image এই হিসাবের বাইরে, আসল page আরও বেশি হবে; মোট emission বা A+–F rating দাবি করা হচ্ছে না। co2.js library নিজে চালানো হয়নি, model-এর formula প্রয়োগ হয়েছে; green-hosting API check network লাগে বলে বাদ।";
+ if(dataUriCount)co2Detail+=" Inline data-URI "+dataUriCount+"টা, payload প্রায় "+Math.round(dataUriBytes/1024)+" KB (HTML-এর প্রায় "+dataShare+"%)।";
+ if(htmlBytes>=1024*1024)
+  add("warning","Performance","HTML একাই "+htmlKb+" KB (1MB+) — carbon estimate প্রায় "+co2Text+" (co2.js SWD model)",
+   co2Detail+" 1MB threshold tool-এর নিজের budget policy।",
+   "Inline data-URI ছবি আলাদা file করে cache-যোগ্য করো, অপ্রয়োজনীয় inline code কমাও।",5);
+ else if(htmlBytes>=500*1024)
+  add("warning","Performance","HTML একাই "+htmlKb+" KB (500KB+) — carbon estimate প্রায় "+co2Text+" (co2.js SWD model)",
+   co2Detail+" 500KB threshold tool-এর নিজের budget policy।",
+   "Inline data-URI ছবি আলাদা file করে cache-যোগ্য করো, অপ্রয়োজনীয় inline code কমাও।",3);
+ else
+  add("pass","Performance","HTML ওজন "+htmlKb+" KB — carbon estimate প্রায় "+co2Text+" (HTML-only lower bound, co2.js SWD model)",co2Detail);
+
+
  var words=text.split(/\s+/).filter(Boolean).length;
  if(words<80)add("warning","Content","লেখা খুব কম ("+words+" শব্দ)","Page অসম্পূর্ণ লাগতে পারে।","সেবা, সুবিধা, যোগাযোগ — পূর্ণ লেখা দাও।",5);
 
@@ -1898,9 +2029,9 @@ $("saveReport").addEventListener("click",function(){
 $("goChecklist").addEventListener("click",function(){goView("checklist")});
 
 /* ---------- samples + HTML tab ---------- */
-var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-equiv='Content-Language' content='en'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/en/'><link rel='alternate' hreflang='english_US' href='https://beckfamilydental.com/bad/'><link rel='preload' href='/fonts/clinic.ttf'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700'><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>@font-face{font-family:'ClinicSans';src:url('clinic-sans.ttf') format('truetype')}@font-face{font-family:'ClinicSerif';src:url('clinic-serif.ttf') format('truetype')}@font-face{font-family:'ClinicMono';src:url('clinic-mono.ttf') format('truetype')}@font-face{font-family:'ClinicDisplay';src:url('clinic-display.ttf') format('truetype')}@font-face{font-family:'ClinicCondensed';src:url('clinic-condensed.ttf') format('truetype')}@font-face{font-family:'ClinicLight';src:url('clinic-light.ttf') format('truetype')}@font-face{font-family:'ClinicBold';src:url('clinic-bold.ttf') format('truetype')}.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}.broken-card{colr:red;widht:200px;color:123;width:50;height:;font-size}header:has(a){background:oklch(0.7 0.15 240);backdrop-filter:blur(8px);min-height:100dvh;text-wrap:balance}@container (min-width:600px){header{padding:2rem}}</style></head><body>",
+var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-equiv='Content-Language' content='en'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'><link rel='alternate' hreflang='en' href='https://beckfamilydental.com/en/'><link rel='alternate' hreflang='english_US' href='https://beckfamilydental.com/bad/'><link rel='preload' href='/fonts/clinic.ttf'><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700'><title>Beck</title><link rel='stylesheet' href='main.css'><link rel='stylesheet' href='theme.css'><link rel='stylesheet' href='extra.css'><style>@font-face{font-family:'ClinicSans';src:url('clinic-sans.ttf') format('truetype')}@font-face{font-family:'ClinicSerif';src:url('clinic-serif.ttf') format('truetype')}@font-face{font-family:'ClinicMono';src:url('clinic-mono.ttf') format('truetype')}@font-face{font-family:'ClinicDisplay';src:url('clinic-display.ttf') format('truetype')}@font-face{font-family:'ClinicCondensed';src:url('clinic-condensed.ttf') format('truetype')}@font-face{font-family:'ClinicLight';src:url('clinic-light.ttf') format('truetype')}@font-face{font-family:'ClinicBold';src:url('clinic-bold.ttf') format('truetype')}.promo-banner{color:#333;background:#fff}.old-price{text-decoration:line-through}.legacy-nav a{color:#246BFD}.winter-sale{font-weight:700}.broken-card{colr:red;widht:200px;color:123;width:50;height:;font-size}header:has(a){background:oklch(0.7 0.15 240);backdrop-filter:blur(8px);min-height:100dvh;text-wrap:balance}@container (min-width:600px){header{padding:2rem}}h1{animation:pulse 1s infinite;transition:opacity .3s}@keyframes pulse{from{opacity:1}to{opacity:.6}}*:focus{outline:none}header:hover h1{opacity:1;display:block}p{font-size:10px}</style></head><body>",
 "<header style='background:#000;color:#fff'><h1>Beck Family Dental</h1><h1>Welcome</h1>",
-"<a href='#'>Book now</a> <a href=''>Call us</a></header>",
+"<a href='#'>Book now</a> <a href=''>Call us</a> <a href='https://maps.google.com/?q=Beck+Family+Dental' target='_blank'>Directions</a></header>",
 "<section style='background:black;colr:#ffffff;width:50'><p lang='ar'>مرحبا بكم في العيادة</p><p>Lorem ipsum dolor sit amet. Call 123-456-7890. Guaranteed 100% success, #1 in town!</p><p style='color:#999999;background:#ffffff'>Special offer for new patients this week only.</p>",
 "<img src='clinic.jpg'><img src='team.jpg' alt='Our team'>",
 "<form><input type='text' placeholder='Your name'><input type='text' name='email' placeholder='Email'><input type='number' name='phone' placeholder='Phone'><input type='text' name='password' placeholder='Password'><button></button></form>",
@@ -1918,6 +2049,7 @@ var SAMPLE=["<!DOCTYPE html><html lang='en_US' dir='sideways'><head><meta http-e
  "<script src='https://static.hotjar.com/c/hotjar-0000000.js'><\/script>",
  "<img src='https://images.unsplash.com/photo-0000000000000'>",
  "</body></html>"].join("\n");
+SAMPLE=SAMPLE.replace("</body>","<img src='data:image/png;base64,"+"A".repeat(680000)+"' alt='Embedded clinic photo'>\n</body>");
 var GOOD=["<!DOCTYPE html><html lang='en' dir='ltr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
 "<link rel='alternate' hreflang='en' href='https://beckfamilydental.com/'>",
 "<link rel='alternate' hreflang='bn' href='https://beckfamilydental.com/bn/'>",
@@ -1935,13 +2067,13 @@ var GOOD=["<!DOCTYPE html><html lang='en' dir='ltr'><head><meta charset='utf-8'>
  "<link rel='manifest' href='/manifest.webmanifest'>",
  "<link rel='apple-touch-icon' href='/apple-touch-icon.png'>",
  "<meta name='theme-color' content='#246BFD'>",
-"<style>@font-face{font-family:'Inter';src:url('/fonts/inter.woff2') format('woff2');font-display:swap;font-weight:400}body{font-family:'Inter',sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}</style></head><body>",
+"<style>@font-face{font-family:'Inter';src:url('/fonts/inter.woff2') format('woff2');font-display:swap;font-weight:400}body{font-family:'Inter',sans-serif;background:#F5F8FF}header{background:#246BFD;color:#fff;padding:24px}a{transition:color .2s;font-size:16px}a:focus-visible{outline:3px solid #F28A32;outline-offset:2px}@media (prefers-reduced-motion: reduce){html a{transition:none}}</style></head><body>",
 "<header><h1>Beck Family Dental</h1><p>Concept demo — gentle care for the whole family.</p><a href='https://nayeemahamedabir.cv'>Book appointment</a></header>",
 "<main><h2>Our services</h2><p>Cleanings, fillings, crowns, implants and whitening with transparent pricing and friendly staff. New patients welcome, most insurance accepted, evening slots available for working families across Austin. Our team explains every treatment option clearly before we begin, with honest pricing, gentle techniques, modern equipment, and follow-up care so every visit feels calm, comfortable, and completely stress free for children, parents, and grandparents alike.</p>",
 "<img src='clinic.jpg' alt='Inside Beck Family Dental clinic' width='800' height='500' loading='lazy'>",
-"<h2>Contact</h2><form method='post'><label for='nm'>Your name</label><input id='nm' name='name' type='text' autocomplete='name'><label for='em'>Your email</label><input id='em' name='email' type='email' autocomplete='email'><label for='ph'>Your phone</label><input id='ph' name='phone' type='tel' autocomplete='tel'><button type='submit'>Request callback</button></form><iframe src='https://www.youtube-nocookie.com/embed/xxxx' title='Clinic tour video' loading='lazy'></iframe></main>",
+"<h2>Contact</h2><form method='post'><label for='nm'>Your name</label><input id='nm' name='name' type='text' autocomplete='name'><label for='em'>Your email</label><input id='em' name='email' type='email' autocomplete='email'><label for='ph'>Your phone</label><input id='ph' name='phone' type='tel' autocomplete='tel'><button type='submit'>Request callback</button></form><iframe src='https://www.youtube-nocookie.com/embed/xxxx' title='Clinic tour video' loading='lazy' sandbox='allow-scripts allow-presentation'></iframe></main>",
 "<footer><h2>Hire the Expert</h2><p>Nayeem Ahamed Abir — AI Automation and Digital Marketing Specialist.</p>",
- "<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener'>Portfolio</a> <a href='/privacy'>Privacy Policy</a></footer>",
+ "<a href='https://nayeemahamedabir.cv' target='_blank' rel='noopener noreferrer'>Portfolio</a> <a href='/privacy'>Privacy Policy</a></footer>",
  "<script src='https://code.jquery.com/jquery-3.7.1.min.js' defer><\/script>",
  "<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}<\/script></body></html>"].join("\n");
 
